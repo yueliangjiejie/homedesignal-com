@@ -1,0 +1,106 @@
+// Renders a page's approved copy sections (content/<key>.json) in their array
+// order: body prose, item lists as Points, steps as an ordered list, a real
+// table where the copy carries one, and the FAQ as one section of details.
+// The last "closing" section gets the band and one action back to the tool.
+import { Section, Points, type Point } from "@/components/Layout";
+import type { ReactNode } from "react";
+
+type Item = { title?: string; body?: string };
+type Step = { title?: string; body?: string };
+type TableBlock = { caption?: string; columns?: string[]; rows?: { cells: string[] }[] };
+type CopySection = { id: string; title?: string; body?: string; items?: Item[]; steps?: Step[]; table?: TableBlock };
+type Faq = { question: string; answer: string };
+
+/** Copy may carry plain markdown links ([text](href)); render them as real anchors. */
+export function renderCopy(s: string | undefined): ReactNode | undefined {
+  if (!s) return undefined;
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let k = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(s))) {
+    if (m.index > last) parts.push(s.slice(last, m.index));
+    parts.push(<a key={k++} href={m[2]}>{m[1]}</a>);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) parts.push(s.slice(last));
+  return parts.length > 0 ? <>{parts}</> : s;
+}
+
+const words = (s?: string): ReactNode => (s ? renderCopy(s) : undefined);
+
+export function PageSections({
+  sections,
+  faq,
+  closingAction,
+  toolNode,
+}: {
+  sections: readonly CopySection[];
+  faq?: readonly Faq[];
+  closingAction: ReactNode;
+  /** Rendered in place of the "tool" section's body: the page's live tool. */
+  toolNode?: ReactNode;
+}) {
+  const blocks = sections.map((s) => {
+    const points: Point[] | undefined = s.items?.map((item, i) => ({
+      key: `${s.id}-${i}`,
+      title: words(item.title),
+      text: words(item.body),
+    }));
+    const table = s.table;
+    return (
+      <Section key={s.id} id={s.id} title={words(s.title)} band={s.id === "closing"}>
+        {s.id === "tool" && toolNode ? toolNode : s.body ? <p>{renderCopy(s.body)}</p> : null}
+        {points ? <Points items={points} /> : null}
+        {s.steps?.length ? (
+          <ol className="steps">
+            {s.steps.map((step, i) => (
+              <li key={`${s.id}-step-${i}`}>
+                {step.title ? <strong>{step.title}</strong> : null}
+                {step.title && step.body ? <br /> : null}
+                {renderCopy(step.body ?? (typeof step === "string" ? step : ""))}
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        {table ? (
+          <div className="table-wrap">
+            <table>
+              {table.caption ? <caption>{table.caption}</caption> : null}
+              {table.columns?.length ? (
+                <thead>
+                  <tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+                </thead>
+              ) : null}
+              <tbody>
+                {table.rows?.map((row, i) => (
+                  <tr key={`${s.id}-row-${i}`}>{row.cells.map((cell, j) => <td key={j}>{renderCopy(cell)}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+        {s.id === "closing" ? <div className="ss-closing-action">{closingAction}</div> : null}
+      </Section>
+    );
+  });
+  const questions = faq?.length ? (
+    <Section id="faq" title="Frequently asked questions">
+      <div className="faq">
+        {faq.map((q, i) => (
+          <details key={i} id={`faq-${i + 1}`}>
+            <summary>{q.question}</summary>
+            <p>{renderCopy(q.answer)}</p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  ) : null;
+  return (
+    <>
+      {blocks}
+      {questions}
+    </>
+  );
+}

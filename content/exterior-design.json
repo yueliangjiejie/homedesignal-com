@@ -1,0 +1,171 @@
+{
+  "title": "AI Exterior Home Design – Redesign Your House Photo | Homedesignal Com",
+  "description": "Upload a photo of your house and see ai exterior home design at work: new siding, colours and landscaping ideas while the structure stays. Free on your device.",
+  "h1": "AI Exterior Design – Redesign Your House From a Photo",
+  "heroText": "Upload one photo of your house, choose a style or an improvement, and see the same house redesigned. The free result is made on your own device in seconds: no sign-up, and the building's structure and fixed features stay exactly where they are. Downloads carry no watermark; the paid plan adds sharper cloud renders.",
+  "ctas": [
+    {
+      "label": "Redesign my house",
+      "href": "/exterior-design/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Redesign Your House From a Photo",
+      "body": "This is the ai exterior home design tool set up for house exteriors. Give it one clear photo of the front or side of a building and a style or improvement, and it returns a redesigned image of the same house: the structure, roofline and fixed features keep their place, while colours, cladding, doors, windows and planting change. The result sits beside your original and downloads without a watermark. For inside the house, use the [room redesign](/redesign-room/) tool; for what the styles mean, open the [style gallery](/styles/)."
+    },
+    {
+      "id": "improvements",
+      "title": "Improvements You Can Preview",
+      "body": "Pick the change you are considering and see it on your own house before you price it with a contractor:",
+      "items": [
+        {
+          "title": "New facade colour",
+          "body": "See the whole exterior in a different palette, trim included."
+        },
+        {
+          "title": "Siding or cladding swap",
+          "body": "Preview brick, timber or render finishes on the existing walls."
+        },
+        {
+          "title": "Front door and windows",
+          "body": "Try different door colours and window frames without touching the openings."
+        },
+        {
+          "title": "Landscaping and entry",
+          "body": "See softer planting, a clearer path and new entry lighting around the fixed structure."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How AI Exterior Design Works",
+      "body": "Four steps, and the free result needs no account:",
+      "steps": [
+        {
+          "title": "Photograph the house",
+          "body": "Stand back far enough that the whole facade fits in frame, in daylight, with nothing parked in front of it."
+        },
+        {
+          "title": "Choose a style or improvement",
+          "body": "Pick the look you want, or the single change you are weighing, such as a new facade colour."
+        },
+        {
+          "title": "Run the redesign",
+          "body": "The tool redraws the same house in that direction, keeping the structure, roofline and fixed features in place."
+        },
+        {
+          "title": "Compare and download",
+          "body": "Your original and the redesign sit side by side. Save the versions you like, watermark-free."
+        }
+      ]
+    },
+    {
+      "id": "pricing-note",
+      "title": "Free Renders and Cloud Renders",
+      "body": "The free result is made on your own device, so it costs nothing and your photo never leaves it. When you want a sharper, more realistic render of the same photo, the paid plan renders it in the cloud; those renders are sold on the [pricing page](/pricing/) and are never part of the free path. Before and after pairs from both paths download without a watermark, which is what most visitors use them for."
+    },
+    {
+      "id": "closing",
+      "title": "See Your House in a New Look",
+      "body": "The tool above is ready; the free result needs no account.",
+      "steps": [
+        {
+          "title": "Redesign my house",
+          "body": "Upload a photo, pick a style or improvement, and download the result in seconds."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the redesign change my house's actual structure?",
+      "answer": "No. The tool keeps the structure, roofline and fixed features of your house in place and changes surfaces, colours, doors, window frames and planting. What you see is a finish on the house you have, not a rebuild, so it is honest to show a contractor as a direction."
+    },
+    {
+      "question": "Is the exterior redesign free?",
+      "answer": "Yes. The free result is made on your own device, with no sign-up and no watermark on the download. Cloud renders with more detail are part of the paid plan on the pricing page and are never mixed into the free result."
+    },
+    {
+      "question": "What photo should I use?",
+      "answer": "One clear photo of the front or side of the house, taken in daylight from far enough back that the whole facade is in frame. Avoid photos where cars, trees or shadows cover the walls you want changed."
+    },
+    {
+      "question": "Can I use the results with a contractor or an architect?",
+      "answer": "Yes, and that is the usual use: a downloaded, watermark-free before-and-after pair communicates the direction faster than words. Treat it as a visual brief, not a plan; a professional turns the direction into drawings, permits and quotes for your local rules."
+    },
+    {
+      "question": "Does it work for apartments and small buildings too?",
+      "answer": "Yes. The tool works from one exterior photo of any residential building, keeping its fixed features in place. If the photo shows neighbouring buildings, crop or retake it so the tool reads the right facade."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Homedesignal Com – AI Exterior Design",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Redesign your house from a photo with AI. The free result runs on your own device and keeps the structure and fixed features in place."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the redesign change my house's actual structure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool keeps the structure, roofline and fixed features in place and changes surfaces, colours, doors, window frames and planting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the exterior redesign free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free result is made on your own device, with no sign-up and no watermark on the download. Cloud renders with more detail are part of the paid plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What photo should I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One clear photo of the front or side of the house, taken in daylight from far enough back that the whole facade is in frame."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the results with a contractor or an architect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A watermark-free before-and-after pair communicates the direction faster than words; a professional turns it into drawings and quotes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work for apartments and small buildings too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool works from one exterior photo of any residential building, keeping its fixed features in place."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
