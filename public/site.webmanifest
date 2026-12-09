@@ -1,0 +1,16 @@
+{
+  "name": "Homedesignal Com",
+  "short_name": "Homedesignal Com",
+  "description": "Upload a photo of your room and see it redesigned in a style you choose, with walls, windows and layout kept. Free style preview in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#efece6",
+  "theme_color": "#efece6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
