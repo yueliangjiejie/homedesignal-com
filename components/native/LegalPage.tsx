@@ -1,6 +1,6 @@
-import { PageSections, renderCopy } from "./SectionBody.tsx";
+import { PageSections, renderCopy } from "./SectionBody";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 
 /** The legal pages (privacy, terms, cookies, refund): a quiet reading page in
  *  the site's own system — page head, the approved sections in order, any FAQ,

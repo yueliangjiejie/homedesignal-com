@@ -1,10 +1,10 @@
-import { PageSections, renderCopy } from "./SectionBody.tsx";
-import { RedesignTool } from "./RedesignTool.tsx";
+import { PageSections, renderCopy } from "./SectionBody";
+import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { interiorStyles } from "@/lib/redesign-engine";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { entryOffer } from "@/lib/entry-offer";
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 
 /** The room-redesign tool page: the tool first, then the questions a
  *  visitor asks before trusting it, in the order they ask them. */

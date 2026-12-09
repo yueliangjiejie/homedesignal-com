@@ -1,7 +1,7 @@
-import { PageSections, renderCopy } from "./SectionBody.tsx";
+import { PageSections, renderCopy } from "./SectionBody";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { ContactForm } from "./ContactForm.tsx";
-import type { NativeRouteProps } from "./registry.tsx";
+import { ContactForm } from "./ContactForm";
+import type { NativeRouteProps } from "./registry";
 
 /** The contact page: the form is the first thing the eye lands on; the legal
  *  pages it links to are carried by the footer. */
@@ -15,7 +15,7 @@ export function ContactPage({ content, config, route }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.description)}</p>
         </section>
-        <section className="wrap" id={contact?.id ?? "write-to-us"}>
+        <section className="wrap" id="contact">
           <ContactForm
             heading={contact?.title ?? "Write to us"}
             intro={contact?.body}

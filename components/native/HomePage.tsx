@@ -1,10 +1,10 @@
-import { PageSections } from "./SectionBody.tsx";
-import { RedesignTool } from "./RedesignTool.tsx";
+import { PageSections } from "./SectionBody";
+import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { interiorStyles } from "@/lib/redesign-engine";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { entryOffer } from "@/lib/entry-offer";
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 
 /** The home's approved first screen: headline, one line, the split-room
  *  figure drawn in code, and the working tool — all above the fold. */

@@ -1,7 +1,7 @@
-import { PageSections, renderCopy } from "./SectionBody.tsx";
+import { PageSections, renderCopy } from "./SectionBody";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 
 /** The pricing page: the plans laid out for comparison; checkout and sign-in
  *  are not open yet (free-first launch), so nothing here is buyable today. */

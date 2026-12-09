@@ -1,10 +1,10 @@
-import { PageSections, renderCopy } from "./SectionBody.tsx";
-import { RedesignTool } from "./RedesignTool.tsx";
+import { PageSections, renderCopy } from "./SectionBody";
+import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { exteriorStyles } from "@/lib/redesign-engine";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { entryOffer } from "@/lib/entry-offer";
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 
 /** The exterior page: a house photo in, the same house restyled out.
  *  Same loop as the room tool, house-grade styles and framing. */
