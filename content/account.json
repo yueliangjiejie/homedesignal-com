@@ -1,0 +1,65 @@
+{
+  "title": "Your Account – Homedesignal Com",
+  "description": "What your Homedesignal Com account shows: your plan, this month's cloud renders, and every result you saved. Sign-in comes with a plan, not before your first design.",
+  "h1": "Your Account",
+  "heroText": "Homedesignal Com works without an account: the free redesign runs on your own device, and your photo is never uploaded. An account exists for one reason, to hold what a paid plan gives you. Sign in here to see your plan, the cloud renders left in this month's allowance, and every before and after you have saved.",
+  "ctas": [
+    {
+      "label": "Redesign a room without signing in",
+      "href": "/redesign-room/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-see",
+      "title": "What you see when you sign in",
+      "body": "The account page is a short list, not a dashboard. It answers three questions: what plan you are on, what is left in this month's cloud allowance, and where your saved results are.",
+      "items": [
+        {
+          "title": "This month's cloud renders",
+          "body": "A plain count of the cloud renders your plan still allows this month, next to the date the allowance resets. When it reaches zero the tool tells you honestly and points you to the free device path."
+        }
+      ]
+    },
+    {
+      "id": "why-no-account-needed",
+      "title": "Why you may not need an account at all",
+      "body": "The free tool runs in your browser and asks for nothing. If you only want to see your own room in a new style, or try an ai exterior home design on your house photo, start on the tool pages and skip this page entirely.",
+      "steps": [
+        {
+          "title": "Pick your page",
+          "body": "Room photos belong on [Room Redesign](/redesign-room/); house exteriors belong on [Exterior Design](/exterior-design/). Both open with the working tool."
+        },
+        {
+          "title": "Upload and choose a style",
+          "body": "The redesign is made on your device. No sign-in, no payment, no counter."
+        },
+        {
+          "title": "Buy only when you want the cloud",
+          "body": "Sign-in comes with buying a plan, never before your first design. Plans and their allowances are on [pricing](/pricing/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to sign in to use the redesign tool?",
+      "answer": "No. The free redesign runs on your own device with no sign-in and no daily count. An account only holds what a paid plan gives you: your cloud allowance and your saved cloud results."
+    },
+    {
+      "question": "Where are my saved before and after images?",
+      "answer": "On this page, once you sign in. Every cloud render you kept is stored as a pair, original beside redesign, and each can be downloaded again at any time."
+    },
+    {
+      "question": "What happens when my monthly cloud renders run out?",
+      "answer": "The tool tells you plainly instead of showing a fake result. You can wait for the allowance to reset, move to a larger plan on the pricing page, or keep using the free device path, which never runs out."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account",
+    "description": "What a Homedesignal Com account shows: plan, monthly cloud allowance, and saved results."
+  }
+}
