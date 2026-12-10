@@ -1,0 +1,88 @@
+{
+  "title": "Refund Policy – Homedesignal Com",
+  "description": "When Homedesignal Com refunds a plan or credit pack, how to ask, and how fast a refund is handled. Written in plain sentences.",
+  "h1": "Refund Policy",
+  "heroText": "Homedesignal Com sells two things: the Pro plan and one-time credit packs. If a purchase did not deliver what its page promised, you get your money back. This page says when, and how to ask.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-you-bought",
+      "title": "What the plans are",
+      "body": "One number decides most refund questions: cloud renders are paid features, never free samples. The free redesign runs on your device and is not part of any purchase.",
+      "table": {
+        "caption": "What each purchase includes",
+        "columns": [
+          "Purchase",
+          "Price",
+          "What you get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro, monthly",
+              "$13 a month",
+              "640 cloud renders a month"
+            ]
+          },
+          {
+            "cells": [
+              "Pro, yearly",
+              "$130 a year",
+              "640 cloud renders a month"
+            ]
+          },
+          {
+            "cells": [
+              "Credit pack",
+              "$6.99 once",
+              "160 cloud renders once, never expire"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When you get a refund",
+      "body": "A refund follows the promise, not a mood. If a cloud render failed, never completed, or came back unusable through no fault of the photo you gave it, the cloud renders it used go back to your allowance, and a purchase that never worked at all is refunded.",
+      "items": [
+        {
+          "title": "Used renders by choice",
+          "body": "Cloud renders you received results for and kept are the product, delivered. A change of mind after use is handled case by case, honestly, not automatically refused."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Write through the contact form and include the email you paid with, the date of the payment, and what went wrong, in a sentence or two. A failed render is easiest to fix when you also say which photo and style produced it.",
+      "steps": [
+        {
+          "title": "Open the contact form",
+          "body": "It is on the [contact page](/contact/) and reaches the site owner directly."
+        },
+        {
+          "title": "Describe what happened",
+          "body": "Payment date, amount, and the problem. One sentence each is enough."
+        },
+        {
+          "title": "Get an answer",
+          "body": "Every request is read by the person who runs the site, and refunds are handled through the payment provider you paid with."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are cloud renders refundable one by one?",
+      "answer": "A render that failed returns to your balance automatically, so you do not lose paid cloud renders to an error. Renders that produced results you received are the product and are not individually refundable."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "description": "When Homedesignal Com refunds a plan or credit pack and how to ask."
+  }
+}
