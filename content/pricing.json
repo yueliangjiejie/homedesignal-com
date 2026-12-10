@@ -1,0 +1,211 @@
+{
+  "title": "Pricing – Free Previews and Pro Cloud Renders | Homedesignal Com",
+  "description": "Homedesignal Com pricing: free on-device previews with no sign-up, Pro at $13 a month with 640 cloud renders, and a $6.99 credit pack that never expires.",
+  "h1": "Simple pricing: free previews, Pro cloud renders",
+  "heroText": "You upload a photo of your room or house, and the free preview already runs on your own device with no sign-up and no daily count. You pay only when you want a cloud render: a stronger cloud model redraws your photo in high resolution, metered in cloud renders.",
+  "ctas": [
+    {
+      "label": "Try the free preview",
+      "href": "/redesign-room/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "One plan per card. Prices are what you pay today; the comparison below lists what separates them.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Previews made on your own device. No sign-up, no count, no expiry. Your photo never leaves your device."
+        },
+        {
+          "title": "Pro",
+          "body": "$13 a month. 640 cloud renders a month for high-resolution cloud renders. Cancel anytime; unused renders reset at each cycle."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$10.83 /mo. Save 17%. Billed $130 yearly. Same 640 cloud renders a month."
+        },
+        {
+          "title": "Credit pack",
+          "body": "$6.99 once. 160 cloud renders once, and they never expire. For occasional renders without a subscription."
+        }
+      ],
+      "table": {
+        "caption": "What separates the plans",
+        "columns": [
+          "",
+          "Free",
+          "Pro",
+          "Pro yearly",
+          "Credit pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$13 a month",
+              "$130 a year ($10.83 /mo)",
+              "$6.99 once"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Cloud renders",
+              "None — previews run on your device",
+              "640 a month",
+              "640 a month",
+              "160, never expire"
+            ],
+            "status": "working",
+            "recordKey": "pricing-minutes",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "When renders expire",
+              "—",
+              "Reset each monthly cycle",
+              "Reset each monthly cycle",
+              "Never"
+            ],
+            "status": "working",
+            "recordKey": "pricing-expiry",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "Not needed",
+              "Comes with purchase",
+              "Comes with purchase",
+              "Comes with purchase"
+            ],
+            "status": "working",
+            "recordKey": "pricing-signin",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Best for",
+              "Trying a style on your own photo",
+              "Regular redesigns in high resolution",
+              "The same, at the lowest monthly rate",
+              "Occasional renders"
+            ],
+            "status": "working",
+            "recordKey": "pricing-bestfor",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The questions buyers ask before paying: what a cloud render is, which rooms and exteriors the plans cover, whether free previews run out, how to cancel, and when a refund applies."
+    },
+    {
+      "id": "cta",
+      "title": "Ready to redesign",
+      "body": "Start with a free preview on your own photo, and upgrade only when you want the high-resolution render. Every purchase is checked out securely and can be cancelled anytime.",
+      "steps": [
+        {
+          "title": "Redesign a room",
+          "body": "Open the room tool and try a style on your own photo — [room redesign](/redesign-room/)."
+        },
+        {
+          "title": "Redesign a house exterior",
+          "body": "Same idea for the outside of your home — [exterior design](/exterior-design/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a cloud render?",
+      "answer": "Cloud renders meter the paid plans. A free preview is made on your own device and costs nothing. A cloud render sends your photo to our server, where a stronger cloud model produces a high-resolution redesign, and that work is counted in cloud renders."
+    },
+    {
+      "question": "Which rooms can I redesign?",
+      "answer": "Any room in your home. A living room, a bedroom, and an ai kitchen design all work the same way: you upload a photo of the space, pick a style, and get the redesigned image beside the original. House exteriors work the same way."
+    },
+    {
+      "question": "Do free previews ever run out?",
+      "answer": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. Only cloud renders are limited, and only on the paid plans."
+    },
+    {
+      "question": "How do I cancel Pro?",
+      "answer": "Cancel from your account page at any time. You keep your cloud renders until the end of the period you have paid for, and the subscription does not renew after that."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow our [refund policy](/refund/), which states when a refund applies and how to request one. Credit pack renders never expire, so an unused pack does not lapse. For a billing question that the policy does not answer, [write to us](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing – Free Previews and Pro Cloud Renders",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Homedesignal Com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a cloud render?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cloud renders meter the paid plans. A free preview is made on your own device and costs nothing. A cloud render sends your photo to our server, where a stronger cloud model produces a high-resolution redesign, and that work is counted in cloud renders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which rooms can I redesign?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any room in your home. A living room, a bedroom, and an ai kitchen design all work the same way: you upload a photo of the space, pick a style, and get the redesigned image beside the original. House exteriors work the same way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do free previews ever run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. Only cloud renders are limited, and only on the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account page at any time. You keep your cloud renders until the end of the period you have paid for, and the subscription does not renew after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow our refund policy, which states when a refund applies and how to request one through the contact form. Credit pack renders never expire, so an unused pack does not lapse."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

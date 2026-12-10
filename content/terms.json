@@ -1,0 +1,43 @@
+{
+  "title": "Terms of Service | Homedesignal Com",
+  "description": "The terms for using Homedesignal Com: what the tool does, your rights to the photos you submit, subscriptions and billing, and acceptable use.",
+  "h1": "Terms of service",
+  "heroText": "These terms govern your use of Homedesignal Com. By using the site or buying a plan, you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Homedesignal Com redesigns photos: given a photo of a room and a chosen style, it produces a redesigned image of that same room keeping its walls, windows and layout; given a photo of a house exterior, it produces a redesigned exterior keeping the building's structure and fixed features. Free previews run on your own device; cloud renders run on our server and are metered in cloud renders as described on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "your-photos",
+      "title": "Your photos and the results",
+      "body": "You must own the photos you submit or have permission to use them, and photos of people or private spaces require the consent of those shown. You keep the rights to your photos. The redesigned results are for your own use; we claim no ownership of them."
+    },
+    {
+      "id": "billing",
+      "title": "Subscriptions, packs and refunds",
+      "body": "Paid plans and credit packs are billed at the prices shown at checkout. Subscriptions renew each period until you cancel, and cancelling keeps your cloud renders until the end of the period you paid for. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the service to produce misleading images of real properties for sale or rent, images of people, or anything unlawful. We may suspend accounts that break these rules."
+    },
+    {
+      "id": "liability",
+      "title": "No design advice, no warranty",
+      "body": "Results are visual concepts, not construction plans, measurements or professional design advice. The service is provided as is; verify anything you act on with a qualified professional. Homedesignal Com is an independent site and is not affiliated with any design brand, software or retailer it may name in its guides."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com"
+    }
+  }
+}
