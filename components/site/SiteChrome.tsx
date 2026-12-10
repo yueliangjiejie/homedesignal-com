@@ -61,7 +61,6 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
       links={<NavLinks config={config} currentPath={currentPath} />}
       group={group}
       actions={<a className="nav-cta" href="/#tool">{strings.navCta}</a>}
-      menu={null}
       menuLabel={strings.menuLabel}
       className="site-header"
     />
