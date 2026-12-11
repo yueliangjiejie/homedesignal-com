@@ -184,16 +184,19 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
         </div>
       </div>
 
-      <button
-        type="button"
-        className="primary"
-        data-tool-primary
-        aria-disabled={phase === "empty" || busy || undefined}
-        aria-busy={busy || undefined}
-        onClick={run}
-      >
-        {busy ? t.working : phase === "empty" ? t.startWaiting : t.start}
-      </button>
+      <div className="capability-actions">
+        <button
+          type="button"
+          className="primary"
+          data-tool-primary
+          data-jtbd-action="run"
+          aria-disabled={phase === "empty" || busy || undefined}
+          aria-busy={busy || undefined}
+          onClick={run}
+        >
+          {busy ? t.working : phase === "empty" ? t.startWaiting : t.start}
+        </button>
+      </div>
 
       {busy ? (
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
