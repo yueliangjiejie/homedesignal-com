@@ -148,6 +148,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
           ref={inputRef}
           id="photo-input"
           type="file"
+          data-tool-input="photo"
           accept="image/jpeg,image/png,image/webp"
           hidden
           onChange={(e) => accept(e.target.files?.[0])}
@@ -158,7 +159,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
         <div>
           <span className="bay-num" aria-hidden="true">2</span>
           <label htmlFor="style-input">{toolId === "exterior" ? t.styleLabelExterior : t.styleLabel}</label>
-          <select id="style-input" value={style} onChange={(e) => setStyle(e.target.value)}>
+          <select id="style-input" data-tool-input="style" value={style} onChange={(e) => setStyle(e.target.value)}>
             {styles.map((s) => (
               <option key={s.value} value={s.value}>{s.label}</option>
             ))}
@@ -170,6 +171,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
           <div className="slider">
             <input
               id="strength-input"
+              data-tool-input="strength"
               type="range"
               min={10}
               max={100}
@@ -184,7 +186,8 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
 
       <button
         type="button"
-        className={`primary${phase === "empty" ? " not-ready" : ""}${busy ? " working" : ""}`}
+        className="primary"
+        data-tool-primary
         aria-disabled={phase === "empty" || busy || undefined}
         aria-busy={busy || undefined}
         onClick={run}
