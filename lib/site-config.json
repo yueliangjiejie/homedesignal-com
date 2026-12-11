@@ -1344,13 +1344,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1741,5 +1734,12 @@
       ]
     }
   ],
-  "footerNote": "Homedesignal Com is an independent site run by its owner and is not affiliated with any design software brand. Redesigns are visual previews, not construction plans or professional design advice."
+  "footerNote": "Homedesignal Com is an independent site run by its owner and is not affiliated with any design software brand. Redesigns are visual previews, not construction plans or professional design advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

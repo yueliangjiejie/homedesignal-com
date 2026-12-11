@@ -506,6 +506,63 @@ async function handleAccount(request, env, session) {
   return json({ tier: ent.tier, creditsRemaining: ent.creditsRemaining, renders: results });
 }
 
+// ---- measurement events (POST /api/_site/events, owner-accounts.md) --------
+
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+
+async function handleEvents(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const name = body?.name;
+  const path = typeof body?.path === "string" && body.path.startsWith("/") && body.path.length <= 300 ? body.path : null;
+  const sid = typeof body?.sid === "string" && body.sid.length <= 64 ? body.sid : "";
+  // purchase and refund are the webhook handler's events, once per order or
+  // refund; checkout_started and checkout_completed are its funnel. A page
+  // must never write them.
+  if (!EVENT_NAME.test(String(name)) || !path || /^(purchase|refund|checkout_)/.test(String(name))) {
+    return json({ error: "invalid_event" }, 400);
+  }
+  let props = {};
+  if (body?.props != null) {
+    if (typeof body.props !== "object" || Array.isArray(body.props)) return json({ error: "invalid_event" }, 400);
+    for (const [k, v] of Object.entries(body.props)) {
+      if (!/^[\w.-]{1,40}$/.test(k)) return json({ error: "invalid_event" }, 400);
+      if (typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") return json({ error: "invalid_event" }, 400);
+      if (String(v).length > 200) return json({ error: "invalid_event" }, 400);
+    }
+    props = body.props;
+  }
+  // Rate-limit per visitor: QA's x-shipsite-qa-visit header names the visit on
+  // a preview; a real visitor is one address.
+  const visit = request.headers.get("x-shipsite-qa-visit") ?? (await hashIp(request));
+  // Telemetry is best-effort: it records the tool run, it is not part of it.
+  // A storage miss is warned and dropped, never a 5xx — a failed analytics
+  // insert must not make the page and the API disagree on the request.
+  try {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE (sid = ? OR sid = ?) AND occurred_at > ?")
+      .bind(visit, sid, new Date(Date.now() - 3600000).toISOString())
+      .first();
+    if ((recent?.n ?? 0) >= 300) return json({ error: "rate_limited" }, 429);
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+      .bind(`evt_${hex}`, name, path, JSON.stringify(props), new Date().toISOString(), sid)
+      .run();
+    // Prune rows past their 90 days; cheap on the occurred_at index.
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+      .bind(new Date(Date.now() - 90 * 86400000).toISOString())
+      .run();
+  } catch (error) {
+    console.warn(`event-store-unavailable: event ${String(name)} not recorded: ${error?.message ?? error}`);
+  }
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
 // ---- dispatch -------------------------------------------------------------
 
 export async function handleApi(request, env) {
@@ -516,6 +573,11 @@ export async function handleApi(request, env) {
       if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
       if (!env.DB) return json({ error: "storage_unavailable" }, 503);
       return await handleContact(request, env);
+    }
+    if (url.pathname === "/api/_site/events") {
+      if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
+      if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+      return await handleEvents(request, env);
     }
     if (url.pathname.startsWith("/api/auth/")) {
       return (await handleAuth(request, env, url)) ?? json({ error: "not_found" }, 404);

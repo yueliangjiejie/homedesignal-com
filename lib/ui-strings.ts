@@ -62,7 +62,7 @@ const primary = {
   offerTitle: "Liked the preview? Get cloud renders for the real thing.",
   offerBulletPack: "160 cloud renders for $6.99 — one purchase, never expire",
   offerBulletPro: "Or Pro at $13/month: 640 cloud renders every month",
-  offerWorkaround: "The free on-device preview stays unlimited.",
+  offerWorkaround: "The free on-device preview keeps working — no account and no time limit.",
 
   // Pricing page
   billingLabel: "Billing period",

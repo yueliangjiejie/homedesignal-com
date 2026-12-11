@@ -113,7 +113,14 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
   ) : null;
 
   return (
-    <div className="tool" id={toolAnchorId} role="region" aria-label={photoLabel}>
+    <div
+      className="tool"
+      id={toolAnchorId}
+      role="region"
+      aria-label={photoLabel}
+      data-capability={toolId === "exterior" ? "exterior-redesign" : "interior-redesign"}
+      data-operation={toolId === "exterior" ? "redesign-exterior-photo" : "redesign-interior-photo"}
+    >
       <div className="bay">
         <span className="bay-num" aria-hidden="true">1</span>
         <label htmlFor="photo-input">{photoLabel}</label>
