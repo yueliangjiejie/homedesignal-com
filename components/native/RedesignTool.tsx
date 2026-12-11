@@ -120,6 +120,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
       aria-label={photoLabel}
       data-capability={toolId === "exterior" ? "exterior-redesign" : "interior-redesign"}
       data-operation={toolId === "exterior" ? "redesign-exterior-photo" : "redesign-interior-photo"}
+      data-state={busy ? "working" : phase === "done" ? "success" : error ? "error" : phase}
     >
       <div className="bay">
         <span className="bay-num" aria-hidden="true">1</span>
@@ -190,7 +191,6 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
           className="primary"
           data-tool-primary
           data-jtbd-action="run"
-          aria-disabled={phase === "empty" || busy || undefined}
           aria-busy={busy || undefined}
           onClick={run}
         >
