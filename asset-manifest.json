@@ -1,0 +1,23 @@
+{
+  "available": [
+    "/images/account-saved-corner.png",
+    "/images/exterior-house.png",
+    "/images/good-photo-phone.png",
+    "/images/room-variant-bedroom.png",
+    "/images/styles-scandi-room.png",
+    "/images/vision-manifest.json",
+    "/images/who-its-for-photo.png",
+    "/images/entities/free.svg",
+    "/images/entities/pro.svg",
+    "/images/entities/pro-yearly.svg",
+    "/images/entities/credit-pack.svg",
+    "/images/entities/pricing-price.svg",
+    "/images/entities/pricing-minutes.svg",
+    "/images/entities/pricing-expiry.svg",
+    "/images/entities/pricing-signin.svg",
+    "/images/entities/pricing-bestfor.svg",
+    "/images/entities/pro-monthly.svg",
+    "/images/entities/pro-yearly.svg"
+  ],
+  "missing": []
+}

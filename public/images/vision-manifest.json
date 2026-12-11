@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T15:14:14.143Z",
+  "assets": {
+    "/images/account-saved-corner.png": {
+      "path": "/images/account-saved-corner.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#2b1b15",
+        "#23130e",
+        "#1b110e",
+        "#46352b",
+        "#842804"
+      ],
+      "contentDescription": "A dim, warm interior with a plaid wingback armchair, rustic wooden coffee table holding coffee cups and a book, bookshelf, patterned rug, and a blurred foreground element partially obscuring the scene",
+      "subjectTags": [
+        "reading-corner",
+        "armchair",
+        "bookshelf",
+        "interior",
+        "warm-light",
+        "rug"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T15:14:14.143Z",
+      "sourceEtag": "acc168b10ba2be886533d039c4120cce"
+    },
+    "/images/exterior-house.png": {
+      "path": "/images/exterior-house.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#ccd5db",
+        "#55483e",
+        "#4d4738",
+        "#bbccd9",
+        "#aac6db"
+      ],
+      "contentDescription": "Exterior of a two-storey red brick suburban house with dark shingled roof, gabled dormers, arched windows, small front porch, green shrubs in the foreground and a partly cloudy sky.",
+      "subjectTags": [
+        "house",
+        "exterior",
+        "brick",
+        "roof",
+        "suburban",
+        "shrubbery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T15:14:14.143Z",
+      "sourceEtag": "cdab8c337a9d612370cbd7397b58c0df"
+    },
+    "/images/good-photo-phone.png": {
+      "path": "/images/good-photo-phone.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#a7a7aa",
+        "#a4b3bc",
+        "#bcc9d5",
+        "#969794",
+        "#98a1a5"
+      ],
+      "contentDescription": "Two hands hold a smartphone horizontally, its camera app framing a bright dining area with plants, a wooden table and white chairs; the background room is out of focus.",
+      "subjectTags": [
+        "smartphone",
+        "photography",
+        "camera-app",
+        "interior",
+        "hands",
+        "plants"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T15:14:14.143Z",
+      "sourceEtag": "d81686ff8122ad327e788f218352dba9"
+    },
+    "/images/room-variant-bedroom.png": {
+      "path": "/images/room-variant-bedroom.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d9d4ca",
+        "#dbdad4",
+        "#f5f4f3",
+        "#b9b2a6",
+        "#e5e2dc"
+      ],
+      "contentDescription": "A bright bedroom with a white wrought-iron bed, pale blue quilted bedding, a pink heart-shaped wall decoration, wall clock, sconces, window with radiator, and wooden floor.",
+      "subjectTags": [
+        "bedroom",
+        "bed",
+        "interior",
+        "daylight",
+        "window",
+        "furniture"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T15:14:14.143Z",
+      "sourceEtag": "2f664545da6268a053fcc7b8c3745537"
+    },
+    "/images/styles-scandi-room.png": {
+      "path": "/images/styles-scandi-room.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c5c9c9",
+        "#b6b7b5",
+        "#a3a8a6",
+        "#cdd1d2",
+        "#99a1a3"
+      ],
+      "contentDescription": "A bright living room with a white brick wall, grey sofa with striped and teal cushions, monstera plant, framed map, wall shelves with a clock and plant, large window with sheer curtain, wood floor and",
+      "subjectTags": [
+        "living-room",
+        "interior",
+        "sofa",
+        "plants",
+        "bright",
+        "scandinavian"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T15:14:14.143Z",
+      "sourceEtag": "c7d0fd271bd1898a8fd156223d65a50b"
+    },
+    "/images/who-its-for-photo.png": {
+      "path": "/images/who-its-for-photo.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#abb2ab",
+        "#a7a79a",
+        "#8a8678",
+        "#aebab4",
+        "#a4a7a5"
+      ],
+      "contentDescription": "A woman in a white shirt sits blurred in the foreground unpacking a box; behind her a room contains stacked cardboard moving boxes, one labeled 'clothes', a grey sofa, a wrapped mirror and carpeted fl",
+      "subjectTags": [
+        "moving",
+        "boxes",
+        "unpacking",
+        "living-room",
+        "daylight",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T15:14:14.143Z",
+      "sourceEtag": "7434fba586404995cec0257545b1eec7"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T15:14:14.143Z"
+  }
+}
