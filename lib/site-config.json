@@ -290,6 +290,17 @@
       "navLabel": "Design Styles",
       "lastModified": "2026-12-12",
       "canonical": "/styles/"
+    },
+    {
+      "path": "/before-after/",
+      "contentKey": "before-after",
+      "role": "landing_variant",
+      "title": "AI Room Design Before and After: Real Tool Outputs",
+      "description": "See real AI room design before and after pairs made by the same tool you can use: same photo, several strength levels, walls and windows kept in place.",
+      "index": true,
+      "navLabel": "Before & After",
+      "lastModified": "2026-12-12",
+      "canonical": "/before-after/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
         {
           "label": "Design Styles",
           "href": "/styles/"
+        },
+        {
+          "label": "Before & After",
+          "href": "/before-after/"
         }
       ]
     }
@@ -1738,6 +1753,10 @@
         {
           "label": "Design Styles",
           "href": "/styles/"
+        },
+        {
+          "label": "Before & After",
+          "href": "/before-after/"
         }
       ]
     },

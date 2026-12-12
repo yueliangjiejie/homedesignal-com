@@ -1,0 +1,122 @@
+import { PageSections, renderCopy } from "./SectionBody";
+import { RedesignTool } from "./RedesignTool";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { interiorStyles } from "@/lib/redesign-engine";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { ReactNode } from "react";
+import type { NativeRouteProps } from "./registry";
+
+/** AI room design before and after: proof page. The approved copy renders as
+ *  it is; every pair below is a real output of the site's own redesign tool
+ *  (its composed comparison image, generated with the live engine), and the
+ *  same tool the pairs came from sits in the last section. No new look, no
+ *  new tool, no sign-in, no price. */
+
+const figure = (
+  src: string,
+  alt: string,
+  caption: string,
+  width: number,
+  height: number,
+): ReactNode => (
+  <figure className="media-figure">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={src} alt={alt} loading="lazy" width={width} height={height} />
+    <figcaption>{caption}</figcaption>
+  </figure>
+);
+
+const media: Readonly<Record<string, ReactNode>> = {
+  // "one real living room photo was run through the tool three times":
+  // the same room photo, the same style, three strengths of the live engine.
+  "living-room": (
+    <>
+      {figure(
+        "/images/before-after/living-room-strength-30.png",
+        "Before and after: the same living room photo, subtle redesign strength 30 of 100",
+        "Real tool output — subtle: strength 30 of 100, one style, same photo.",
+        3616,
+        1203,
+      )}
+      {figure(
+        "/images/before-after/living-room-strength-60.png",
+        "Before and after: the same living room photo, medium redesign strength 60 of 100",
+        "Real tool output — medium: strength 60 of 100, same photo and style.",
+        3616,
+        1203,
+      )}
+      {figure(
+        "/images/before-after/living-room-strength-85.png",
+        "Before and after: the same living room photo, bold redesign strength 85 of 100",
+        "Real tool output — bold: strength 85 of 100, same photo and style.",
+        3616,
+        1203,
+      )}
+    </>
+  ),
+  kitchen: figure(
+    // Source photo: Naomi Hébert, "Kitchen (Unsplash).jpg", pre-2017-06-05
+    // Unsplash upload via Wikimedia Commons, CC0 1.0 (verified on the
+    // Commons file page); the after frame is this site's own engine output.
+    "/images/before-after/kitchen-before-after.png",
+    "Before and after: one kitchen photo redesigned, layout untouched",
+    "Real tool output — strength 60 of 100, warm classic, layout untouched.",
+    2566,
+    850,
+  ),
+  bedroom: figure(
+    "/images/before-after/bedroom-before-after.png",
+    "Before and after: one bedroom photo redesigned into softer, warmer tones",
+    "Real tool output — strength 45 of 100, warm classic: softer tones, warmer light.",
+    3616,
+    1205,
+  ),
+  exterior: figure(
+    "/images/before-after/exterior-before-after.png",
+    "Before and after: the same house photo with a curb-appeal refresh",
+    "Real tool output — curb-appeal refresh at strength 60 of 100, same roofline.",
+    1740,
+    1300,
+  ),
+  // The copy promises the live tool here: "The tool sits directly below."
+  "run-your-own": (
+    <RedesignTool toolId="interior" styles={interiorStyles} strings={uiStringsFor("en")} offer={null} />
+  ),
+};
+
+export function BeforeAfterPage({ content, config }: NativeRouteProps) {
+  const ctas = content.ctas ?? [];
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main>
+        <section className="page-head wrap">
+          <h1>{content.h1}</h1>
+          <p className="lede">{renderCopy(content.heroText)}</p>
+          {ctas.length ? (
+            <div className="ss-closing-action">
+              {ctas.map((cta) => (
+                <a
+                  key={cta.href}
+                  className={cta.primary ? "ss-primary" : "ss-secondary"}
+                  href={cta.href}
+                >
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </section>
+        <PageSections
+          sections={content.sections}
+          faq={content.faq}
+          closingAction={<a href="/redesign-room/">Redesign your own room now.</a>}
+          media={media}
+        />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
+
+export default BeforeAfterPage;

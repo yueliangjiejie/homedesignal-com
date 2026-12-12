@@ -52,6 +52,7 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
     { label: strings.navExteriorDesign, href: "/exterior-design/" },
     { label: strings.navCompare, href: "/compare/home-design-ai/" },
     { label: strings.navDesignStyles, href: "/styles/" },
+    { label: strings.navBeforeAfter, href: "/before-after/" },
   ];
   const group: HeaderGroup = {
     label: strings.navToolsLabel,
