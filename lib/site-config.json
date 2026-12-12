@@ -1735,12 +1735,14 @@
     }
   ],
   "footerNote": "Homedesignal Com is an independent site run by its owner and is not affiliated with any design software brand. Redesigns are visual previews, not construction plans or professional design advice.",
+  "contactEmail": "hello@homedesignal.com",
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-11M7KV0N1K",
     "plausible": {
