@@ -36,6 +36,7 @@ export function PageSections({
   closingAction,
   toolNode,
   media,
+  asides,
 }: {
   sections: readonly CopySection[];
   faq?: readonly Faq[];
@@ -44,6 +45,8 @@ export function PageSections({
   toolNode?: ReactNode;
   /** Extra evidence (a figure drawn in code) for sections named by id. */
   media?: Readonly<Record<string, ReactNode>>;
+  /** Sections whose evidence sits beside the prose in the kit's aside slot. */
+  asides?: Readonly<Record<string, ReactNode>>;
 }) {
   const blocks = sections.map((s) => {
     const points: Point[] | undefined = s.items?.map((item, i) => ({
@@ -53,19 +56,20 @@ export function PageSections({
     }));
     const table = s.table;
     return (
-      <Section key={s.id} id={s.id} title={words(s.title)} band={s.id === "closing"}>
+      <Section key={s.id} id={s.id} title={words(s.title)} band={s.id === "closing"} aside={asides?.[s.id]}>
         {s.id === "tool" && toolNode ? toolNode : s.body ? <p>{renderCopy(s.body)}</p> : null}
         {points ? <Points items={points} /> : null}
         {media?.[s.id] ?? null}
         {s.steps?.length ? (
-          <ol className="steps">
-            {s.steps.map((step, i) => (
-              <li key={`${s.id}-step-${i}`}>
-                {step.title ? <strong>{step.title}</strong> : null}
-                {renderCopy(step.body ?? (typeof step === "string" ? step : ""))}
-              </li>
-            ))}
-          </ol>
+          <Points
+            ordered
+            className="steps"
+            items={s.steps.map((step, i) => ({
+              key: `${s.id}-step-${i}`,
+              title: step.title ? words(step.title) : undefined,
+              text: renderCopy(step.body ?? (typeof step === "string" ? step : "")),
+            }))}
+          />
         ) : null}
         {table ? (
           <div className="table-wrap">

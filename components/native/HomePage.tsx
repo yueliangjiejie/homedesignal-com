@@ -74,6 +74,7 @@ function WhoItsForFigure() {
 export function HomePage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
   const display = (content as unknown as { display?: string }).display;
+  const heroPoints = (content as unknown as { heroPoints?: readonly string[] }).heroPoints;
   const h1Split = content.h1.includes(" | ")
     ? [content.h1.slice(0, content.h1.indexOf(" | ")), content.h1.slice(content.h1.indexOf(" | ") + 3)]
     : [content.h1, ""];
@@ -92,7 +93,16 @@ export function HomePage({ content }: NativeRouteProps) {
             <RedesignTool toolId="interior" styles={interiorStyles} strings={t} offer={null} />
           </div>
           <div className="hero-lead">
-            <p className="lede">{renderCopy(content.heroText)}</p>
+            <div>
+              <p className="lede">{renderCopy(content.heroText)}</p>
+              {heroPoints?.length ? (
+                <ul className="hero-points">
+                  {heroPoints.map((p, i) => (
+                    <li key={i}>{renderCopy(p)}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
             <SplitRoomFigure />
           </div>
         </section>
@@ -100,7 +110,8 @@ export function HomePage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">{t.navCta}</a>}
-          media={{ styles: <StylesFigure />, "who-its-for": <WhoItsForFigure /> }}
+          media={{ styles: <StylesFigure /> }}
+          asides={{ "who-its-for": <WhoItsForFigure /> }}
         />
       </main>
       <SiteFooter />

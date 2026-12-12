@@ -3,7 +3,12 @@
   "description": "Free AI home design: upload a room photo, pick a style, and get a redesign that keeps its walls and windows. Runs on your device, no sign-up, no watermark.",
   "h1": "AI Home Design – Redesign Your Room From a Photo",
     "display": "A redesign that knows which walls to keep.",
-  "heroText": "Upload a photo of one room, choose a design style, and get a redesigned image of that same room. Free ai room design runs on your own device: your photo never leaves it, no sign-up is needed, and free results come without a watermark. The redesign keeps the room's walls, windows and layout, so you see the change on your actual room, shown beside the original and ready to download. This is ai home design for people who want a real answer about their own space before they spend money on paint, furniture or a designer.",
+  "heroText": "Upload a photo of one room, choose a design style, and get a redesigned image of that same room.",
+  "heroPoints": [
+    "Free ai room design runs on your own device: your photo never leaves it, no sign-up is needed, and free results come without a watermark.",
+    "The redesign keeps the room's walls, windows and layout, so you see the change on your actual room, shown beside the original and ready to download.",
+    "This is ai home design for people who want a real answer about their own space before they spend money on paint, furniture or a designer."
+  ],
   "ctas": [
     {
       "label": "Redesign my room",
@@ -17,15 +22,15 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Use the upload control at the top of the tool, or drag a photo onto it. JPEG, PNG or WebP up to 30 MB, up to 1800 px on the long edge; phone photos are fine.",
+          "body": "Drag a photo onto the tool or use its upload control: JPEG, PNG or WebP up to 30 MB and 1800 px on the long edge. Phone photos are fine.",
           "title": "Upload a photo of one room"
         },
         {
-          "body": "One of four presets, and the strength slider: lower keeps more of your original light and colour, higher takes the style further. Each run is free, so trying several looks is the normal way to use it.",
+          "body": "Pick one of four presets and set the strength: lower keeps more of your original light and colour, higher takes the style further. Each run is free, so trying several looks is normal.",
           "title": "Choose a style and strength"
         },
         {
-          "body": "Original and redesign sit side by side, split by a brass seam you can drag to check any detail. The download is one PNG named room-redesign-<style>.png, without a watermark.",
+          "body": "Original and redesign sit side by side, split by a brass seam you can drag to check any detail. The download is one watermark-free PNG named room-redesign-<style>.png.",
           "title": "Compare, then download"
         }
       ],
@@ -123,14 +128,14 @@
       "title": "Where your photo goes"
     },
     {
-      "body": "The tool at the top of this page is ready: upload a photo, pick a style, set the strength, and press start.",
+      "body": "A redesign of your own room is one click away.",
       "id": "closing",
       "title": "Try it on your own room"
     }
   ],
   "faq": [
     {
-      "answer": "No. The free redesign runs in your browser: you upload a photo, pick a style, set the strength and get the result without signing up or paying. Nothing about the free path asks for an account.",
+      "answer": "No. The free redesign runs entirely in your browser, and nothing about the free path asks for an account, a sign-in or payment.",
       "question": "Do I need to create an account to redesign a room?"
     },
     {
