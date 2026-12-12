@@ -7,17 +7,16 @@
     "/images/styles-scandi-room.png",
     "/images/vision-manifest.json",
     "/images/who-its-for-photo.png",
-    "/images/entities/free.svg",
-    "/images/entities/pro.svg",
-    "/images/entities/pro-yearly.svg",
-    "/images/entities/credit-pack.svg",
-    "/images/entities/pricing-price.svg",
-    "/images/entities/pricing-minutes.svg",
-    "/images/entities/pricing-expiry.svg",
-    "/images/entities/pricing-signin.svg",
-    "/images/entities/pricing-bestfor.svg",
-    "/images/entities/pro-monthly.svg",
-    "/images/entities/pro-yearly.svg"
+    "/images/entities/homedesignal-com.svg",
+    "/images/entities/homedesignsai.svg",
+    "/images/entities/aihomedesign.svg",
+    "/images/entities/home-design-ai.svg",
+    "/images/entities/interior-ai.svg",
+    "/images/entities/plan-where-runs.svg",
+    "/images/entities/plan-signin.svg",
+    "/images/entities/plan-minutes.svg",
+    "/images/entities/plan-expiry.svg",
+    "/images/entities/plan-best-for.svg"
   ],
   "missing": []
 }

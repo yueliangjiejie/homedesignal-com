@@ -1,113 +1,95 @@
 {
-  "title": "AI Room Design – Redesign Your Room From a Photo | Homedesignal Com",
-  "description": "Upload a photo of your room and redesign your room in a new style with AI. Free on your device, walls and windows stay put, download without a watermark.",
-  "h1": "AI Room Redesign – New Styles for Your Own Room Photo",
-  "heroText": "Pick a style, upload one photo of your room, and see that same room redesigned. The free result is made on your own device in seconds: no sign-up, no watermark on the download, and your photo never leaves your phone or computer. For a sharper, more realistic render, the paid plan renders the same room in the cloud with more detail.",
+  "title": "AI Room Design from a Photo – Free Tool | Homedesignal Com",
+  "description": "Upload a room photo, pick a style, and get a free AI room design that keeps your walls, windows and layout. Runs on your device, no sign-up, no watermark.",
+  "h1": "AI Room Design from a Photo",
+  "heroText": "This free AI room design tool redraws the room in your photo in the style you choose, keeping the walls, windows and layout you already have. It runs on your device, so your photo stays with you. There is no sign-up and no watermark on your result: you get a before and after view and can download the redesigned image straight away.",
   "ctas": [
     {
-      "label": "Redesign your room",
+      "label": "Redesign my room",
       "href": "/redesign-room/",
       "primary": true
     },
     {
-      "label": "See plans",
-      "href": "/pricing/",
+      "label": "Try exterior design",
+      "href": "/exterior-design/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Redesign Your Room From a Photo",
-      "body": "This is the site's ai room design tool set up for interior rooms. Give it one clear photo of a single room, pick one of the four styles, set the strength slider, and it returns a before-and-after of that same room made in your browser: the walls, windows and layout stay pixel for pixel where they were, while the colour and light take on the style. You can drag the brass seam between original and redesign to compare any detail, and download the result as one PNG without a watermark. For house exteriors, use [AI exterior design](/exterior-design/)."
-    },
-    {
-      "id": "styles",
-      "title": "Styles You Can Pick",
-      "body": "Each style changes how the room reads — its light, colour and mood — not where its walls and windows sit. The presets that ship with the room redesign are:",
-      "items": [
-        {
-          "title": "Modern minimal",
-          "body": "Cool, even light with lowered colour noise and a quieter palette: the room reads calm and uncluttered."
-        },
-        {
-          "title": "Scandinavian",
-          "body": "Brighter exposure, softened colour and a warm pale cast — the light-wood, white-wall look."
-        },
-        {
-          "title": "Industrial",
-          "body": "Deeper contrast, desaturated colour and a darker overall grade for a loft-like mood."
-        },
-        {
-          "title": "Warm classic",
-          "body": "A warm sepia-leaning grade with richer colour: wood tones and classic warmth."
-        }
-      ]
+      "title": "Room redesign tool",
+      "body": "The tool sits above this text. Upload one photo of a room, choose a design style, and render: the redesigned image appears beside your original, ready to download."
     },
     {
       "id": "how-it-works",
-      "title": "How AI Room Redesign Works",
-      "body": "The whole job is four steps, and the first useful result arrives before you have made an account:",
+      "title": "How it works",
+      "body": "Three steps and about a minute.",
       "steps": [
         {
-          "title": "Take a photo of the room",
-          "body": "Stand where the whole room fits in frame and the light is even. One room per photo works best; JPEG, PNG and WebP up to 30 MB are accepted."
+          "title": "Upload a photo",
+          "body": "Take one photo of the room from standing height, with the walls and windows in frame. Good light and a tidy room give the cleanest result."
         },
         {
-          "title": "Choose a style and strength",
-          "body": "Pick the look you want from the four styles, then set how far it goes with the strength slider — lower keeps more of your original, higher takes the style further."
+          "title": "Pick a design style",
+          "body": "Choose modern, Scandinavian, industrial, japandi and more. Each style changes furniture, colours and materials while the room itself stays recognisable."
         },
         {
-          "title": "Run the redesign",
-          "body": "The tool restyles the photo in your browser, keeping walls, windows and the layout exactly in place while the colour and light take on the style. A progress bar shows each stage."
+          "title": "Compare before and after",
+          "body": "The redesigned image renders beside your original photo, so you can see exactly what changed and what stayed in place."
         },
         {
-          "title": "Compare and download",
-          "body": "The original and the redesign sit side by side, split by a brass seam you can drag. Save the result as a PNG named room-redesign-<style>.png, with no watermark."
+          "title": "Download the image",
+          "body": "Save the redesigned image for a mood board, a talk with your contractor, or a listing. Free results carry no watermark."
         }
       ]
     },
     {
-      "id": "privacy",
-      "title": "Where Your Photo Goes",
-      "body": "The free result is made on your own device, and the photo you upload stays there: it is never sent to a server. Only a paid cloud render sends your photo to the site's own storage, and it is used to make your render. If you would rather keep every photo on your device, the free path needs nothing from you. Read the [privacy policy](/privacy/) for the full detail."
-    },
-    {
-      "id": "closing",
-      "title": "Try It on Your Own Room",
-      "body": "The tool at the top of this page is ready; no account is needed for the free result.",
-      "steps": [
+      "id": "styles",
+      "title": "Styles and rooms",
+      "body": "An AI interior design pass works on any room you can photograph, and the result is one of the realistic renders you judge a renovation by: furniture, colour and light in your actual room.",
+      "items": [
         {
-          "title": "Redesign your room",
-          "body": "Upload a photo, pick a style, set the strength, and see your room in a new look in seconds."
+          "title": "Living room redesign",
+          "body": "See new sofa layouts, shelving, lighting and colour schemes in your own living room before you move a single piece of furniture."
+        },
+        {
+          "title": "AI kitchen design",
+          "body": "Point the camera at your kitchen to preview new cabinets, worktops and colour schemes before you spend money on the real renovation."
+        },
+        {
+          "title": "Bedrooms and home offices",
+          "body": "Restyle a bedroom around calm colours and better storage, or test desk and shelving arrangements in a home office."
         }
       ]
+    },
+    {
+      "id": "on-your-device",
+      "title": "Your photo stays on your device",
+      "body": "The free tool runs entirely in your browser on your own device: your photo is never uploaded, there is no account, and nothing counts your uses. If you want a stronger render from a cloud model, the paid plan on the [pricing page](/pricing/) adds cloud minutes. Questions about a result? Write to us through the form on the [contact page](/contact/) and include the photo and the result you expected."
+    },
+    {
+      "id": "start",
+      "title": "Redesign a room now",
+      "body": "Upload your photo above and see your room in a new style."
     }
   ],
   "faq": [
     {
-      "question": "Is the AI room redesign free?",
-      "answer": "Yes. The free redesign runs on your own device: you upload a photo, pick a style, and get the result without signing up or paying. The paid plan adds cloud renders, which are higher-detail and handled on the site's server; those are on the pricing page, never mixed into the free result."
-    },
-    {
-      "question": "Will the redesigned room keep my walls and windows?",
-      "answer": "That is the point of the tool. It restyles your own photo, so walls, windows, furniture and layout stay exactly where they are; the style pass changes the colour, contrast and light of the same picture. Nothing is redrawn or invented."
-    },
-    {
-      "question": "Does the download have a watermark?",
-      "answer": "No. Both the free on-device result and the paid cloud render download without a watermark, so you can use the image for your own plans, mood boards or a contractor brief. The free download is one PNG named room-redesign-<style>.png."
-    },
-    {
-      "question": "What does the strength slider do?",
-      "answer": "It sets how far the style goes. At low strength the redesign stays close to your original light and colour; at high strength it takes the full grade of the style. Adjusting it and rerunning is free and takes seconds."
+      "question": "Is this AI room design tool really free?",
+      "answer": "Yes. The room redesign runs on your device in the browser, so it costs nothing to use and needs no sign-up. Free results have no watermark and you can download them. The paid plan from $13 a month adds cloud minutes for heavier renders."
     },
     {
       "question": "What kind of photo works best?",
-      "answer": "One room per photo, taken straight on with even light, and nothing covering the main walls or windows. Phone photos are fine; the tool needs a clear view of the room it is restyling, not a professional shot."
+      "answer": "One photo of a single room, taken from standing height, with the walls and windows in frame and the room reasonably tidy. Daylight photos give cleaner results than dark or heavily filtered ones. Avoid wide-angle shots that bend the walls."
     },
     {
-      "question": "How is this different from just browsing interior design photos?",
-      "answer": "Browsing shows you someone else's room. This restyles your room, with its real walls, windows and layout kept in place, so what you see is a direction for the space you actually have — fast enough to try several looks in one sitting."
+      "question": "Will the redesign keep my walls, windows and layout?",
+      "answer": "Yes. The tool keeps the room's structure: walls, windows, doors and the position of large fixed features stay where they are. What changes is furniture, colours, materials and decoration, so the result shows your room, not a different one."
+    },
+    {
+      "question": "Are the renders realistic?",
+      "answer": "The renders are realistic enough to judge colours, furniture and mood in your own room, which is what most people need before a renovation. They are a visual preview, not a construction plan: exact dimensions and product models are not part of the result."
     }
   ],
   "schema": {
@@ -115,41 +97,25 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Homedesignal Com – AI Room Redesign",
+        "name": "Homedesignal Com Room Redesign",
         "applicationCategory": "DesignApplication",
-        "operatingSystem": "Web",
+        "operatingSystem": "Web browser",
+        "url": "https://homedesignal.com/redesign-room/",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "description": "Redesign your room from a photo with AI. The free result runs on your own device and keeps walls, windows and layout in place."
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the AI room redesign free?",
+            "name": "Is this AI room design tool really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The free redesign runs on your own device: you upload a photo, pick a style, and get the result without signing up or paying. The paid plan adds cloud renders, which are higher-detail and handled on the site's server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will the redesigned room keep my walls and windows?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The tool treats your walls, windows and layout as fixed features and changes colours, furniture and finishes to match the style you picked."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the download have a watermark?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Both the free on-device result and the paid cloud render download without a watermark."
+              "text": "Yes. The room redesign runs on your device in the browser, so it costs nothing to use and needs no sign-up. Free results have no watermark and you can download them. The paid plan from $13 a month adds cloud minutes for heavier renders."
             }
           },
           {
@@ -157,15 +123,23 @@
             "name": "What kind of photo works best?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One room per photo, taken straight on with even light, and nothing covering the main walls or windows."
+              "text": "One photo of a single room, taken from standing height, with the walls and windows in frame and the room reasonably tidy. Daylight photos give cleaner results than dark or heavily filtered ones. Avoid wide-angle shots that bend the walls."
             }
           },
           {
             "@type": "Question",
-            "name": "How is this different from just browsing interior design photos?",
+            "name": "Will the redesign keep my walls, windows and layout?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Browsing shows someone else's room. This redesigns your room, keeping its real walls, windows and layout in place."
+              "text": "Yes. The tool keeps the room's structure: walls, windows, doors and the position of large fixed features stay where they are. What changes is furniture, colours, materials and decoration, so the result shows your room, not a different one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the renders realistic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The renders are realistic enough to judge colours, furniture and mood in your own room, which is what most people need before a renovation. They are a visual preview, not a construction plan: exact dimensions and product models are not part of the result."
             }
           }
         ]

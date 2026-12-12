@@ -1,51 +1,25 @@
 {
-  "title": "Cookie Notice – Homedesignal Com",
-  "description": "What Homedesignal Com stores in your browser, why, and how to control or delete it from your own browser settings.",
-  "h1": "Cookie Notice",
-  "heroText": "Homedesignal Com keeps this page short because it uses few cookies. Some are needed for the site to work at all; the rest exist only if you sign in or buy a plan. You can clear or block any of them from your browser settings at any time, and the free tool keeps working.",
+  "title": "Cookie Policy – Homedesignal Com",
+  "description": "The cookies Homedesignal Com uses: what they do, what we don't track, and how to control them in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies-we-use",
-      "title": "The cookies this site sets",
-      "body": "Two kinds. Nothing here follows you to other websites, and nothing is used to build an advertising profile.",
-      "items": [
-        {
-          "title": "Strictly necessary",
-          "body": "A short-lived session cookie set only after you sign in or buy, so the site remembers you between pages. Without an account you never receive it."
-        },
-        {
-          "title": "Preference",
-          "body": "A small entry that remembers choices you made, such as a design style you picked last time, so you do not have to choose it again."
-        }
-      ]
+      "id": "what-we-use",
+      "title": "What we use",
+      "body": "The site uses a small number of cookies needed to keep it working and to process payments, such as remembering your checkout session. We do not run advertising cookies or sell cookie data."
     },
     {
-      "id": "your-control",
-      "title": "How to control cookies",
-      "body": "Every browser lets you view, block and delete cookies in its settings, and clearing them never breaks the free tool. For the rest of how your data is handled, see the [privacy policy](/privacy/) and the [terms of service](/terms/).",
-      "items": [
-        {
-          "title": "Delete everything",
-          "body": "Clearing site data in your browser removes every cookie this site set. You simply sign in again next time you need your account."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do cookies store my photos?",
-      "answer": "No. Photos you upload for a free redesign never leave your device, and cookie storage is never used for image data. Saved cloud results live in your account, not in a cookie."
-    },
-    {
-      "question": "Do you use advertising or tracking cookies?",
-      "answer": "No. This site sets no advertising, analytics or cross-site tracking cookies. The only cookies are the session and preference cookies described above."
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser settings at any time; blocking the ones above may stop checkout from working. How we handle the data behind them is on the [privacy policy](/privacy/) page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Notice",
-    "description": "The cookies Homedesignal Com sets, why, and how to control them."
+    "@type": "Article",
+    "headline": "Cookie Policy – Homedesignal Com",
+    "description": "What cookies the site uses and how to control them in your browser."
   }
 }
