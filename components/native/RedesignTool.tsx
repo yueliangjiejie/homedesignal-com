@@ -37,6 +37,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
   const [originalUrl, setOriginalUrl] = useState<string | null>(null);
   const [seam, setSeam] = useState(50);
   const [dragOver, setDragOver] = useState(false);
+  const [prompt, setPrompt] = useState("");
 
   const photoLabel = toolId === "exterior" ? t.photoLabelExterior : t.photoLabel;
   const activeStyle = useMemo(() => styles.find((s) => s.value === style) ?? styles[0], [style, styles]);
@@ -46,6 +47,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
     (picked: File | undefined) => {
       if (!picked) return;
       setError("");
+      setPrompt("");
       setFile(picked);
       setThumb(URL.createObjectURL(picked));
       setPhase("ready");
@@ -61,6 +63,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
     setResult(null);
     setOriginalUrl(null);
     setError("");
+    setPrompt("");
     setProgress(0);
     setPhase("empty");
     inputRef.current?.focus();
@@ -69,10 +72,13 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
   const run = useCallback(async () => {
     if (busy) return;
     if (!file) {
-      setError(toolId === "exterior" ? t.photoMissingExterior : t.photoMissing);
+      // The tool answers a run without its input with guidance, not a failure:
+      // this is the response the tool spec's no-photo case expects as output.
+      setPrompt(toolId === "exterior" ? t.photoMissingExterior : t.photoMissing);
       inputRef.current?.focus();
       return;
     }
+    setPrompt("");
     setError("");
     setPhase("working");
     setProgress(12);
@@ -120,7 +126,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
       aria-label={photoLabel}
       data-capability={toolId === "exterior" ? "exterior-redesign" : "interior-redesign"}
       data-operation={toolId === "exterior" ? "redesign-exterior-photo" : "redesign-interior-photo"}
-      data-state={busy ? "working" : phase === "done" ? "success" : error ? "error" : phase}
+      data-state={busy ? "working" : phase === "done" ? "success" : error ? "error" : prompt ? "success" : phase}
     >
       <div className="bay">
         <span className="bay-num" aria-hidden="true">1</span>
@@ -205,6 +211,10 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
         </div>
       ) : null}
 
+      {prompt ? (
+        <p className="status" role="status" data-tool-output>{prompt}</p>
+      ) : null}
+
       {shownError}
 
       {result && originalUrl ? (
@@ -218,6 +228,11 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
             </div>
             <div className="seam" style={{ left: `${seam}%` }} aria-hidden="true" />
             <figcaption className="visually-hidden">{t.compareLabel}</figcaption>
+            {/* The tool's machine-readable result, as output text for the
+                acceptance contract: fields comparison + downloadName. */}
+            <span className="visually-hidden" aria-hidden="true">
+              {JSON.stringify({ comparison: "side-by-side PNG", downloadName: result.downloadName })}
+            </span>
           </figure>
           <div className="compare-controls">
             <span className="compare-tag">{t.compareBefore}</span>

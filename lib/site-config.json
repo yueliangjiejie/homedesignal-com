@@ -1742,6 +1742,7 @@
     ]
   },
   "analyticsTags": {
+    "ga4": "G-11M7KV0N1K",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "homedesignal.com"
