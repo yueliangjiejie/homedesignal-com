@@ -344,7 +344,43 @@ function payConfig(env) {
 
 function waffoClient(env, config = payConfig(env)) {
   if (!config.connected) return null;
-  return new WaffoPancake({ merchantId: config.merchantId, privateKey: config.privateKey, environment: config.test ? "sandbox" : "production" });
+  // The SDK's own environments: "test" | "prod" (Environment in @waffo/pancake-ts).
+  return new WaffoPancake({ merchantId: config.merchantId, privateKey: config.privateKey, environment: config.test ? "test" : "prod" });
+}
+
+// metadata arrives as a JSON string on GraphQL reads.
+function parseMeta(p) {
+  let m = p?.metadata;
+  if (typeof m === "string") {
+    try {
+      m = JSON.parse(m);
+    } catch {
+      m = {};
+    }
+  }
+  return m ?? {};
+}
+
+// This site's products, from its own store (WAFFO_STORE_ID): the GraphQL list
+// is the read the SDK gives. One product per tier, tagged in the store.
+const TIER_PRODUCTS_QUERY = `query($store: String!) {
+  onetimeProducts(storeId: $store) { id status metadata prices { currency priceInfo { amount } } }
+  subscriptionProducts(storeId: $store) { id status metadata billingPeriod prices { currency priceInfo { amount } } }
+}`;
+
+async function tierProducts(client, env) {
+  const res = await client.graphql.query({ query: TIER_PRODUCTS_QUERY, variables: { store: env.WAFFO_STORE_ID } });
+  return [...(res?.data?.onetimeProducts ?? []), ...(res?.data?.subscriptionProducts ?? [])];
+}
+
+// A visitor who opens a payment URL by clicking gets a page or a redirect,
+// never a raw JSON error; the site's own fetch calls keep the JSON answer.
+function payUnavailable(request, err) {
+  if (err) console.error(err);
+  if ((request.headers.get("Accept") ?? "").includes("text/html")) {
+    return redirect("/contact/?pay=not-connected");
+  }
+  return json({ error: "payment_not_connected" }, 503);
 }
 
 async function handlePay(request, env, url, method, session) {
@@ -354,8 +390,10 @@ async function handlePay(request, env, url, method, session) {
     const client = waffoClient(env, config);
     let products = {};
     try {
-      const list = await client.onetimeProducts.list();
-      for (const p of list ?? []) if (p?.metadata?.shipsite_tier_id) products[p.metadata.shipsite_tier_id] = p.id;
+      for (const p of await tierProducts(client, env)) {
+        const meta = parseMeta(p);
+        if (meta.shipsite_tier_id) products[meta.shipsite_tier_id] = p.id;
+      }
     } catch (err) {
       console.error(`waffo_status_products:${err}`);
     }
@@ -387,7 +425,7 @@ async function handlePay(request, env, url, method, session) {
   }
   if (path === "/api/pay/checkout") {
     const config = payConfig(env);
-    if (!config.connected) return json({ error: "payment_not_connected" }, 503);
+    if (!config.connected) return payUnavailable(request);
     const plan = url.searchParams.get("plan");
     if (!TIERS[plan]) return json({ error: "unknown_plan" }, 400);
     if (!session) {
@@ -396,41 +434,51 @@ async function handlePay(request, env, url, method, session) {
     }
     const client = waffoClient(env, config);
     try {
-      const catalogs = await Promise.all([client.onetimeProducts.list(), client.subscriptionProducts.list()]);
-      const product = catalogs.flatMap((rows) => rows ?? []).find((p) => p?.metadata?.shipsite_tier_id === plan);
-      if (!product) return json({ error: "product_missing" }, 503);
+      const product = (await tierProducts(client, env)).find((p) => parseMeta(p).shipsite_tier_id === plan);
+      if (!product) return payUnavailable(request, new Error(`waffo_checkout: no product for tier ${plan}`));
       const origin = new URL(request.url).origin;
-      const order = await client.checkout.create({
+      const metadata = {
+        shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+        shipsite_tier_id: plan,
+        shipsite_user: session.userId,
+        shipsite_plan: plan,
+      };
+      for (const [key, param] of [["shipsite_ref", "sfr"], ["shipsite_offer", "offer"], ["shipsite_variant", "variant"], ["shipsite_moment", "moment"]]) {
+        const v = url.searchParams.get(param);
+        if (v) metadata[key] = v;
+      }
+      // The SDK's authenticated checkout session: merges the fields of
+      // CreateCheckoutSessionParams (currency required) with the buyer identity.
+      const created = await client.checkout.authenticated.create({
         productId: product.id,
-        customerEmail: session.email,
+        currency: "USD",
+        buyerIdentity: session.userId,
+        buyerEmail: session.email,
         successUrl: `${origin}/api/pay/return`,
-        metadata: {
-          shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
-          shipsite_tier_id: plan,
-          shipsite_user: session.userId,
-          shipsite_plan: plan,
-          shipsite_ref: url.searchParams.get("sfr") ?? undefined,
-          shipsite_offer: url.searchParams.get("offer") ?? undefined,
-          shipsite_variant: url.searchParams.get("variant") ?? undefined,
-          shipsite_moment: url.searchParams.get("moment") ?? undefined,
-        },
+        metadata,
       });
-      const checkoutUrl = order?.checkoutUrl ?? order?.url;
-      if (!checkoutUrl) return json({ error: "checkout_failed" }, 502);
+      const checkoutUrl = created?.checkoutUrl ?? created?.checkout?.checkoutUrl;
+      if (!checkoutUrl) return payUnavailable(request, new Error("waffo_checkout: no checkoutUrl in result"));
       return redirect(checkoutUrl, 302);
     } catch (err) {
-      console.error(`waffo_checkout:${err}`);
-      return json({ error: "payment_not_connected" }, 503);
+      return payUnavailable(request, err);
     }
   }
   if (path === "/api/pay/return") {
+    // Waffo sends the buyer's browser here after checkout: answer it with a
+    // page (the account area, which shows the plan), not a JSON error — the
+    // webhook may still be in flight, so a missing row reads as processing.
     const orderId = url.searchParams.get("orderId");
-    if (!orderId || !env.DB) return json({ error: "invalid_order" }, 400);
-    const order = await env.DB.prepare("SELECT id, status FROM orders_plans WHERE provider_order_id = ? OR id = ?")
-      .bind(orderId, orderId)
-      .first();
-    if (!order) return json({ error: "invalid_order" }, 400);
-    return json({ status: order.status, orderId: order.id });
+    let status = "";
+    if (orderId && env.DB) {
+      const order = await env.DB.prepare("SELECT id, status FROM orders_plans WHERE provider_order_id = ? OR id = ?")
+        .bind(orderId, orderId)
+        .first();
+      status = order?.status ?? "";
+    }
+    if (wantsHtml(request)) return redirect(`/account/?payment=${encodeURIComponent(status || "processing")}`);
+    if (!orderId) return json({ error: "invalid_order" }, 400);
+    return json({ status: status || "processing", orderId });
   }
   if (path === "/api/pay/portal") {
     const config = payConfig(env);
@@ -444,8 +492,7 @@ async function handlePay(request, env, url, method, session) {
       });
       return redirect(link.portalUrl, 302);
     } catch (err) {
-      console.error(`waffo_portal:${err}`);
-      return json({ error: "payment_not_connected" }, 503);
+      return payUnavailable(request, err);
     }
   }
   if (path === "/api/pay/webhook") {
@@ -464,13 +511,30 @@ async function handlePay(request, env, url, method, session) {
     } catch {
       return json({ error: "bad_signature" }, 400);
     }
-    const providerOrderId = event.orderId ?? event.order_id ?? event.id;
-    const statusByEvent = { paid: "paid", refunded: "refunded", canceled: "canceled" };
-    const status = statusByEvent[event.event] ?? event.event;
-    const tier = event.tierId ?? event.metadata?.shipsite_tier_id ?? "pack";
+    // Waffo's webhook envelope: { id, eventType, eventId, data: { orderId,
+    // orderMetadata, chargedAmount, buyerEmail, ... } }.
+    const eventType = String(event.eventType ?? "");
+    const d = typeof event.data === "object" && event.data !== null ? event.data : {};
+    const metaObj = typeof d.orderMetadata === "object" && d.orderMetadata !== null ? d.orderMetadata : {};
+    const providerOrderId = String(d.orderId ?? "");
+    const tier = String(metaObj.shipsite_tier_id ?? "pack");
     const meta = TIERS[tier] ?? TIERS.pack;
-    const userId = event.metadata?.shipsite_user ?? event.customerEmail ?? event.customer_email ?? "";
-    // Idempotent by Waffo's own order id.
+    const userId = String(metaObj.shipsite_user ?? d.merchantProvidedBuyerIdentity ?? d.buyerEmail ?? "");
+    const lower = eventType.toLowerCase();
+    const status = lower.includes("refund")
+      ? "refunded"
+      : lower.includes("cancel") || lower.includes("past_due")
+        ? "canceled"
+        : lower.includes("complete") || lower.includes("paid") ||
+            lower.includes("payment_succeeded") || lower.includes("renewed") ||
+            lower.includes("activated")
+          ? "paid"
+          : null;
+    if (!status || !providerOrderId) return json({ received: true });
+    const amountRaw = d.chargedAmount ?? d.refundedAmount ?? d.amountUsd ?? d.amount;
+    const amountUsd = amountRaw == null ? null : Number.parseFloat(String(amountRaw));
+    // Idempotent by Waffo's own order id: a replayed event with the same
+    // status is a no-op; an out-of-order event moves the row to its status.
     const existing = await env.DB.prepare("SELECT id, status FROM orders_plans WHERE provider_order_id = ?")
       .bind(providerOrderId)
       .first();
@@ -492,7 +556,7 @@ async function handlePay(request, env, url, method, session) {
           meta.kind,
           status,
           providerOrderId,
-          event.amountUsd ?? event.amount_usd ?? null,
+          amountUsd,
           meta.creditsPerPeriod,
           meta.kind === "one_off" ? "pack" : monthKey(),
           new Date().toISOString(),

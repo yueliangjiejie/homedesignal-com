@@ -29,6 +29,7 @@ export type PlansStrings = {
   planCtaProMonthly: string;
   planCtaProYearly: string;
   planCtaPack: string;
+  billingPortal: string;
   tableCheckedNote: string;
 };
 
@@ -88,6 +89,9 @@ export function PlansBlock({
           <a className="plan-cta plan-cta-ghost" href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack" rel="nofollow">{t.planCtaPack}</a>
         </article>
       </div>
+      <p className="plans-manage">
+        <a className="plan-cta plan-cta-ghost" href="/api/pay/portal" data-shipsite-billing-portal rel="nofollow">{t.billingPortal}</a>
+      </p>
       {table ? (
         <>
           <table className="price-table">
