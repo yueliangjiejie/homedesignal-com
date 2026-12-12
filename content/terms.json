@@ -1,8 +1,8 @@
 {
-  "title": "Terms of Service | Homedesignal Com",
-  "description": "The terms for using Homedesignal Com: what the tool does, your rights to the photos you submit, subscriptions and billing, and acceptable use.",
+  "title": "Terms of Service — Homedesignal Com",
+  "description": "Terms of Service for Homedesignal Com: data practices, commitments, and how to reach the operator.",
   "h1": "Terms of service",
-  "heroText": "These terms govern your use of Homedesignal Com. By using the site or buying a plan, you accept them.",
+  "heroText": "This page states the terms of service for Homedesignal Com. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
@@ -35,6 +35,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
+    "dateModified": "2026-12-12",
     "publisher": {
       "@type": "Organization",
       "name": "Homedesignal Com"

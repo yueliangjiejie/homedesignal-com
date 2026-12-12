@@ -1,10 +1,20 @@
 {
-  "title": "Cookie Notice – Homedesignal Com",
-  "description": "What Homedesignal Com stores in your browser, why, and how to control or delete it from your own browser settings.",
+  "title": "Cookie Policy — Homedesignal Com",
+  "description": "Cookie Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Notice",
-  "heroText": "Homedesignal Com keeps this page short because it uses few cookies. Some are needed for the site to work at all; the rest exist only if you sign in or buy a plan. You can clear or block any of them from your browser settings at any time, and the free tool keeps working.",
+  "heroText": "This page states the cookie policy for Homedesignal Com. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they are set, and you will be able to block them in your browser settings at any time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and brand names belong to their respective owners and are used for identification only."
+    },
     {
       "id": "cookies-we-use",
       "title": "The cookies this site sets",
@@ -45,7 +55,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice",
-    "description": "The cookies Homedesignal Com sets, why, and how to control them."
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-12"
   }
 }

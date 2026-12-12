@@ -1,10 +1,15 @@
 {
-  "title": "Privacy Policy | Homedesignal Com",
-  "description": "How Homedesignal Com handles your photos and data: free previews never leave your device, cloud renders send only the photo you submit, and payments run through a separate payment processor.",
-  "h1": "Privacy policy",
-  "heroText": "This policy states what Homedesignal Com collects, what stays on your device, and what a cloud render sends to our server.",
+  "title": "Privacy Policy — Homedesignal Com",
+  "description": "Privacy Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Homedesignal Com. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) — used to do the job the visitor asked for, kept only for the request and not kept after it unless the visitor saves it; it is processed by the visitor's own browser, or by the OpenAI API for the paid tools that run on a server. Account email — given at sign-in, used for sign-in, purchases and the receipts and notices that go with them, kept while the account is open and deleted on request; processed by the site's sign-in provider. Payment details — used to take payment; held by the payment provider, never by this site."
+    },
     {
       "id": "free-lane",
       "title": "Free previews stay on your device",
@@ -35,6 +40,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
+    "dateModified": "2026-12-12",
     "publisher": {
       "@type": "Organization",
       "name": "Homedesignal Com"

@@ -1,8 +1,8 @@
 {
-  "title": "Refund Policy – Homedesignal Com",
-  "description": "When Homedesignal Com refunds a plan or credit pack, how to ask, and how fast a refund is handled. Written in plain sentences.",
+  "title": "Refund Policy — Homedesignal Com",
+  "description": "Refund Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "Homedesignal Com sells two things: the Pro plan and one-time credit packs. If a purchase did not deliver what its page promised, you get your money back. This page says when, and how to ask.",
+  "heroText": "This page states the refund policy for Homedesignal Com. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
@@ -83,6 +83,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Refund Policy",
-    "description": "When Homedesignal Com refunds a plan or credit pack and how to ask."
+    "dateModified": "2026-12-12"
   }
 }
