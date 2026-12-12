@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-12 · Maker chose build: The working copy starts this time and the whole failed check clears: every one of the 34 items in .shipsite/plan/build-fixes/README.md is fixed in its named fil — why: The last build never ran: the working copy could not start because the platform returned HTTP 500 serving this version's source (run_8ef996aa-cb8, both the site-engineer and the repair agent hit the same first run_command error). That is a (from run_8ef996aa-cb8)
 
 ## Open issues
 _(none yet)_

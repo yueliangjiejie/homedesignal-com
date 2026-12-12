@@ -1,35 +1,44 @@
 {
-  "title": "Terms of Service – Homedesignal Com",
-  "description": "The terms for using Homedesignal Com: what the tool does, what you may upload, how purchases and credits work, and the limits of our responsibility.",
-  "h1": "Terms of Service",
-  "heroText": "",
+  "title": "Terms of Service — Homedesignal Com",
+  "description": "Terms of Service for Homedesignal Com: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of service",
+  "heroText": "This page states the terms of service for Homedesignal Com. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "using-the-tool",
-      "title": "Using the tool",
-      "body": "Homedesignal Com redesigns photos of rooms and house exteriors in the style you choose. The service is provided as it is; we aim for realistic results but do not guarantee that every render meets your expectations."
+      "id": "service",
+      "title": "What the service does",
+      "body": "Homedesignal Com redesigns photos: given a photo of a room and a chosen style, it produces a redesigned image of that same room keeping its walls, windows and layout; given a photo of a house exterior, it produces a redesigned exterior keeping the building's structure and fixed features. Free previews run on your own device; cloud renders run on our server and are metered in cloud renders as described on the [pricing page](/pricing/)."
     },
     {
-      "id": "photos-you-upload",
-      "title": "Photos you upload",
-      "body": "Only upload photos you have the right to use. You keep the rights to your photos and to the images you create with them; we claim no ownership of either. Do not use the service to produce anything unlawful."
+      "id": "your-photos",
+      "title": "Your photos and the results",
+      "body": "You must own the photos you submit or have permission to use them, and photos of people or private spaces require the consent of those shown. You keep the rights to your photos. The redesigned results are for your own use; we claim no ownership of them."
     },
     {
-      "id": "purchases",
-      "title": "Purchases and credits",
-      "body": "Paid plans buy cloud minutes by the month, the year, or as a one-time pack. Minutes are for producing redesigned images on our server and have no cash value. Cancellation and refund terms are set out on the [refund policy](/refund/) page, and purchases are handled by Stripe under its own terms."
+      "id": "billing",
+      "title": "Subscriptions, packs and refunds",
+      "body": "Paid plans and credit packs are billed at the prices shown at checkout. Subscriptions renew each period until you cancel, and cancelling keeps your cloud renders until the end of the period you paid for. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the service to produce misleading images of real properties for sale or rent, images of people, or anything unlawful. We may suspend accounts that break these rules."
     },
     {
       "id": "liability",
-      "title": "Limits of responsibility",
-      "body": "We are not liable for indirect losses or for how you use the images you create. Nothing in these terms removes rights you have under consumer law that cannot be waived. Questions about these terms go through the [contact form](/contact/)."
+      "title": "No design advice, no warranty",
+      "body": "Results are visual concepts, not construction plans, measurements or professional design advice. The service is provided as is; verify anything you act on with a qualified professional. Homedesignal Com is an independent site and is not affiliated with any design brand, software or retailer it may name in its guides."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service – Homedesignal Com",
-    "description": "What the tool does, what you may upload, how purchases and credits work, and the limits of our responsibility."
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-12",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com"
+    }
   }
 }

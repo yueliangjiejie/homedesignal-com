@@ -1,49 +1,52 @@
 {
-  "title": "Contact Homedesignal Com",
-  "description": "Write to Homedesignal Com about a result, a missing feature, billing or your data. The message form goes straight to the site's owner.",
-  "h1": "Contact Homedesignal Com",
-  "heroText": "",
+  "title": "Contact Us | Homedesignal Com",
+  "description": "Write to Homedesignal Com through the message form: questions about a result, the paid plans, billing, or your photos and account.",
+  "h1": "Contact us",
+  "heroText": "Homedesignal Com is an independent site run by its owner. The message form below is the fastest way to reach us, and every message is read.",
   "ctas": [
     {
-      "label": "Write to us",
+      "label": "Send a message",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "messages",
-      "title": "What you can write about",
-      "body": "The message form on this page goes straight to the owner of Homedesignal Com. It is an independent site run by its owner, and every message is read by a person. Tell us which kind of message yours is, and include what each kind needs:",
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Tell us what you were doing and what you expected, and we can act on the message instead of guessing.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Attach the photo you used and say what you expected instead of what you got. A room type or style name helps us reproduce it."
+          "body": "Say which room photo you used, which style you picked, what the result showed, and what you expected instead."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you tried to do and where you got stuck. Feature requests shape what gets built next."
+          "title": "A missing feature or a style",
+          "body": "Name the tool (room or exterior) and the feature or style you looked for."
         },
         {
-          "title": "Billing or refunds",
-          "body": "Include the email address you paid with and roughly when. Cancellation and refund terms are on the [refund policy](/refund/) page."
+          "title": "A plan, billing or refund question",
+          "body": "Say which plan or pack you bought, the date, and what happened at checkout or renewal."
         },
         {
-          "title": "Your data",
-          "body": "Ask us to delete your data or a photo, and say what to remove. What we keep and why is on the [privacy policy](/privacy/) page."
+          "title": "Privacy or deletion requests",
+          "body": "Say what you want removed and which email address the purchase was made with, so we can find it."
         }
       ]
     },
     {
-      "id": "limits",
+      "id": "what-we-cannot-help",
       "title": "What we cannot help with",
-      "body": "We cannot give personal design consultations, take phone calls, or help with other websites' tools. For how the tool works, the guide on the home page answers most questions."
+      "body": "We cannot give interior-design or construction advice for your home, and we cannot redesign a photo of a person or a space you do not have the right to use. We also cannot take payment details over messages: purchases happen only through the checkout on the site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Homedesignal Com",
-    "description": "Write to Homedesignal Com about a result, a missing feature, billing or your data."
+    "@type": "WebPage",
+    "name": "Contact Us",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com"
+    }
   }
 }

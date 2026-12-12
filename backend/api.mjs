@@ -579,6 +579,20 @@ export async function handleApi(request, env) {
       if (!env.DB) return json({ error: "storage_unavailable" }, 503);
       return await handleEvents(request, env);
     }
+    if (url.pathname === "/api/_site/weekly-results") {
+      // The pricing page's "real results this week" line (owner request
+      // orq_r1jlwt4l1c): the honest count of completed tool runs in the last
+      // 7 days, read from the same event store the kit writes. Never invented.
+      if (method !== "GET") return json({ error: "method_not_allowed" }, 405);
+      if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+      const row = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ?")
+        .bind(new Date(Date.now() - 7 * 86400000).toISOString())
+        .first();
+      const response = json({ count: row?.n ?? 0 });
+      response.headers.set("Cache-Control", "no-store");
+      return response;
+    }
     if (url.pathname.startsWith("/api/auth/")) {
       return (await handleAuth(request, env, url)) ?? json({ error: "not_found" }, 404);
     }

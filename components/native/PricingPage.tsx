@@ -1,6 +1,7 @@
 import { PageSections, renderCopy } from "./SectionBody";
 import { Section } from "@/components/Layout";
 import { PlansBlock, type PlanTable } from "./PlansBlock";
+import { ResultsTrust } from "@/components/site/ResultsTrust";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -34,6 +35,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <Section id="plans" title={renderCopy(plans.title)}>
             <p>{renderCopy(plans.body)}</p>
             <PlansBlock items={plans.items ?? []} table={plans.table} strings={t} />
+            <ResultsTrust />
             <p className="plans-note">{renderCopy(t.pricingNote)}</p>
           </Section>
         ) : null}
