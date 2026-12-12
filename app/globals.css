@@ -418,3 +418,56 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
 .dropzone .dz-title {
   font-weight: 600;
 }
+
+/* Reading measure: the kit's 80ch holds about 95 characters of prose at this
+   type size (post-launch finding on the privacy page); every reading section
+   keeps its prose at a measure a visitor can hold (45-90 characters). */
+.ss-section[data-reading] { --ss-measure: 70ch; }
+
+/* One-screen loop: after a run the inputs and the start control sit beside
+   the result, so choose, run, compare, download and start over share one
+   1440x900 screen (post-launch finding on the tool page). */
+@media (min-width: 1024px) {
+  .tool:has(.has-result) {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+  .tool:has(.has-result) > * { grid-column: 1; }
+  .tool:has(.has-result) > .bay { margin-block-end: 16px; }
+  .tool:has(.has-result) > .result-bay {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-block-start: 0;
+  }
+  .tool:has(.has-result) .compare {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+  }
+  .tool:has(.has-result) .compare > img {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 340px;
+    margin-inline: auto;
+  }
+  /* Billing at a glance: the strip of steps under the plans' notes. */
+  .pay-flow ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pay-flow li {
+    flex: 1 1 160px;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border, #d8d4cc);
+    border-radius: 10px;
+  }
+  .pay-flow li strong { display: block; }
+}

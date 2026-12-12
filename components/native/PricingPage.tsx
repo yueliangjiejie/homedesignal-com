@@ -37,6 +37,15 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <PlansBlock items={plans.items ?? []} table={plans.table} strings={t} />
             <ResultsTrust />
             <p className="plans-note">{renderCopy(t.pricingNote)}</p>
+            <figure className="pay-flow">
+              <ol>
+                <li><strong>1 · Free preview</strong> $0, on your device, no sign-up</li>
+                <li><strong>2 · Cloud render</strong> metered in cloud renders, in high resolution</li>
+                <li><strong>3 · Pro</strong> $13 a month, 640 cloud renders, cancel any time</li>
+                <li><strong>4 · Credit pack</strong> $6.99 once, 160 renders that never expire</li>
+              </ol>
+              <figcaption>The steps a redesign goes through, and what each costs.</figcaption>
+            </figure>
           </Section>
         ) : null}
         {billingFaq && faq.length ? (
