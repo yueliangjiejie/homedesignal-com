@@ -1,0 +1,52 @@
+{
+  "title": "Contact Us | Homedesignal Com",
+  "description": "Write to Homedesignal Com through the message form: questions about a result, the paid plans, billing, or your photos and account.",
+  "h1": "Contact us",
+  "heroText": "Homedesignal Com is an independent site run by its owner. The message form below is the fastest way to reach us, and every message is read.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Tell us what you were doing and what you expected, and we can act on the message instead of guessing.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say which room photo you used, which style you picked, what the result showed, and what you expected instead."
+        },
+        {
+          "title": "A missing feature or a style",
+          "body": "Name the tool (room or exterior) and the feature or style you looked for."
+        },
+        {
+          "title": "A plan, billing or refund question",
+          "body": "Say which plan or pack you bought, the date, and what happened at checkout or renewal."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Say what you want removed and which email address the purchase was made with, so we can find it."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot give interior-design or construction advice for your home, and we cannot redesign a photo of a person or a space you do not have the right to use. We also cannot take payment details over messages: purchases happen only through the checkout on the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Us",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com"
+    }
+  }
+}
