@@ -1,0 +1,205 @@
+{
+  "title": "AI Interior Design Styles: See Each on Your Own Room",
+  "description": "Learn the major interior design styles, then preview each on your own room photo — every style section ends in a one-click preset of our AI redesign tool.",
+  "h1": "AI Interior Design Styles — and What Each Looks Like in Your Room",
+  "heroText": "Most renovation money is wasted on a style the owner could never actually name — they liked a picture, ordered pieces, and the room came out as three ideas fighting each other. This page fixes the first half of that: each style below is described by the things you can point at in your own room — materials, palette, lines, lighting — so you know exactly what you are asking for. The second half is ours: every style section ends in a one-click preset of our AI redesign tool, so you can see that style on a photo of your actual room, not on a staged showroom set.",
+  "ctas": [
+    {
+      "label": "Redesign your room",
+      "href": "/redesign-room/",
+      "primary": true
+    },
+    {
+      "label": "See modern minimal on your room",
+      "href": "/redesign-room/?style=modern-minimal"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-read-a-style",
+      "title": "How to Read a Style Before You Spend on It",
+      "body": "A style is not a mood word — it is a short list of physical decisions. Stand in your room (or in the inspiration photo you saved) and read these four things in order; whatever you can name is what you are actually buying:",
+      "items": [
+        {
+          "title": "Materials",
+          "body": "What the surfaces are made of: painted flat-front cabinetry, pale wood floors, exposed brick, rattan, linen. Materials are the largest single cost in a redesign, so name them first."
+        },
+        {
+          "title": "Palette",
+          "body": "How many colors the room allows itself and how dark they go. Restrained styles live on two or three tones; relaxed styles layer more and tolerate pattern."
+        },
+        {
+          "title": "Lines",
+          "body": "The shape of the big pieces: straight and square to the room, or softened and curved; furniture hugging the floor or standing tall; ornament present or absent."
+        },
+        {
+          "title": "Lighting",
+          "body": "Where light comes from and how it feels: hidden and even, warm and pooled, or raw and industrial. Lighting is the cheapest element to change and the one that makes a style read as real."
+        }
+      ]
+    },
+    {
+      "id": "modern-minimal",
+      "title": "Modern Minimal",
+      "body": "You can spot modern minimal in your own room by what is missing: no clutter on surfaces, no visible handles, no pattern for its own sake. It is the style that treats empty space as part of the design. If your instinct is “just make it calm and clean,” this is the preset to run first:",
+      "items": [
+        {
+          "title": "Materials and surfaces",
+          "body": "Smooth, flat-front cabinetry and uncluttered counters — every surface either works or disappears into the wall."
+        },
+        {
+          "title": "Palette",
+          "body": "Whites and greys, with at most one accent color; if the room feels busy, it is almost always the palette that broke."
+        },
+        {
+          "title": "Lines",
+          "body": "Straight edges, everything square to the room, hardware hidden or absent."
+        },
+        {
+          "title": "Lighting",
+          "body": "Recessed or linear fixtures you barely notice — the light is even, so the cleanliness does the decorating."
+        }
+      ]
+    },
+    {
+      "id": "japandi",
+      "title": "Japandi",
+      "body": "Japandi is the Japanese–Scandinavian blend: the calm of Nordic lightness with the Japanese discipline of fewer, better objects. In your own room it shows up as low furniture, visible warm wood, and a room that seems to exhale. It suits small rooms and renters, because most of the effect comes from arrangement and finish rather than construction:",
+      "items": [
+        {
+          "title": "Materials",
+          "body": "Pale warm wood, paper and linen textures, handmade ceramics — natural surfaces, imperfect on purpose."
+        },
+        {
+          "title": "Palette",
+          "body": "Warm neutrals: oatmeal, clay, soft black. Nothing loud, nothing sterile-white."
+        },
+        {
+          "title": "Lines",
+          "body": "Low-slung furniture with clean but softened edges; the eye travels across the room, not up it."
+        },
+        {
+          "title": "Lighting",
+          "body": "Warm and diffused — pools of light from lamps at seating height rather than one bright overhead."
+        }
+      ]
+    },
+    {
+      "id": "scandinavian",
+      "title": "Scandinavian",
+      "body": "Scandinavian design was built for long dark winters, so its whole logic is to grab and multiply light: pale floors, white walls, and textiles that make the brightness feel warm rather than clinical. You recognize it in a room by how much daylight it seems to hold onto. It is the most forgiving style for an ordinary room with ordinary windows:",
+      "items": [
+        {
+          "title": "Materials",
+          "body": "Light woods everywhere — pale floors, birch and ash furniture — kept natural rather than stained dark."
+        },
+        {
+          "title": "Palette",
+          "body": "White walls as the base, with one or two muted colors doing quiet work."
+        },
+        {
+          "title": "Textiles",
+          "body": "Cozy and functional: wool throws, simple cushions, a rug you actually walk on. Comfort is the point, not an accessory."
+        },
+        {
+          "title": "Lighting",
+          "body": "Layered lamps fighting the dark season — several warm light sources instead of one ceiling fixture."
+        }
+      ]
+    },
+    {
+      "id": "industrial-loft",
+      "title": "Industrial Loft",
+      "body": "Industrial style makes a feature of structure other styles hide: brick left exposed, pipes and ducts kept visible, metal doing decorative work. In your own room it reads as raw surfaces paired with black metal frames and substantial, simple furniture. It works best in rooms that already have something honest to show — a decent ceiling height, an old radiator, good light:",
+      "items": [
+        {
+          "title": "Materials",
+          "body": "Exposed brick, raw concrete or worn wood, and black metal window frames and shelving."
+        },
+        {
+          "title": "Palette",
+          "body": "Browns, greys and blacks — the colors the materials already are, with almost nothing painted over them."
+        },
+        {
+          "title": "Lines",
+          "body": "Open structure: high ceilings left visible, ducts and pipes accepted as part of the room's geometry."
+        },
+        {
+          "title": "Lighting",
+          "body": "Metal pendants and bare-bulb fixtures — light fixtures you can name as objects, not recessed fittings you forget."
+        }
+      ]
+    },
+    {
+      "id": "farmhouse-traditional",
+      "title": "Farmhouse & Traditional",
+      "body": "These are the styles for owners who want classic over trendy: rooms that read as warm, familiar and character-rich rather than styled for a photo. Farmhouse leans rural and practical; traditional leans formal symmetry and detail. Both share the same test in your own room — does it look like it has been loved for years, not installed last month:",
+      "items": [
+        {
+          "title": "Materials",
+          "body": "Natural wood, stone, and shaker-style cabinetry; in traditional rooms, moldings and panelled doors carry the character."
+        },
+        {
+          "title": "Palette",
+          "body": "Warm creams, sage, deep reds and navy — colors with history rather than colors from this year's catalog."
+        },
+        {
+          "title": "Lines",
+          "body": "Substantial furniture, symmetric arrangements, detail at the edges: trim, hardware, a proper mantel."
+        },
+        {
+          "title": "Lighting",
+          "body": "Warm fixtures with presence — a statement pendant or table lamps with shades — so the room feels gathered, not lit."
+        }
+      ]
+    },
+    {
+      "id": "coastal-bohemian",
+      "title": "Coastal & Bohemian",
+      "body": "These two are the relaxed, personal styles — both are built from texture and light rather than strict rules, which is why they are easy to start and easy to get half-right. Coastal chases the airy feel of a seaside house; bohemian layers collected, lived-in pieces until the room feels like you. In your own room, coastal shows up as brightness and lightness, bohemian as layered warmth:",
+      "items": [
+        {
+          "title": "Coastal materials and palette",
+          "body": "Light cottons and linen, whitewashed surfaces, whites and blues — a room that feels like a window is always open somewhere."
+        },
+        {
+          "title": "Bohemian materials and palette",
+          "body": "Rattan, layered patterned textiles, plants, and warm earthy colors — collected over time, not bought as a set."
+        },
+        {
+          "title": "Lines",
+          "body": "Loose and informal in both: seating pulled into conversations, nothing rigidly square to the walls."
+        },
+        {
+          "title": "Lighting",
+          "body": "Natural light is the main fixture — sheer coverings, mirrors bouncing daylight, warm lamps filling only the corners."
+        }
+      ]
+    },
+    {
+      "id": "see-it-on-your-photo",
+      "title": "See a Style on Your Own Photo",
+      "body": "A style gallery can show you a showroom; only your own photo can tell you whether the style suits your room. Every preset on this page is a one-click setting of the same AI redesign tool at [/redesign-room/](/redesign-room/): click one, upload a normal photo of your room, and the tool runs that style on it — keeping your original walls, windows and layout in place, changing finishes, color and light instead. There is no pricing, paywall or upgrade standing between you and the result. Scroll back up, pick the style you can now name, and redesign your room.",
+      "items": [
+        {
+          "title": "Why your photo beats a gallery",
+          "body": "Showroom photos are chosen because the style flatters them. Your room has your ceiling height, your window placement, your awkward corner — the preset on your photo answers the question a gallery never can: what would this look like here?"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account before a preset shows me anything?",
+      "answer": "No. The first useful result arrives before any sign-up: upload your photo, run the preset, see the redesign. Free downloads carry no watermark and no artificial expiry."
+    },
+    {
+      "question": "What kind of photo works best with a style preset?",
+      "answer": "A normal daytime phone photo of one room, taken with the walls and windows in frame. The redesign works from the structure in your picture, so the more of the room the photo honestly shows, the more useful the result."
+    },
+    {
+      "question": "Can I run several styles on the same photo to compare?",
+      "answer": "Yes — that is the point of reading the styles first. Upload once and try the presets you narrowed this page down to, then compare the results side by side before you buy anything."
+    }
+  ]
+}

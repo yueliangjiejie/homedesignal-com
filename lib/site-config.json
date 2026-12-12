@@ -279,6 +279,17 @@
       "navLabel": "Compare",
       "lastModified": "2026-12-12",
       "canonical": "/compare/home-design-ai/"
+    },
+    {
+      "path": "/styles/",
+      "contentKey": "styles",
+      "role": "tool_variant",
+      "title": "AI Interior Design Styles: See Each on Your Own Room",
+      "description": "Learn the major interior design styles, then preview each on your own room photo — every style section ends in a one-click preset of our AI redesign tool.",
+      "index": true,
+      "navLabel": "Design Styles",
+      "lastModified": "2026-12-12",
+      "canonical": "/styles/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
         {
           "label": "Compare",
           "href": "/compare/home-design-ai/"
+        },
+        {
+          "label": "Design Styles",
+          "href": "/styles/"
         }
       ]
     }
@@ -1719,6 +1734,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Design Styles",
+          "href": "/styles/"
         }
       ]
     },

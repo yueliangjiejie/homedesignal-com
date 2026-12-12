@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { loadPhoto, renderRedesign, yieldFrame, type RedesignResult, type RedesignStyle } from "@/lib/redesign-engine";
 import { OfferCard, offerIsShowable } from "@/components/Paywall";
@@ -42,6 +42,13 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
   const photoLabel = toolId === "exterior" ? t.photoLabelExterior : t.photoLabel;
   const activeStyle = useMemo(() => styles.find((s) => s.value === style) ?? styles[0], [style, styles]);
   const busy = phase === "working";
+
+  // A style preset link (/redesign-room/?style=<preset>) opens the tool with
+  // that style already picked, so one click lands the visitor on their style.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("style");
+    if (wanted && styles.some((s) => s.value === wanted)) setStyle(wanted);
+  }, [styles]);
 
   const accept = useCallback(
     (picked: File | undefined) => {
