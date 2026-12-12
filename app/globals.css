@@ -111,24 +111,29 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
    the working tool right; the lede paragraph and the split-room figure sit
    under the headline on desktop and BELOW the tool on a phone, so the first
    screen at 390x844 is headline + tool. */
+/* Home hero: the headline first, then the working tool, then the lede and the
+   split-room figure below the tool — on phone and desktop alike, so the first
+   screen leads with the tool itself. */
 .first {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-areas: "head tool" "lead tool";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "tool" "lead";
   grid-auto-rows: min-content;
-  gap: 12px 44px;
+  gap: 28px;
   padding-top: 44px;
   padding-bottom: 64px;
   align-items: start;
 }
 .hero-head { grid-area: head; }
-.hero-lead { grid-area: lead; }
+.hero-lead { grid-area: lead; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 44px; align-items: start; }
 .tool-slot { grid-area: tool; }
 .hero-head h1 { font-size: clamp(30px, 2.4vw, 34px); font-weight: 700; margin: 0; }
 .h1-brand { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
 .h1-display { margin: 16px 0 0; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.25; font-weight: 600; color: var(--text); max-width: 22ch; }
-.hero-lead .lede { margin: 18px 0 0; font-size: var(--type-lead); line-height: 1.55; color: var(--muted); max-width: 44ch; }
-.hero-lead .media-figure { margin-top: 28px; }
+.hero-lead .lede { margin: 0; font-size: var(--type-lead); line-height: 1.55; color: var(--muted); max-width: 44ch; }
+.hero-lead .media-figure { margin-top: 0; }
+ol.steps li strong { display: block; }
+ol.steps li + li { margin-block-start: var(--space-s, 0.6em); }
 @media (max-width: 900px) {
   .first {
     display: grid !important;
@@ -136,6 +141,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
     grid-template-areas: "head" "tool" "lead" !important;
     gap: 24px !important;
   }
+  .hero-lead { grid-template-columns: 1fr; }
   .hero-head { grid-area: head !important; }
   .tool-slot { grid-area: tool !important; }
   .hero-lead { grid-area: lead !important; }

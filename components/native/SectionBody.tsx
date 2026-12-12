@@ -62,7 +62,6 @@ export function PageSections({
             {s.steps.map((step, i) => (
               <li key={`${s.id}-step-${i}`}>
                 {step.title ? <strong>{step.title}</strong> : null}
-                {step.title && step.body ? <br /> : null}
                 {renderCopy(step.body ?? (typeof step === "string" ? step : ""))}
               </li>
             ))}
@@ -94,6 +93,10 @@ export function PageSections({
       </Section>
     );
   });
+  // The "closing" section is the page's last word, so it renders after the
+  // FAQ: a visitor convinced by the page ends one click from the tool.
+  const mains = blocks.filter((b) => b.key !== "closing");
+  const closing = blocks.find((b) => b.key === "closing");
   const questions = faq?.length ? (
     <Section id="faq" title="Frequently asked questions">
       <div className="faq">
@@ -108,8 +111,9 @@ export function PageSections({
   ) : null;
   return (
     <>
-      {blocks}
+      {mains}
       {questions}
+      {closing}
     </>
   );
 }

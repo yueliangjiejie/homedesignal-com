@@ -67,18 +67,6 @@ function WhoItsForFigure() {
     </figure>
   );
 }
-function GoodPhotoFigure() {
-  return (
-    <figure className="media-figure">
-      <img
-        src="/images/good-photo-phone.png"
-        alt="Hands holding a phone level, photographing a bright dining area in daylight"
-        loading="lazy"
-      />
-      <figcaption>A level, daylight shot with the whole room in frame — the kind of photo the style pass grades best.</figcaption>
-    </figure>
-  );
-}
 
 /** The home's approved first screen: headline and brand-voice line on the
  *  left, the working tool card on the right; the lede and figure follow on a
@@ -112,7 +100,7 @@ export function HomePage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">{t.navCta}</a>}
-          media={{ styles: <StylesFigure />, "who-its-for": <WhoItsForFigure />, "good-photos": <GoodPhotoFigure /> }}
+          media={{ styles: <StylesFigure />, "who-its-for": <WhoItsForFigure /> }}
         />
       </main>
       <SiteFooter />

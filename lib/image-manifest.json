@@ -31,22 +31,6 @@
       }
     ]
   },
-  "/images/good-photo-phone.png": {
-    "width": 867,
-    "height": 1300,
-    "variants": [
-      {
-        "src": "/images/derived/good-photo-phone.w480.avif",
-        "width": 480,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/good-photo-phone.w480.webp",
-        "width": 480,
-        "format": "webp"
-      }
-    ]
-  },
   "/images/room-variant-bedroom.png": {
     "width": 1880,
     "height": 1255,

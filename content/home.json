@@ -13,28 +13,23 @@
   ],
   "sections": [
     {
-      "body": "Upload one photo of a room, pick a style, and the tool returns a before-and-after of that same room, made in your browser in seconds. It accepts JPEG, PNG or WebP up to 30 MB and works at up to 1800 px on the long edge. You choose one of four design styles, set how strong the restyle should be with the strength slider, and press the one button. A progress bar shows the work honestly; when it finishes, the original and the redesign sit side by side, split by a brass seam you can drag to compare any part of the room. The download is one PNG named room-redesign-<style>.png. The free result needs no account and no sign-in.",
-      "id": "tool",
-      "title": "The tool on this page"
-    },
-    {
-      "body": "Three steps, and the free result needs no account:",
+      "body": "Upload one photo of a room, pick a style, and the tool returns a before-and-after of that same room, made in your browser in seconds. The free result needs no account and no sign-in, and it works best on a clear photo of a single room in even daylight — the [photo checklist](/redesign-room/#how-it-works) has the detail:",
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Use the upload control at the top of the tool, or drag a photo onto it. One clear photo of a single room is enough; JPEG, PNG and WebP up to 30 MB all work, and phone photos are fine.",
+          "body": "Use the upload control at the top of the tool, or drag a photo onto it. JPEG, PNG or WebP up to 30 MB, up to 1800 px on the long edge; phone photos are fine.",
           "title": "Upload a photo of one room"
         },
         {
-          "body": "Pick one of the four styles and set the strength slider: lower keeps more of your original light and colour, higher takes the style further. Ten percent steps are enough to find the look you want.",
-          "title": "Choose a design style"
+          "body": "One of four presets, and the strength slider: lower keeps more of your original light and colour, higher takes the style further. Each run is free, so trying several looks is the normal way to use it.",
+          "title": "Choose a style and strength"
         },
         {
-          "body": "The result appears below the tool as one image: your original on the left, the redesign on the right, a brass seam between them. Drag the seam slider to check any detail, then download the PNG. It carries no watermark.",
-          "title": "Compare and download"
+          "body": "Original and redesign sit side by side, split by a brass seam you can drag to check any detail. The download is one PNG named room-redesign-<style>.png, without a watermark.",
+          "title": "Compare, then download"
         }
       ],
-      "title": "How it works"
+      "title": "How the tool works"
     },
     {
       "body": "The free result is honest because it is your own photo, restyled in place:",
@@ -47,16 +42,12 @@
         {
           "body": "The style pass re-grades the photo — contrast, colour balance, light temperature — toward the look you picked. The furniture you own and the positions it is in stay in the picture; the mood around it changes.",
           "title": "Layout stays, mood changes"
-        },
-        {
-          "body": "The exterior tool works the same way on a house photo: the structure and fixed features stay, while the facade takes on the chosen treatment.",
-          "title": "The same rule outside"
         }
       ],
       "title": "What stays the same"
     },
     {
-      "body": "Each style changes what the room feels like — light, colour and contrast — not where its walls and windows sit. The presets that ship with the tool are:",
+      "body": "Each style changes what the room feels like — light, colour and contrast — not where its walls and windows sit. Each run applies one style, so a result always tells you which style made it. The presets that ship with the tool are:",
       "id": "styles",
       "items": [
         {
@@ -74,14 +65,6 @@
         {
           "body": "A warm sepia-leaning grade with richer colour: wood tones and classic warmth.",
           "title": "Warm classic"
-        },
-        {
-          "body": "Each run applies one style. The tool does not mix presets, so a result always tells you which style made it.",
-          "title": "One style per run"
-        },
-        {
-          "body": "Run the same photo through several styles and keep the downloads you like. The style name is part of every file name, so the results stay easy to tell apart.",
-          "title": "Compare styles on the same room"
         }
       ],
       "title": "Design styles to try"
@@ -125,52 +108,14 @@
               "160 cloud renders that never expire, with nothing to renew"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-09"
+        ]
       },
       "title": "Free use and the paid option"
     },
     {
-      "body": "The tool was built for people who have a real room and a real decision to make about it, not for browsing pictures of other people's houses.",
+      "body": "The tool was built for people who have a real room and a real decision to make about it, not for browsing pictures of other people's houses: homeowners planning a change, renters who cannot change much, and small-scale agents who want honest, brighter listing photos.",
       "id": "who-its-for",
-      "items": [
-        {
-          "body": "See your own room in a calmer, brighter or warmer grade before you choose paint, lighting or textiles.",
-          "title": "Homeowners planning a change"
-        },
-        {
-          "body": "A restyle of your own photo costs nothing and moves nothing, so you can try a direction without touching the wall.",
-          "title": "Renters who cannot change much"
-        },
-        {
-          "body": "Give listing photos a consistent, brighter treatment fast, and show buyers the before-and-after honestly.",
-          "title": "Small-scale agents with listings"
-        }
-      ],
       "title": "Who this is for"
-    },
-    {
-      "body": "The style pass can only work with what the photo gives it, so the photo decides the result:",
-      "id": "good-photos",
-      "items": [
-        {
-          "body": "Even, natural light gives the style pass something steady to grade; mixed lamps and dark corners come through in the result.",
-          "title": "Shoot in daylight"
-        },
-        {
-          "body": "The grade applies to what the photo shows, so a photo that shows the whole room reads as a redesigned room.",
-          "title": "Get the whole room in frame"
-        },
-        {
-          "body": "A straight-on, level photo keeps the before-and-after easy to compare across the seam.",
-          "title": "Keep the camera level"
-        },
-        {
-          "body": "The result is a restyle of your photo — a fast way to see a direction — not a photograph of a finished renovation.",
-          "title": "Judge the result for what it is"
-        }
-      ],
-      "title": "Getting a result worth keeping"
     },
     {
       "body": "The free result is made entirely in your browser: the photo is read, restyled and saved on your own device, and it is never sent to a server. Only a paid cloud render sends your photo anywhere, and then only to the site's own storage to make your render. The [privacy policy](/privacy/) has the full detail.",
@@ -197,7 +142,7 @@
       "question": "How long does a redesign take?"
     },
     {
-      "answer": "One clear photo of a single room, taken straight on in even daylight, with the whole room in frame. JPEG, PNG and WebP up to 30 MB all work; phone photos are fine.",
+      "answer": "One clear photo of a single room, taken straight on in even daylight, with the whole room in frame. The result is a restyle of your own photo — the room's real walls and layout, graded toward the style — so the clearer the photo, the more faithful the redesign.",
       "question": "What kind of photo gives the best result?"
     },
     {
