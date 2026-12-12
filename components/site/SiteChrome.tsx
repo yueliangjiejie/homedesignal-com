@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer, Header, type HeaderGroup } from "@/components/Layout";
+import { AnalyticsTags } from "@/components/site/AnalyticsTags";
 import type { SiteConfig } from "@/lib/content";
 import { siteConfig as defaultConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -56,14 +57,18 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
     )),
   };
   return (
-    <Header
-      brand={<Brand config={config} />}
-      links={<NavLinks config={config} currentPath={currentPath} />}
-      group={group}
-      actions={<a className="nav-cta" href="/#tool">{strings.navCta}</a>}
-      menuLabel={strings.menuLabel}
-      className="site-header"
-    />
+    <>
+      {/* The owner's analytics tags: one loader per page, mounted on the shared chrome. */}
+      <AnalyticsTags />
+      <Header
+        brand={<Brand config={config} />}
+        links={<NavLinks config={config} currentPath={currentPath} />}
+        group={group}
+        actions={<a className="nav-cta" href="/#tool">{strings.navCta}</a>}
+        menuLabel={strings.menuLabel}
+        className="site-header"
+      />
+    </>
   );
 }
 
