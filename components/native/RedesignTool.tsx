@@ -130,13 +130,10 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
     >
       <div className="bay">
         <span className="bay-num" aria-hidden="true">1</span>
-        <label htmlFor="photo-input">{photoLabel}</label>
-        <div
-          className={`dropzone${file ? " has-file" : ""}${dragOver ? " drag" : ""}`}
-          onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={(e) => { e.preventDefault(); setDragOver(false); accept(e.dataTransfer.files?.[0]); }}
-        >
+        {/* The label is the upload box: a visible edge with the Choose file
+            control inside it, so the visitor sees a control, not a caption. */}
+        <label htmlFor="photo-input" className="dropzone">
+          <span className="dz-title">{photoLabel}</span>
           <button type="button" className="btn-file" onClick={() => inputRef.current?.click()}>
             {file ? t.choosePhotoAgain : t.choosePhoto}
           </button>
@@ -150,7 +147,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
           ) : (
             <span className="dz-hint">{t.photoHint}</span>
           )}
-        </div>
+        </label>
         <input
           ref={inputRef}
           id="photo-input"

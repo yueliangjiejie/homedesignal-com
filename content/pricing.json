@@ -103,8 +103,7 @@
             "recordKey": "pricing-bestfor",
             "observedAt": "2026-12-09"
           }
-        ],
-        "lastCheckedAt": "2026-12-09"
+        ]
       }
     },
     {
@@ -139,7 +138,7 @@
     },
     {
       "question": "Do free previews ever run out?",
-      "answer": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. Only cloud renders are limited, and only on the paid plans."
+      "answer": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. And when a cloud-render allowance does run out, the free preview keeps working — only the high-resolution render waits for the next cycle or a credit pack."
     },
     {
       "question": "How do I cancel Pro?",
@@ -185,7 +184,7 @@
             "name": "Do free previews ever run out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. Only cloud renders are limited, and only on the paid plans."
+              "text": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. And when a cloud-render allowance does run out, the free preview keeps working — only the high-resolution render waits for the next cycle or a credit pack."
             }
           },
           {

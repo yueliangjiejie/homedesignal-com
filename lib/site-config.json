@@ -914,15 +914,15 @@
           },
           {
             "type": "prose",
-            "source": "service"
+            "source": "using-the-tool"
           },
           {
             "type": "prose",
-            "source": "your-photos"
+            "source": "photos-you-upload"
           },
           {
             "type": "prose",
-            "source": "billing"
+            "source": "purchases"
           },
           {
             "type": "prose",
