@@ -79,14 +79,14 @@ export function PlansBlock({
           <p className="plan-desc only-monthly">{proDesc}</p>
           <p className="plan-price only-yearly">{yearlyPrice}</p>
           <p className="plan-desc only-yearly">{yearlyDesc}</p>
-          <a className="plan-cta plan-cta-ghost only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" rel="nofollow">{t.planCtaProMonthly}</a>
-          <a className="plan-cta plan-cta-ghost only-yearly" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" rel="nofollow">{t.planCtaProYearly}</a>
+          <a className="plan-cta plan-cta-ghost only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro" data-shipsite-checkout data-product="pro" rel="nofollow">{t.planCtaProMonthly}</a>
+          <a className="plan-cta plan-cta-ghost only-yearly" href="/api/pay/checkout?plan=pro-annual" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-annual" data-shipsite-checkout data-product="pro-annual" rel="nofollow">{t.planCtaProYearly}</a>
         </article>
         <article className="plan-card">
           <h3>{pack.title}</h3>
           <p className="plan-price">{packPrice}</p>
           <p className="plan-desc">{packDesc}</p>
-          <a className="plan-cta plan-cta-ghost" href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack" rel="nofollow">{t.planCtaPack}</a>
+          <a className="plan-cta plan-cta-ghost" href="/api/pay/checkout?plan=pack" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pack" data-shipsite-checkout data-product="pack" rel="nofollow">{t.planCtaPack}</a>
         </article>
       </div>
       <p className="plans-manage">

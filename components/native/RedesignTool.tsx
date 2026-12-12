@@ -5,6 +5,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { loadPhoto, renderRedesign, yieldFrame, type RedesignResult, type RedesignStyle } from "@/lib/redesign-engine";
 import { OfferCard, offerIsShowable } from "@/components/Paywall";
 import type { PaywallOffer } from "@/components/Paywall";
+import { track } from "@/lib/shipsite-events";
 
 /**
  * The redesign tool: one photo in, one style, one strength, one comparison
@@ -88,6 +89,10 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
     setPrompt("");
     setError("");
     setPhase("working");
+    // The tool's own run steps, reported at the moment they happen (owner-accounts.md):
+    // this is a site-native frame, so the kit's ToolFrame watcher never sees it — the
+    // site reports task_start / task_complete / task_error itself via the kit's track().
+    track("task_start", { tool: toolId });
     setProgress(12);
     setStage(t.stageRead);
     await yieldFrame();
@@ -97,6 +102,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
     } catch (e) {
       setError(e instanceof Error && e.message === "too-large" ? t.errorTooLarge : t.errorDecode);
       setPhase(file ? "ready" : "empty");
+      track("task_error", { tool: toolId, error: e instanceof Error && e.message === "too-large" ? "too-large" : "decode" });
       return;
     }
     setOriginalUrl(URL.createObjectURL(file));
@@ -111,6 +117,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
     } catch {
       setError(t.errorDecode);
       setPhase("ready");
+      track("task_error", { tool: toolId, error: "render" });
       return;
     }
     bitmap.close();
@@ -119,6 +126,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
     setResult(out);
     setSeam(50);
     setPhase("done");
+    track("task_complete", { tool: toolId });
   }, [busy, file, toolId, t, activeStyle, strength]);
 
   const shownError = error ? (
@@ -222,7 +230,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
       {shownError}
 
       {result && originalUrl ? (
-        <div className="result-bay">
+        <div className="result-bay has-result">
           <figure className="compare" data-tool-output={JSON.stringify({ comparison: "side-by-side PNG", downloadName: result.downloadName })}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={originalUrl} alt={t.compareBefore} />
