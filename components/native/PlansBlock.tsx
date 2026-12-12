@@ -100,7 +100,7 @@ export function PlansBlock({
                     j === 0 ? (
                       <th key={j} scope="row">{cell}</th>
                     ) : (
-                      <td key={j}>{cell}</td>
+                      <td key={j} data-th={table.columns[j]}>{cell}</td>
                     ),
                   )}
                 </tr>

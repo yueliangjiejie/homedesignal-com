@@ -21,6 +21,7 @@ export function ContactForm({ heading, intro }: { heading: string; intro?: strin
         body: JSON.stringify({
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
+          path: window.location.pathname,
         }),
       });
       if (res.ok) {

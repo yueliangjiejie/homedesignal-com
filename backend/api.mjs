@@ -474,8 +474,11 @@ async function handleContact(request, env) {
   } catch {
     return json({ error: "invalid_body" }, 400);
   }
+  const name = String(body?.name ?? "").trim().slice(0, 200);
   const email = String(body?.email ?? "").trim();
   const message = String(body?.message ?? "").trim();
+  const path =
+    typeof body?.path === "string" && body.path.startsWith("/") && body.path.length <= 300 ? body.path : null;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2 || message.length > 5000) {
     return json({ error: "invalid_body" }, 400);
   }
@@ -484,8 +487,19 @@ async function handleContact(request, env) {
     .bind(ipHash, new Date(Date.now() - 3600000).toISOString())
     .first();
   if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited" }, 429);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(`m_${crypto.randomUUID().slice(0, 12)}`, email, message, ipHash, new Date().toISOString())
+  const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+  await env.DB.prepare(
+    "INSERT INTO shipsite_contact_messages (id, path, payload, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  )
+    .bind(
+      `msg_${hex}`,
+      path,
+      JSON.stringify({ name, email, message }),
+      email,
+      message,
+      ipHash,
+      new Date().toISOString(),
+    )
     .run();
   return json({ ok: true, stored: true });
 }
