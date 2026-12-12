@@ -32,15 +32,19 @@
   --type-heading: 700;
 
   /* Reading measure. The layout kit's default (80ch) fits about 96 average
-     characters a line in Hanken Grotesk at body size; 72ch holds the line
-     inside the 45–90 character measure the reading-rhythm check asks for.
+     characters a line in Hanken Grotesk at body size; 66ch holds the line
+     inside the 45–90 character measure the reading-rhythm check asks for,
+     for every prose block on the site — including the closing band whose
+     prose sits beside a Points list and so carries no [data-reading]
+     attribute, and the privacy page's longest paragraph (post-launch
+     finding: one paragraph ran to 92 characters a line).
      Doubled :root so the override wins over app/frame.css regardless of
      stylesheet order. */
-  --ss-measure: 72ch;
+  --ss-measure: 66ch;
 }
 
 :root:root {
-  --ss-measure: 72ch;
+  --ss-measure: 66ch;
 }
 
 html { scroll-behavior: smooth; }
@@ -429,11 +433,6 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
 .dropzone .dz-title {
   font-weight: 600;
 }
-
-/* Reading measure: the kit's 80ch holds about 95 characters of prose at this
-   type size (post-launch finding on the privacy page); every reading section
-   keeps its prose at a measure a visitor can hold (45-90 characters). */
-.ss-section[data-reading] { --ss-measure: 70ch; }
 
 /* One-screen loop: after a run the inputs and the start control sit beside
    the result, so choose, run, compare, download and start over share one
