@@ -25,6 +25,7 @@ const primary = {
   navToolsLabel: "Tools",
   navCompare: "Compare",
   navDesignStyles: "Design Styles",
+  navBeforeAfter: "Before & After",
   navCta: "Redesign a room",
   relatedCompare: "Comparing AI design tools first? Read the [home-design.ai alternatives comparison](/compare/home-design-ai/).",
   stylePresetCta: "See this style on your own room",
