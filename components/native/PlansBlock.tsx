@@ -5,11 +5,11 @@ import { useState } from "react";
 /**
  * The pricing plans: three cards side by side — Free, Pro (the contract's
  * highlighted tier, carrying the billing toggle's monthly and yearly variants
- * — both stay in the HTML) and the credit pack. This site launches free
- * first: the owner's payment platform is not connected yet, so the paid
- * cards carry no checkout control at all (checkout_unavailable_or_removed).
- * The comparison table follows; the honest note under the grid is the
- * page's one way to the owner (contact) until checkout opens.
+ * — both stay in the HTML) and the credit pack. Selling is live: every paid
+ * tier carries its own checkout link (/api/pay/checkout?plan=<tier id>,
+ * rel="nofollow"), and the billing toggle only switches which set shows —
+ * both the monthly and the yearly link stay in the page's HTML. The
+ * comparison table follows the grid.
  */
 
 export type PlanItem = { title: string; body: string };
@@ -26,6 +26,9 @@ export type PlansStrings = {
   billingYearly: string;
   billingSave: string;
   planCtaFree: string;
+  planCtaProMonthly: string;
+  planCtaProYearly: string;
+  planCtaPack: string;
   tableCheckedNote: string;
 };
 
@@ -75,11 +78,14 @@ export function PlansBlock({
           <p className="plan-desc only-monthly">{proDesc}</p>
           <p className="plan-price only-yearly">{yearlyPrice}</p>
           <p className="plan-desc only-yearly">{yearlyDesc}</p>
+          <a className="plan-cta plan-cta-ghost only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" rel="nofollow">{t.planCtaProMonthly}</a>
+          <a className="plan-cta plan-cta-ghost only-yearly" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual" rel="nofollow">{t.planCtaProYearly}</a>
         </article>
         <article className="plan-card">
           <h3>{pack.title}</h3>
           <p className="plan-price">{packPrice}</p>
           <p className="plan-desc">{packDesc}</p>
+          <a className="plan-cta plan-cta-ghost" href="/api/pay/checkout?plan=pack" data-shipsite-checkout data-product="pack" rel="nofollow">{t.planCtaPack}</a>
         </article>
       </div>
       {table ? (

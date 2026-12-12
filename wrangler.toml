@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-ad36ecb8-da1-homedesignal-co.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
+WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"
 
 [env.preview]
 name = "homedesignal-com-preview"
@@ -47,6 +49,7 @@ database_id = "706af8b1-4244-45bf-83e1-974ffacb11c8"
 NEXT_PUBLIC_SITE_URL = "https://prj-ad36ecb8-da1-homedesignal-co.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
+WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"
 
 [env.production]
 name = "homedesignal-com"
@@ -73,3 +76,4 @@ database_id = "761bbbcb-2d17-4224-b33f-46f2c71ab57d"
 NEXT_PUBLIC_SITE_URL = "https://homedesignal-com.yueliangjiejie520.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
+WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"

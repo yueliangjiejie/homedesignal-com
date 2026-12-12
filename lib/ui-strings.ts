@@ -70,8 +70,12 @@ const primary = {
   billingYearly: "Yearly",
   billingSave: "Save 17% with yearly",
   planCtaFree: "Try the free preview",
+  planCtaProMonthly: "Get Pro — $13/month",
+  planCtaProYearly: "Get Pro yearly — $130/year",
+  planCtaPack: "Get the credit pack — $6.99 once",
+  billingPortal: "Manage or cancel your plan",
   tableCheckedNote: "Prices and limits checked",
-  pricingNote: "Checkout and sign-in open soon. The free preview needs no account today — [try it now](/redesign-room/).",
+  pricingNote: "The free preview needs no account — [try it now](/redesign-room/).",
 
   // Footer
   footerToolHeading: "Tools",

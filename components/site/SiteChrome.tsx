@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer, Header, type HeaderGroup } from "@/components/Layout";
 import { AnalyticsTags } from "@/components/site/AnalyticsTags";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/content";
 import { siteConfig as defaultConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -64,7 +65,13 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
         brand={<Brand config={config} />}
         links={<NavLinks config={config} currentPath={currentPath} />}
         group={group}
-        actions={<a className="nav-cta" href="/#tool">{strings.navCta}</a>}
+        actions={
+          <>
+            <a className="nav-cta" href="/#tool">{strings.navCta}</a>
+            {/* Sign in with Google, at the header's right end (owner, 2026-12-04). */}
+            <AccountArea />
+          </>
+        }
         menuLabel={strings.menuLabel}
         className="site-header"
       />

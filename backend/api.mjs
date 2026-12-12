@@ -98,29 +98,56 @@ async function handleAuth(request, env, url) {
   }
   if (path === "/api/auth/me" || path === "/api/auth/session") {
     const session = await getSession(request, env);
-    if (!session) return json({ user: null }, 200);
+    // The account contract (components/AccountArea.tsx): 401 {signedIn:false}
+    // without a session, {signedIn:true, user, plan, subscription} with one.
+    if (!session) return json({ signedIn: false, user: null }, 401, { "Cache-Control": "no-store" });
     const ent = await entitlementFor(env, session.userId);
-    return json({ user: { id: session.userId, email: session.email, name: session.name }, tier: ent.tier });
+    return json(
+      { signedIn: true, user: { email: session.email, name: session.name, picture: null }, plan: ent.tier, tier: ent.tier, subscription: ent.tier !== "free" },
+      200,
+      { "Cache-Control": "no-store" },
+    );
   }
-  if (path === "/api/auth/signout") {
+  if (path === "/api/auth/logout" || path === "/api/auth/signout") {
     const session = await getSession(request, env);
     if (session && env.DB) await env.DB.prepare("DELETE FROM users_sessions WHERE id = ?").bind(session.sessionId).run();
-    return json({ signedOut: true }, 200, { "Set-Cookie": `${SESSION_COOKIE}=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax` });
+    const clearSession = new Headers({ "Cache-Control": "no-store" });
+    clearSession.append("Set-Cookie", `${SESSION_COOKIE}=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax`);
+    clearSession.append("Set-Cookie", "shipsite_session_hint=; Max-Age=0; Path=/; SameSite=Lax");
+    // A browser navigation (form post or link: Accept wants text/html, no fetch
+    // marker) is answered with a redirect home; the header's Sign out button
+    // fetches, so it keeps the JSON answer.
+    const html = (request.headers.get("accept") ?? "").includes("text/html") && request.headers.get("x-requested-with") !== "fetch";
+    if (html) {
+      const home = new Response(null, { status: 303, headers: { Location: "/" } });
+      for (const cookie of clearSession.getSetCookie()) home.headers.append("Set-Cookie", cookie);
+      return home;
+    }
+    const cleared = json({ signedOut: true }, 200, { "Cache-Control": "no-store" });
+    for (const cookie of clearSession.getSetCookie()) cleared.headers.append("Set-Cookie", cookie);
+    return cleared;
   }
   if (path === "/api/auth/google/start" || path === "/api/auth/start") {
     if (!googleReady(env)) return notConfigured(request);
     const state = crypto.randomUUID();
-    const returnTo = url.searchParams.get("return") ?? "/";
+    const returnTo = url.searchParams.get("returnTo") ?? url.searchParams.get("return") ?? "/";
     const origin = new URL(request.url).origin;
-    return redirect(
+    // Built by hand (never Response.redirect + .then): the headers of a redirect
+    // response are the only place the state cookie can ride on, and a hand-built
+    // Response lets them be set in the constructor.
+    const location =
       `https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=${encodeURIComponent(env.GOOGLE_CLIENT_ID)}` +
-        `&redirect_uri=${encodeURIComponent(`${origin}/api/auth/google/callback`)}` +
-        `&scope=${encodeURIComponent("openid email profile")}&state=${encodeURIComponent(JSON.stringify({ state, returnTo }))}`,
-      302,
-    ).then((res) => {
-      res.headers.append("Set-Cookie", `shipsite_oauth_state=${state}; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax`);
-      return res;
+      `&redirect_uri=${encodeURIComponent(`${origin}/api/auth/google/callback`)}` +
+      `&scope=${encodeURIComponent("openid email profile")}&state=${encodeURIComponent(JSON.stringify({ state, returnTo }))}`;
+    const res = new Response(null, {
+      status: 302,
+      headers: {
+        Location: location,
+        "Cache-Control": "no-store",
+        "Set-Cookie": `shipsite_oauth_state=${state}; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax`,
+      },
     });
+    return res;
   }
   if (path === "/api/auth/google/callback") {
     if (!googleReady(env)) return notConfigured(request);
@@ -164,6 +191,12 @@ async function handleAuth(request, env, url) {
     res.headers.append(
       "Set-Cookie",
       `${SESSION_COOKIE}=${sessionId}; Max-Age=${SESSION_DAYS * 86400}; Path=/; HttpOnly; Secure; SameSite=Lax`,
+    );
+    // The readable hint cookie (no HttpOnly): the header's account area reads
+    // /api/auth/me only while it says a session is stored.
+    res.headers.append(
+      "Set-Cookie",
+      `shipsite_session_hint=1; Max-Age=${SESSION_DAYS * 86400}; Path=/; SameSite=Lax`,
     );
     return res;
   }
@@ -363,7 +396,8 @@ async function handlePay(request, env, url, method, session) {
     }
     const client = waffoClient(env, config);
     try {
-      const product = (await client.onetimeProducts.list())?.find((p) => p?.metadata?.shipsite_tier_id === plan);
+      const catalogs = await Promise.all([client.onetimeProducts.list(), client.subscriptionProducts.list()]);
+      const product = catalogs.flatMap((rows) => rows ?? []).find((p) => p?.metadata?.shipsite_tier_id === plan);
       if (!product) return json({ error: "product_missing" }, 503);
       const origin = new URL(request.url).origin;
       const order = await client.checkout.create({
@@ -381,7 +415,9 @@ async function handlePay(request, env, url, method, session) {
           shipsite_moment: url.searchParams.get("moment") ?? undefined,
         },
       });
-      return json({ redirectUrl: order?.checkoutUrl ?? order?.url });
+      const checkoutUrl = order?.checkoutUrl ?? order?.url;
+      if (!checkoutUrl) return json({ error: "checkout_failed" }, 502);
+      return redirect(checkoutUrl, 302);
     } catch (err) {
       console.error(`waffo_checkout:${err}`);
       return json({ error: "payment_not_connected" }, 503);
@@ -400,7 +436,17 @@ async function handlePay(request, env, url, method, session) {
     const config = payConfig(env);
     if (!config.connected) return json({ error: "payment_not_connected" }, 503);
     if (!session) return redirect(`/api/auth/google/start?return=${encodeURIComponent(url.pathname)}`);
-    return json({ error: "payment_not_connected" }, 503);
+    try {
+      const client = waffoClient(env, config);
+      const link = await client.auth.createCustomerPortalLink({
+        storeId: env.WAFFO_STORE_ID ?? "",
+        buyerIdentity: session.userId,
+      });
+      return redirect(link.portalUrl, 302);
+    } catch (err) {
+      console.error(`waffo_portal:${err}`);
+      return json({ error: "payment_not_connected" }, 503);
+    }
   }
   if (path === "/api/pay/webhook") {
     if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
