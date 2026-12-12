@@ -19,6 +19,17 @@
       "id": "your-files",
       "title": "Your Files",
       "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file follows the cloud switch beside the upload control.",
+      "table": {
+        "caption": "Where each file and record goes",
+        "columns": ["What", "Where it is processed", "Kept for"],
+        "rows": [
+          { "cells": ["Free preview photo", "Your browser, on your own device", "Never uploaded — nothing is kept"] },
+          { "cells": ["Cloud render photo, cloud switch on", "The operator's own storage", "At most 1 day, then deleted automatically"] },
+          { "cells": ["Cloud render photo, cloud switch off", "The operator's own storage", "Deleted as soon as the job finishes"] },
+          { "cells": ["Account email", "The site's sign-in provider", "While the account is open; deleted on request"] },
+          { "cells": ["Payment details", "The payment provider", "Never held by this site"] }
+        ]
+      },
       "items": [
         {
           "title": "On by default",
