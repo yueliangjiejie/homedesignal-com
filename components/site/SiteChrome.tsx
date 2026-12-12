@@ -50,6 +50,7 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
   const extra = [
     { label: strings.navRoomRedesign, href: "/redesign-room/" },
     { label: strings.navExteriorDesign, href: "/exterior-design/" },
+    { label: strings.navCompare, href: "/compare/home-design-ai/" },
   ];
   const group: HeaderGroup = {
     label: strings.navToolsLabel,

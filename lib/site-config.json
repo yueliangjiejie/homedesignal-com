@@ -268,6 +268,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/compare/home-design-ai/",
+      "contentKey": "compare-home-design-ai",
+      "role": "compare",
+      "title": "home-design.ai Alternatives: Honest 2026 Comparison",
+      "description": "A checkable comparison of home-design.ai, AI HomeDesign and HomeDesignsAI — strengths, limits and where Homedesignal fits. No ad page.",
+      "index": true,
+      "navLabel": "Compare",
+      "lastModified": "2026-12-12",
+      "canonical": "/compare/home-design-ai/"
     }
   ],
   "nav": [
@@ -291,6 +302,10 @@
         {
           "label": "Exterior Design",
           "href": "/exterior-design/"
+        },
+        {
+          "label": "Compare",
+          "href": "/compare/home-design-ai/"
         }
       ]
     }
@@ -1696,6 +1711,10 @@
         {
           "label": "Exterior Design",
           "href": "/exterior-design/"
+        },
+        {
+          "label": "Compare",
+          "href": "/compare/home-design-ai/"
         },
         {
           "label": "Pricing",

@@ -23,7 +23,9 @@ const primary = {
   navRoomRedesign: "Room Redesign",
   navExteriorDesign: "Exterior Design",
   navToolsLabel: "Tools",
+  navCompare: "Compare",
   navCta: "Redesign a room",
+  relatedCompare: "Comparing AI design tools first? Read the [home-design.ai alternatives comparison](/compare/home-design-ai/).",
 
   // Tool chrome
   toolSectionTitle: "The tool",
