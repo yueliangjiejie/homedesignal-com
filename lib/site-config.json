@@ -281,6 +281,17 @@
       "canonical": "/compare/home-design-ai/"
     },
     {
+      "path": "/compare/roomgpt/",
+      "contentKey": "compare-roomgpt",
+      "role": "compare",
+      "title": "RoomGPT Alternatives: Honest 2026 Comparison",
+      "description": "A checkable comparison of RoomGPT (roomgpt.io) — strengths, limits and where Homedesignal fits. No ad page.",
+      "index": true,
+      "navLabel": "Compare",
+      "lastModified": "2026-12-13",
+      "canonical": "/compare/roomgpt/"
+    },
+    {
       "path": "/styles/",
       "contentKey": "styles",
       "role": "tool_variant",
