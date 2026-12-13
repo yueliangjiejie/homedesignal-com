@@ -2,32 +2,24 @@
 
 @import "tailwindcss";
 
-/* Onest, self-hosted (latin, variable wght 300–800), SIL OFL 1.1 — the licence
-   ships beside the file at public/fonts/ONEST-OFL.txt. */
+/* Hanken Grotesk, self-hosted (latin, variable wght 400–700). */
 @font-face {
-  font-family: "Onest";
-  src: url("/fonts/onest-latin-var.woff2") format("woff2");
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-latin-var.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* The approved direction (「刷到一半的房间」): warm plaster-stone ground,
-     pure-white workbench cards, slate teal #274A5B as the one carrying colour,
-     deep ochre kept only for small paint-shop details (seam, focus ring). */
-  --bg: #ECE9E1;
-  --surface: #FFFFFF;
-  --surface-alt: #F7F5F0;
+  --bg: #EFECE6;
+  --surface: #FBFAF7;
+  --surface-alt: #F1EDE3;
   --text: #26231D;
-  --muted: #5F5A4F;
-  --accent: #274A5B;
-  --accent-hover: #1D3947;
-  --accent-active: #142C38;
-  /* Ink on the accent fill (the account button, the kit's ss-primary and
-     checked plan labels read it). One definition here; the recipe has none. */
-  --on-accent: #FFFFFF;
-  --text-muted: var(--muted);
+  --muted: #5C564B;
+  --accent: #2E5D4F;
+  --accent-hover: #27503F;
+  --accent-active: #204336;
   --brass: #8A6420;
   --edge: #857F72;
   --error: #8A3B30;
@@ -65,7 +57,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: var(--type-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -120,18 +112,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .mobile-nav { display: none; background: var(--surface); border-bottom: 1px solid #E3DED2; padding: 8px 0 16px; }
 .mobile-nav a { display: block; padding: 12px 0; font-weight: 600; text-decoration: none; color: var(--text); border-bottom: 1px solid #EDE9DE; }
 .mobile-nav a:hover { color: var(--accent); }
-
-/* The account: inline at the header's right end on desktop; in the phone menu
-   as a list below the header's breakpoint (chrome contract). The slot spans
-   are what the CSS hides — the account paints its own look inline. */
-.ss-header-drop .account-drawer { display: none; }
-/* The header bar is the ss-header query's container (inline-size containment;
-   the bar already spans the viewport, so its own layout is unchanged). */
-.ss-header { container: ss-header / inline-size; }
-@container ss-header (max-width: 63.99rem) {
-  .site-header .account-inline { display: none; }
-  .ss-header-drawer .account-drawer { border-top: 1px solid #D8D3C7; padding-top: 14px; }
-}
 
 .site-footer { background: #E6E2D8; padding: 44px 0 40px; font-size: 15px; color: var(--muted); }
 .site-footer .cols { display: flex; gap: 64px; flex-wrap: wrap; }
@@ -220,7 +200,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .plan-card h3 { margin: 0 0 12px; font-size: 20px; }
 .plan-price { font-size: 28px; font-weight: 700; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
 .plan-desc { margin: 0 0 18px; font-size: 15px; line-height: 1.5; }
-.plan-card-featured { background: var(--accent); color: #CBD8DE; }
+.plan-card-featured { background: var(--accent); color: #D8E2DD; }
 .plan-card-featured h3, .plan-card-featured .plan-price { color: var(--surface); }
 .plan-cta {
   display: block; margin-top: auto; text-align: center; background: var(--accent); color: var(--surface);
@@ -339,7 +319,7 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
 }
 .primary:hover { background: var(--accent-hover); }
 .primary:active { background: var(--accent-active); }
-.primary.not-ready { background: #7E96A3; color: #F4F7F9; cursor: not-allowed; }
+.primary.not-ready { background: #7FA396; color: #F2F6F4; cursor: not-allowed; }
 .primary.progressing { background: var(--accent-hover); cursor: progress; }
 
 .secondary {
@@ -399,15 +379,15 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
 
 /* ---- paywall cards ---- */
 .offer-card {
-  margin-top: 20px; background: var(--accent); color: #EEF2F4; border-radius: var(--r-card); padding: 24px;
+  margin-top: 20px; background: var(--accent); color: #F2F6F4; border-radius: var(--r-card); padding: 24px;
 }
 .offer-card h3 { margin: 0 0 10px; font-size: 20px; color: var(--surface); }
 .offer-card ul { margin: 0 0 16px; padding-left: 22px; }
 .offer-card li { margin-bottom: 6px; }
 .offer-card .btn-dl, .offer-card .primary { background: var(--brass); color: #FDFBF5; width: 100%; }
 .offer-card .btn-dl:hover, .offer-card .primary:hover { background: #73541B; }
-.offer-card .terms { font-size: 14px; margin-top: 10px; color: #CBD8DE; }
-.offer-card .dismiss { margin-top: 8px; color: #CBD8DE; }
+.offer-card .terms { font-size: 14px; margin-top: 10px; color: #D8E2DD; }
+.offer-card .dismiss { margin-top: 8px; color: #D8E2DD; }
 .wait-note { margin-top: 12px; font-size: 14px; color: var(--muted); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
 
 /* ---- sections / prose ---- */
@@ -501,18 +481,3 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
   }
   .pay-flow li strong { display: block; }
 }
-
-/* ---- Paint-chip style rack + workbench chrome (approved drawing, 2026-12-13) ---- */
-.tool-title { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 20px; max-width: 30ch; text-wrap: balance; }
-.tool-intro { max-width: 68ch; margin: 28px 0 0; font-size: 17px; line-height: 1.6; }
-.chips { border: 0; padding: 0; margin: 0; }
-.chips legend { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 0 8px; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px 8px 11px; border-radius: 999px; border: 1.5px solid #CFC9BC; background: var(--surface); cursor: pointer; font-size: 14px; transition: border-color 0.15s ease, background 0.15s ease; }
-.chip:hover { border-color: var(--accent); }
-.chip input[type="radio"] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; flex: none; cursor: pointer; }
-.chip.on { border-color: var(--accent); background: var(--surface-alt); }
-.chip-swatch { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(30, 40, 45, 0.18); flex: none; }
-.chip-name { font-weight: 500; white-space: nowrap; }
-.tool-status { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
-.result-frame { border: 1.5px dashed #CFC9BC; border-radius: 14px; min-height: 240px; display: flex; align-items: center; justify-content: center; padding: 24px 20px; text-align: center; }

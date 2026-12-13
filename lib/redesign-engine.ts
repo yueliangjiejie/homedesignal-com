@@ -1,7 +1,6 @@
-// The redesign engine: photo → graded, style-tinted redesign → downloadable
-// PNG, shown beside the original in a draggable split. It runs entirely in the
-// visitor's browser (canvas 2D); the photo is never sent anywhere. The paid
-// cloud lane is a separate API route (/api/render/cloud).
+// The redesign engine: photo → graded, style-tinted redesign → side-by-side
+// comparison PNG. It runs entirely in the visitor's browser (canvas 2D); the
+// photo is never sent anywhere. The paid cloud lane is a separate API route.
 
 export type RedesignStyle = {
   value: string;
@@ -10,58 +9,50 @@ export type RedesignStyle = {
   filter: string;
   /** The rgba tint laid over the graded pass. */
   tint: string;
-  /** The paint-chip wall colour the style picker shows for the style. */
-  chip: string;
 };
 
-/** The five approved styles (lib/site-config.json toolSpecs option values),
- * shared by the interior and exterior tools; each picker labels them with the
- * same approved descriptors. */
 export const interiorStyles: RedesignStyle[] = [
   {
     value: "modern-minimal",
-    label: "Modern Minimal — clean, bright, neutral",
-    filter: "grayscale(.3) contrast(1.08) brightness(1.08) saturate(.8)",
-    tint: "rgba(246, 245, 242, 0.06)",
-    chip: "#E9E7E1",
+    label: "Modern minimal",
+    filter: "grayscale(.45) contrast(1.12) brightness(1.06) saturate(.85)",
+    tint: "rgba(245, 245, 242, 0.05)",
   },
   {
     value: "scandinavian",
-    label: "Scandinavian — warm, airy, soft light",
-    filter: "brightness(1.14) saturate(.8) contrast(.98) sepia(.08)",
-    tint: "rgba(252, 249, 244, 0.09)",
-    chip: "#F4EFE5",
+    label: "Scandinavian",
+    filter: "brightness(1.12) saturate(.8) contrast(.98) sepia(.06)",
+    tint: "rgba(250, 248, 244, 0.08)",
   },
   {
     value: "industrial",
-    label: "Industrial — bold contrast, cool tones",
-    filter: "contrast(1.22) saturate(.62) brightness(.92)",
-    tint: "rgba(58, 62, 68, 0.12)",
-    chip: "#54565B",
+    label: "Industrial",
+    filter: "contrast(1.2) saturate(.6) brightness(.94)",
+    tint: "rgba(60, 64, 70, 0.10)",
   },
   {
-    value: "coastal",
-    label: "Coastal — bright, airy, cool light",
-    filter: "brightness(1.12) saturate(1.05) contrast(1.02)",
-    tint: "rgba(205, 228, 236, 0.10)",
-    chip: "#D9E6EB",
-  },
-  {
-    value: "luxury",
-    label: "Luxury — deep contrast, rich tones",
-    filter: "contrast(1.2) saturate(1.12) brightness(.96) sepia(.1)",
-    tint: "rgba(62, 54, 42, 0.12)",
-    chip: "#3E3A44",
+    value: "warm-classic",
+    label: "Warm classic",
+    filter: "sepia(.18) saturate(1.1) contrast(1.04) brightness(1.03)",
+    tint: "rgba(200, 160, 90, 0.08)",
   },
 ];
 
-/** The exterior picker offers the same five looks (the tool spec's options). */
-export const exteriorStyles: RedesignStyle[] = interiorStyles;
+export const exteriorStyles: RedesignStyle[] = [
+  {
+    value: "curb-appeal",
+    label: "Curb-appeal refresh",
+    filter: "saturate(1.25) contrast(1.15) brightness(1.05)",
+    tint: "rgba(180, 210, 230, 0.07)",
+  },
+  interiorStyles[0],
+  interiorStyles[1],
+  interiorStyles[3],
+];
 
-/** The free preview's own size gate: the spec's 20 MB. (The cloud render API
- * has its own, larger cap — different lane, stated where it applies.) */
-export const MAX_PHOTO_BYTES = 20 * 1024 * 1024;
+export const MAX_PHOTO_BYTES = 30 * 1024 * 1024;
 const MAX_EDGE = 1800;
+const DIVIDER = 6;
 const BRASS = "#8A6420";
 
 export type RedesignResult = {
@@ -87,44 +78,6 @@ export async function loadPhoto(file: File): Promise<ImageBitmap> {
   }
 }
 
-/**
- * The visitor's own words steer the grade: the mood prompt is parsed into real
- * grading biases (warmer, darker, brighter, cooler, more saturated) that stack
- * on top of the chosen style. No network, no model — an honest colour grade.
- */
-export type PromptGrade = { filterExtra: string; tint: string | null };
-
-export function gradeFromPrompt(prompt: string): PromptGrade {
-  const out: PromptGrade = { filterExtra: "", tint: null };
-  if (!prompt) return out;
-  const p = prompt.toLowerCase();
-  const parts: string[] = [];
-  let r = 0, g = 0, b = 0, a = 0;
-  if (/\b(warm|cozy|cosy|evening|sunset|golden)\b/.test(p)) {
-    parts.push("sepia(.14)", "brightness(1.02)");
-    r = 226; g = 168; b = 92; a = Math.max(a, 0.08);
-  }
-  if (/\b(dark|darker|moody|moodier|dim|night|dramatic)\b/.test(p)) {
-    parts.push("brightness(.88)", "contrast(1.1)");
-    r = 30; g = 34; b = 40; a = Math.max(a, 0.1);
-  }
-  if (/\b(bright|brighter|lighter|light|airy)\b/.test(p)) {
-    parts.push("brightness(1.1)");
-  }
-  if (/\b(cool|crisp|blue|fresh)\b/.test(p)) {
-    r = 186; g = 208; b = 222; a = Math.max(a, 0.08);
-  }
-  if (/\b(vibrant|colou?rful|saturated|bold)\b/.test(p)) {
-    parts.push("saturate(1.18)");
-  }
-  if (/\b(clean|minimal|clutter[- ]?free)\b/.test(p)) {
-    parts.push("saturate(.9)", "brightness(1.04)");
-  }
-  if (parts.length) out.filterExtra = ` ${parts.join(" ")}`;
-  if (a > 0) out.tint = `rgba(${r}, ${g}, ${b}, ${a})`;
-  return out;
-}
-
 function fit(long: number): number {
   return long > MAX_EDGE ? Math.round((MAX_EDGE / long) * 100) / 100 : 1;
 }
@@ -143,57 +96,63 @@ export function yieldFrame(ms = 60): Promise<void> {
 
 /**
  * The whole job: grade and tint the photo in the chosen style at the given
- * strength (0-100), with the visitor's mood prompt steering the grade, then
- * return the redesigned photo as one PNG object URL — a finished artifact of
- * the same kind the visitor brought in.
+ * strength (0-100), then compose original | brass divider | redesign as one
+ * PNG. Returns an object URL the page shows and the visitor downloads.
  */
 export async function renderRedesign(
   bitmap: ImageBitmap,
   style: RedesignStyle,
   strength: number,
   kind: "room" | "house",
-  prompt = "",
 ): Promise<RedesignResult> {
   const scale = fit(Math.max(bitmap.width, bitmap.height));
   const w = Math.max(1, Math.round(bitmap.width * scale));
   const h = Math.max(1, Math.round(bitmap.height * scale));
-  const amount = Math.min(1, Math.max(0, strength / 100));
-  const grade = gradeFromPrompt(prompt);
 
-  // 1. The styled pass: graded filter (style + prompt), then the style's tint.
+  // 1. The original, at the working size.
+  const base = canvas(w, h);
+  const baseCtx = base.getContext("2d");
+  if (!baseCtx) throw new Error("decode");
+  baseCtx.drawImage(bitmap, 0, 0, w, h);
+
+  // 2. The styled pass: graded filter, then the style's tint.
   const styled = canvas(w, h);
   const styledCtx = styled.getContext("2d");
   if (!styledCtx) throw new Error("decode");
-  styledCtx.filter = style.filter + grade.filterExtra;
+  styledCtx.filter = style.filter;
   styledCtx.drawImage(bitmap, 0, 0, w, h);
   styledCtx.filter = "none";
   styledCtx.fillStyle = style.tint;
   styledCtx.fillRect(0, 0, w, h);
-  if (grade.tint) {
-    styledCtx.fillStyle = grade.tint;
-    styledCtx.fillRect(0, 0, w, h);
-  }
 
-  // 2. Blend the styled pass over the original at the chosen strength.
-  const blended = canvas(w, h);
-  const bctx = blended.getContext("2d");
-  if (!bctx) throw new Error("decode");
-  bctx.drawImage(bitmap, 0, 0, w, h);
-  bctx.globalAlpha = amount;
-  bctx.drawImage(styled, 0, 0);
-  bctx.globalAlpha = 1;
+  // 3. Blend: strength 0 keeps the original, 100 takes the full grade.
+  const blend = canvas(w, h);
+  const blendCtx = blend.getContext("2d");
+  if (!blendCtx) throw new Error("decode");
+  const amount = Math.min(100, Math.max(0, strength)) / 100;
+  blendCtx.drawImage(base, 0, 0);
+  blendCtx.globalAlpha = amount;
+  blendCtx.drawImage(styled, 0, 0);
+  blendCtx.globalAlpha = 1;
 
-  // 3. Encode the redesigned photo as the PNG the visitor downloads.
-  const blob = await new Promise<Blob | null>((resolve) => blended.toBlob(resolve, "image/png"));
-  if (!blob) throw new Error("render");
+  // 4. The comparison: original | brass seam | redesign, one PNG.
+  const out = canvas(w * 2 + DIVIDER, h);
+  const outCtx = out.getContext("2d");
+  if (!outCtx) throw new Error("decode");
+  outCtx.fillStyle = "#FBFAF7";
+  outCtx.fillRect(0, 0, out.width, out.height);
+  outCtx.drawImage(base, 0, 0);
+  outCtx.fillStyle = BRASS;
+  outCtx.fillRect(w, 0, DIVIDER, h);
+  outCtx.drawImage(blend, w + DIVIDER, 0);
+
+  const blob = await new Promise<Blob | null>((resolve) => out.toBlob(resolve, "image/png"));
+  if (!blob || blob.size === 0) throw new Error("decode");
   return {
     url: URL.createObjectURL(blob),
-    width: w,
-    height: h,
-    downloadName: `${kind}-redesign.png`,
+    width: out.width,
+    height: out.height,
+    downloadName: `${kind}-redesign-${style.value}.png`,
     bytes: blob.size,
   };
 }
-
-/** The brass seam colour between the original and the redesign. */
-export const SEAM_COLOUR = BRASS;
