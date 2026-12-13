@@ -26,6 +26,10 @@
 
   --r-card: 16px;
   --r-ctl: 10px;
+  /* The layout kit's control token reads the same radius, so every button on
+     every page — site classes and kit classes alike — shares one corner
+     (post-launch finding: buttons mixed an 8px and a 10px radius). */
+  --radius-control: var(--r-ctl);
 
   --type-body: 17px;
   --type-lead: 18px;
@@ -207,9 +211,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   text-decoration: none; font-weight: 700; font-size: 16px; padding: 12px 18px; border-radius: var(--r-ctl); min-height: 48px;
 }
 .plan-cta:hover { background: var(--accent-hover); }
-/* The free card's quiet action: a ghost button, never a second solid accent. */
-.plan-cta-ghost { background: none; color: var(--accent); border: 2px solid var(--accent); }
-.plan-cta-ghost:hover { background: var(--accent); color: var(--surface); }
 /* The honest checkout note under the plans (free-first launch). */
 .plans-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
 .plans-note a { color: var(--accent); font-weight: 600; }
@@ -319,7 +320,10 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
 }
 .primary:hover { background: var(--accent-hover); }
 .primary:active { background: var(--accent-active); }
-.primary.not-ready { background: #7FA396; color: #F2F6F4; cursor: not-allowed; }
+/* The one primary look stays solid accent in every state, including
+   not-ready: the disabled affordance is the cursor and the hint line, never a
+   pale fill (post-launch finding: a 1.46:1 pale primary on a 390px screen). */
+.primary.not-ready { background: var(--accent-hover); color: var(--surface); cursor: not-allowed; }
 .primary.progressing { background: var(--accent-hover); cursor: progress; }
 
 .secondary {
