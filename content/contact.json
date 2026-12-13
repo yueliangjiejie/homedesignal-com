@@ -1,52 +1,57 @@
 {
   "title": "Contact Us | Homedesignal Com",
-  "description": "Write to Homedesignal Com through the message form: questions about a result, the paid plans, billing, or your photos and account.",
-  "h1": "Contact us",
-  "heroText": "Homedesignal Com is an independent site run by its owner. The message form below is the fastest way to reach us, and every message is read.",
-  "ctas": [
-    {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "description": "Write to Homedesignal Com about a render that looks wrong, billing, privacy or a missing feature. Tell us your inputs and the result you expected.",
+  "h1": "Contact Homedesignal Com",
+  "heroText": "The message form on this page is the way to reach us. It goes straight to the site's owner, and every message is read.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Tell us what you were doing and what you expected, and we can act on the message instead of guessing.",
+      "body": "Anything about this site or your results. These are the messages we can act on fastest.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say which room photo you used, which style you picked, what the result showed, and what you expected instead."
+          "body": "Describe the photo you uploaded, the style you picked, the result you got and what you expected instead. That is enough for us to reproduce it."
         },
         {
-          "title": "A missing feature or a style",
-          "body": "Name the tool (room or exterior) and the feature or style you looked for."
+          "title": "Billing or a plan",
+          "body": "A charge you did not expect, a cancelled plan, or a question before you buy. Include roughly when you paid."
         },
         {
-          "title": "A plan, billing or refund question",
-          "body": "Say which plan or pack you bought, the date, and what happened at checkout or renewal."
+          "title": "Privacy or deletion",
+          "body": "A request about your data or photos. Say what you want removed and we confirm once it is done."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Say what you want removed and which email address the purchase was made with, so we can find it."
+          "title": "A missing feature",
+          "body": "A style, room type or exterior improvement you wanted. Requests steer what we build next."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
       "title": "What we cannot help with",
-      "body": "We cannot give interior-design or construction advice for your home, and we cannot redesign a photo of a person or a space you do not have the right to use. We also cannot take payment details over messages: purchases happen only through the checkout on the site."
+      "body": "We are a photo redesign tool, so we cannot design your renovation in person, quote contractors, or give building, legal or tax advice. For refunds, check the [refund policy](/refund/) first; for what each plan buys, the [pricing page](/pricing/) has the exact numbers."
+    },
+    {
+      "id": "before-you-write",
+      "title": "Answers you may not need to write for",
+      "body": "How the tool works, what it keeps from your photo, and how the free device path differs from a paid cloud render are all explained on the [room redesign tool](/redesign-room/) and the [home page](/). If your question is one of those, the answer there is faster."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Us",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Homedesignal Com"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact Homedesignal Com",
+        "url": "https://homedesignal.com/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Homedesignal Com",
+          "url": "https://homedesignal.com/"
+        }
+      }
+    ]
   }
 }

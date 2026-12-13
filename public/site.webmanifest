@@ -1,11 +1,11 @@
 {
   "name": "Homedesignal Com",
   "short_name": "Homedesignal Com",
-  "description": "Upload a photo of your room and see it redesigned in a style you choose, with walls, windows and layout kept. Free style preview in your browser.",
+  "description": "Upload a photo of your room or house and get AI redesigns that keep your walls, windows and layout. Free to try, no sign-up, no watermark.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#efece6",
-  "theme_color": "#efece6",
+  "background_color": "#241a12",
+  "theme_color": "#241a12",
   "icons": [
     {
       "src": "/favicon.svg",
