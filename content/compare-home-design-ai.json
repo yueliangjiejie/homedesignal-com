@@ -1,148 +1,187 @@
 {
-  "title": "home-design.ai Alternatives: Honest 2026 Comparison",
-  "description": "A checkable comparison of home-design.ai, AI HomeDesign and HomeDesignsAI — strengths, limits and where Homedesignal fits. No ad page.",
-  "h1": "home-design.ai Alternatives: An Honest, Checkable Comparison",
-  "heroText": "This page is for US homeowners, renters and small listing agents looking for a credible alternative to home-design.ai — not another ad. Homedesignal has no affiliation with any of the named brands and takes no paid ranking; every claim below is one you can verify against each tool's own public pages, and we say plainly where a rival wins.",
+  "title": "Homedesignal Com vs Home Design AI: Free Use, Price, Quality",
+  "description": "A direct comparison with Home Design AI: where the free options differ, what each charges for renders, and which tool fits your project.",
+  "h1": "Homedesignal Com vs Home Design AI",
+  "heroText": "Both tools redesign a room from a photo. The difference you meet first: Homedesignal Com's free preview runs in your browser with no sign-up and no watermark, while Home Design AI hands out free credits after you log in. This page compares free use, price and scope so you can decide in a minute.",
   "ctas": [
     {
-      "label": "Try your own room",
+      "label": "Try the free preview",
       "href": "/redesign-room/",
       "primary": true
     },
     {
-      "label": "Exterior redesign",
-      "href": "/exterior-design/"
+      "label": "Compare Home Design AI pricing",
+      "href": "https://home-design.ai/pricing",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-decides",
-      "title": "What Decides a Good AI Home Design Tool",
-      "body": "Comparisons of these tools go in circles because they measure different things. This page holds all four tools to the same four checks, and every claim against a rival traces back to one of them:",
-      "items": [
-        {
-          "title": "Output quality on your own photo",
-          "body": "Demo photos are chosen to flatter the tool. The check is what it returns on a normal phone photo of your actual room — the demo galleries tell you nothing about that."
-        },
-        {
-          "title": "Whether walls and windows stay in place",
-          "body": "A redesign that moves a window or invents a wall is a fantasy picture of someone else's room. The check is whether the output stays pixel-faithful to the structure in your photo."
-        },
-        {
-          "title": "How nagging the upgrade path is",
-          "body": "The check is what stands between you and a first useful result: whether the tool shows you something real before asking for an account or a payment."
-        },
-        {
-          "title": "How honest the free tier and billing are",
-          "body": "Watermarked downloads, free credits that quietly expire, and subscriptions that renew on their own are the complaints users publish most. The check is how the free tier and the billing actually behave."
-        }
-      ]
-    },
-    {
-      "id": "home-design-ai",
-      "title": "home-design.ai: Strengths and Limits",
-      "body": "An established web tool and the brand most people search first. Judged on the four checks, against its current [pricing page](https://home-design.ai/pricing) (read 2026-12-09):",
-      "items": [
-        {
-          "title": "Strengths",
-          "body": "The strongest points are its longevity as an established web tool and a credit-pack model where purchased credits do not expire — both stated on its own public pages, and both genuinely better than subscription billing for a one-off renovation."
-        },
-        {
-          "title": "Limits",
-          "body": "On the other checks: the gap between its demo gallery and what it returns on an ordinary photo of your own room is the complaint users raise most in public reviews; its redesigns can change more of the picture than the walls and finishes you asked about; and users publicly report upgrade prompts appearing before the first useful result, along with billing complaints. None of these need our word for it — its own pages and its public review profiles let you verify each one."
-        }
-      ]
-    },
-    {
-      "id": "ai-homedesign",
-      "title": "AI HomeDesign: Strengths and Limits",
-      "body": "A tool aimed squarely at real-estate listing work. A fair way to test it yourself: take one ordinary, unstaged photo of a room you know well, and run that same photo through each tool in this comparison before you compare prices.",
-      "items": [
-        {
-          "title": "Strengths",
-          "body": "Where it wins: if you are an agent producing listing-ready renders, its focus on staging and listing-style output is a genuine fit, and its marketing is built around that professional use case rather than hobbyist inspiration."
-        },
-        {
-          "title": "Limits",
-          "body": "On the checks: its showcase gallery is built from staged listing photography, so the honest test — your own before-reno phone photo — is one you have to run yourself; the amount of the picture that changes in a restyle is worth watching on that test; and its path funnels toward paid plans, with the free tier showing you enough to want more rather than enough to finish a decision. Its public pages and user reviews are where to confirm each point."
-        }
-      ]
-    },
-    {
-      "id": "homedesignsai",
-      "title": "HomeDesignsAI: Strengths and Limits",
-      "body": "The broadest toolkit of the three named rivals. You can see that breadth for yourself before judging it: its [own pricing page](https://homedesigns.ai/pricing) (read 2026-12-09) lists the modes and the tiers each plan covers.",
-      "items": [
-        {
-          "title": "Strengths",
-          "body": "Where it wins: breadth. Its public pages list design modes well beyond rooms — exteriors, gardens and interiors among them — so if you want one account covering many kinds of restyle, that range is a real advantage."
-        },
-        {
-          "title": "Limits",
-          "body": "On the checks: with many modes come renders that take the style further than the photo supports, and users publicly report results that change the whole picture rather than the finishes; the first useful result sits behind its free-trial path, with upgrade prompts along the way; and it runs on subscription billing with auto-renew, the pattern behind most of the billing complaints in its public reviews. Its own pages are the place to check each claim."
-        }
-      ]
-    },
-    {
-      "id": "where-homedesignal-fits",
-      "title": "Where Homedesignal Is the Better Pick",
-      "body": "Only the differences, held to the same four checks — and one admission up front: the underlying AI model has no moat. Any tool on this page could ship these features next quarter. What separates Homedesignal today is what it chooses to do with the model:",
-      "items": [
-        {
-          "title": "Your own photo, structure kept",
-          "body": "The redesign works from the photo you upload, and the redraw keeps your walls, windows and layout exactly where they are, changing colour, light and finish instead. It is built for checking a direction on your real room, not for inventing a different one."
-        },
-        {
-          "title": "Multiple styles in one pass",
-          "body": "One upload returns several styles side by side, so the comparison that actually matters — which look suits your room — happens in one sitting."
-        },
-        {
-          "title": "An honest free tier",
-          "body": "Free downloads carry no watermark and have no artificial expiry, so the result you see is the result you keep."
-        },
-        {
-          "title": "No sign-up for the first try",
-          "body": "The first useful result arrives before any account: upload, pick a style, see the redesign. Nothing stands between you and the answer."
-        }
-      ]
-    },
-    {
       "id": "side-by-side",
-      "title": "The Four Complaints, Side by Side",
-      "body": "The rows below are the four complaints users publish about these tools most often; the columns are the four tools. Every cell is checkable against the tool's own public pages or public review profiles, and none claims more than that record supports:",
-      "items": [
-        {
-          "title": "\"The output looks gaudy\"",
-          "body": "home-design.ai: polished demos, more varied results on ordinary photos. AI HomeDesign: tuned toward safe listing looks. HomeDesignsAI: wide style range, some renders over-styled. Homedesignal: a strength slider keeps the result close to your own photo."
-        },
-        {
-          "title": "\"It changed the whole picture\"",
-          "body": "home-design.ai: can redraw beyond walls and finishes. AI HomeDesign: worth testing with your own photo. HomeDesignsAI: users report whole-picture changes. Homedesignal: walls, windows and layout are fixed features of the redraw."
-        },
-        {
-          "title": "\"It kept asking me to upgrade\"",
-          "body": "home-design.ai: users report prompts before the first result. AI HomeDesign: free tier leads to paid plans. HomeDesignsAI: trial path with prompts along the way. Homedesignal: the first useful result needs no account."
-        },
-        {
-          "title": "\"The billing surprised me\"",
-          "body": "home-design.ai: credit packs, non-expiring credits — the fairer pattern; billing complaints still appear in public reviews. AI HomeDesign: plan-based pricing. HomeDesignsAI: subscription with auto-renew, the source of most of its billing complaints. Homedesignal: no prices on this page — the plan terms render on the site's own pricing page, never mixed into the free result."
-        }
-      ]
+      "title": "Side by side",
+      "body": "Facts for Home Design AI are read from its own pricing page on 9 December 2026; ours come from this site's [plans](/pricing/).",
+      "table": {
+        "caption": "Homedesignal Com compared with Home Design AI (home-design.ai), as of 9 December 2026",
+        "columns": [
+          "Homedesignal Com",
+          "Home Design AI"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free use",
+              "Free preview in your browser, no sign-up, no watermark on the result"
+            ],
+            "status": "working",
+            "recordKey": "hdai-free-credits",
+            "evidenceRefs": [
+              "ev_057"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://home-design.ai/pricing"
+          },
+          {
+            "cells": [
+              "Entry price",
+              "$13 a month for 150 cloud renders"
+            ],
+            "status": "working",
+            "recordKey": "hdai-starter-credits",
+            "evidenceRefs": [
+              "ev_058"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://home-design.ai/pricing"
+          },
+          {
+            "cells": [
+              "Credit expiry",
+              "Subscription renders reset each month; the $24 pack of 100 renders never expires"
+            ],
+            "status": "working",
+            "recordKey": "hdai-credit-expiry",
+            "evidenceRefs": [
+              "ev_058"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://home-design.ai/pricing"
+          },
+          {
+            "cells": [
+              "Tool scope",
+              "Interior room and house exterior redesign from photos"
+            ],
+            "status": "working",
+            "recordKey": "hdai-tool-scope",
+            "evidenceRefs": [
+              "ev_057"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://home-design.ai/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
     },
     {
-      "id": "try-your-room",
-      "title": "Decide With Your Own Room",
-      "body": "You do not need to take this page's word for any of it, including ours: upload a photo of your own room to the [room redesign tool](/redesign-room/) and see a layout-preserving redesign in seconds — no account for the first try, nothing asked of you before the result. If the room in question is outside the house, the same test works on the [exterior redesign tool](/exterior-design/). Four tools, one photo, one look at the before-and-after — that settles the choice faster than any comparison, including this one."
+      "id": "where-hdai-is-ahead",
+      "title": "Where Home Design AI is ahead",
+      "body": "Said plainly: its catalogue is much wider. If you want floor plans, garden design and room renders from one account, it covers more ground than this site does."
+    },
+    {
+      "id": "when-to-choose",
+      "title": "When each one is the better pick",
+      "body": "Match the tool to how often you will use it and what you need back:",
+      "items": [
+        {
+          "title": "One or two rooms, this week",
+          "body": "Start free here: the on-device preview costs nothing and needs no account. If you like a preview and want a cloud-quality image, the $24 pack of 100 renders is a one-time spend."
+        },
+        {
+          "title": "Regular redesign work",
+          "body": "Pro at $13 a month covers 150 cloud renders here; on Home Design AI the same months are paid as credit top-ups, which suits occasional use more than steady use."
+        },
+        {
+          "title": "Whole-project design work",
+          "body": "If the job also needs floor plans or a garden plan, Home Design AI's wider catalogue is the honest fit — [see its pricing](https://home-design.ai/pricing) for what those tools cost in credits."
+        }
+      ],
+      "image": {
+        "src": "/images/room-variant-bedroom.png",
+        "alt": "A finished bedroom interior used to compare redesign results",
+        "credit": "Max Vakhtbovych via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/decor-in-bedroom-8092163/"
+      }
+    },
+    {
+      "id": "result-quality",
+      "title": "Result quality",
+      "body": "Both tools return an image of your room in the style you picked. The honest difference is that quality here comes from a cloud render you pay for per plan, while the free preview trades some polish for running instantly on your device. The cheapest way to judge is to run the same photo through both free options and compare."
     }
   ],
   "faq": [
     {
-      "question": "How current is this comparison?",
-      "answer": "It was written for 2026, and each claim was checked against the named tool's own public pages and public review profiles at the time of writing. Tools change their tiers and billing often, so the four checks on this page are built to be rerun: whatever month you read this, you can verify each one against the current public pages yourself."
+      "question": "Is Home Design AI free to use?",
+      "answer": "It gives free credits once you create an account and log in. After those run out, design work is paid as one-time credit packs, starting at $9.99 for 30 credits, as read on its pricing page on 9 December 2026."
     },
     {
-      "question": "Which of these tools should an agent pick for a listing?",
-      "answer": "If your job is producing listing-ready renders at volume, AI HomeDesign's listing focus is the honest pick among the named rivals, and HomeDesignsAI's range helps when one account must also cover gardens and exteriors. If your job is showing a seller what their actual rooms could look like before spending, the layout-preserving path on the room redesign tool is built for that, and it works without an account on the first try."
+      "question": "Which tool gives the better result?",
+      "answer": "Both produce a styled image of your own room. The practical test costs nothing: run the same photo through the free preview here and through Home Design AI's free credits, and judge the output on your own rooms."
+    },
+    {
+      "question": "Do I need an account for the free preview on Homedesignal Com?",
+      "answer": "No. The preview runs on your device with no sign-up and no daily count, and the free result has no watermark. An account only comes with buying a plan."
+    },
+    {
+      "question": "Can I use both tools on the same photo?",
+      "answer": "Yes. Your photos are yours; nothing locks them to either tool, and either subscription here can be cancelled at any time."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Homedesignal Com vs Home Design AI: Free Use, Price, Quality",
+        "author": {
+          "@type": "Organization",
+          "name": "Homedesignal Com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Homedesignal Com"
+        },
+        "url": "https://homedesignal.com/compare/home-design-ai/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Home Design AI free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It gives free credits once you create an account and log in. After those run out, design work is paid as one-time credit packs, starting at $9.99 for 30 credits, as read on its pricing page on 9 December 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tool gives the better result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both produce a styled image of your own room. The practical test costs nothing: run the same photo through the free preview here and through Home Design AI's free credits, and judge the output on your own rooms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account for the free preview on Homedesignal Com?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The preview runs on your device with no sign-up and no daily count, and the free result has no watermark. An account only comes with buying a plan."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

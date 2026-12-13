@@ -1,61 +1,50 @@
 {
-  "title": "Cookie Policy — Homedesignal Com",
-  "description": "Cookie Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Notice",
-  "heroText": "This page states the cookie policy for Homedesignal Com. Practices change only after this page is updated.",
-  "ctas": [],
-  "sections": [
+  "title": "Cookie Policy | Homedesignal Com",
+  "description": "How Homedesignal Com uses cookies and browser storage: what the tool keeps on your device and what a purchase sets.",
+  "h1": "Cookie Policy",
+  "heroText": "This page explains the cookies and browser storage Homedesignal Com uses. The short version: the site stores as little as possible, and nothing it stores is sold or shared for advertising.",
+  "ctas": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they are set, and you will be able to block them in your browser settings at any time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and brand names belong to their respective owners and are used for identification only."
-    },
-    {
-      "id": "cookies-we-use",
-      "title": "The cookies this site sets",
-      "body": "Two kinds. Nothing here follows you to other websites, and nothing is used to build an advertising profile.",
-      "items": [
-        {
-          "title": "Strictly necessary",
-          "body": "A short-lived session cookie set only after you sign in or buy, so the site remembers you between pages. Without an account you never receive it."
-        },
-        {
-          "title": "Preference",
-          "body": "A small entry that remembers choices you made, such as a design style you picked last time, so you do not have to choose it again."
-        }
-      ]
-    },
-    {
-      "id": "your-control",
-      "title": "How to control cookies",
-      "body": "Every browser lets you view, block and delete cookies in its settings, and clearing them never breaks the free tool. For the rest of how your data is handled, see the [privacy policy](/privacy/) and the [terms of service](/terms/).",
-      "items": [
-        {
-          "title": "Delete everything",
-          "body": "Clearing site data in your browser removes every cookie this site set. You simply sign in again next time you need your account."
-        }
-      ]
+      "label": "Ask us about privacy",
+      "href": "/contact/",
+      "primary": true
     }
   ],
-  "faq": [
+  "sections": [
     {
-      "question": "Do cookies store my photos?",
-      "answer": "No. Photos you upload for a free redesign never leave your device, and cookie storage is never used for image data. Saved cloud results live in your account, not in a cookie."
+      "id": "essential-storage",
+      "title": "What we store",
+      "body": "The site keeps only storage it needs to work:",
+      "items": [
+        {
+          "title": "Tool preferences on your device",
+          "body": "Your style choice and recent settings are kept in your browser so the redesign tool remembers them between visits. This storage stays on your device and never leaves it."
+        },
+        {
+          "title": "Sign-in and purchase sessions",
+          "body": "If you buy a plan, our payment provider and account system set cookies to keep you signed in and your purchase secure. These are set only when you sign in or buy a plan."
+        }
+      ]
     },
     {
-      "question": "Do you use advertising or tracking cookies?",
-      "answer": "No. This site sets no advertising, analytics or cross-site tracking cookies. The only cookies are the session and preference cookies described above."
+      "id": "what-we-do-not-use",
+      "title": "What we do not use",
+      "body": "We do not run advertising networks on this site and we do not set advertising or cross-site tracking cookies ourselves. Third parties we depend on for payment may set their own cookies during checkout; their own policies govern those."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "You can clear or block storage in your browser settings at any time. Blocking it may stop the tool from remembering your preferences, but the free preview still works. Questions go through the [contact form](/contact/) or see our [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-12"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com"
+    },
+    "url": "https://homedesignal.com/cookies/"
   }
 }

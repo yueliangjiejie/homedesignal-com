@@ -1,49 +1,68 @@
 {
-  "title": "Contact Us | Homedesignal Com",
-  "description": "Write to Homedesignal Com through the message form: questions about a result, the paid plans, billing, or your photos and account.",
-  "h1": "Contact us",
-  "heroText": "Homedesignal Com is an independent site run by its owner. The message form below is the fastest way to reach us, and every message is read.",
+  "title": "Contact Homedesignal Com",
+  "description": "Write to Homedesignal Com through the message form: a wrong result, a billing question, a feature idea, or a privacy request.",
+  "h1": "Contact Homedesignal Com",
+  "heroText": "Homedesignal Com is an independent site run by its owner, with no design agency or brand behind it. The message form below reaches that owner directly.",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
+      "label": "Check the plans first",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Read the refund policy",
+      "href": "/refund/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Tell us what you were doing and what you expected, and we can act on the message instead of guessing.",
+      "title": "What to write",
+      "body": "One message per topic helps the owner answer faster.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say which room photo you used, which style you picked, what the result showed, and what you expected instead."
+          "body": "Describe what you asked for, what you got, and what you expected instead. If a photo upload fails, say the device and browser you used."
         },
         {
-          "title": "A missing feature or a style",
-          "body": "Name the tool (room or exterior) and the feature or style you looked for."
+          "title": "A billing or plan question",
+          "body": "Say the plan, the date of the charge, and the name on the receipt. Most billing answers are already on the [pricing page](/pricing/) and the [refund policy](/refund/)."
         },
         {
-          "title": "A plan, billing or refund question",
-          "body": "Say which plan or pack you bought, the date, and what happened at checkout or renewal."
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the account or receipt it belongs to. See the [privacy policy](/privacy/) for what is stored in the first place."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Say what you want removed and which email address the purchase was made with, so we can find it."
+          "title": "A missing feature",
+          "body": "Say what you tried to do and what stopped you. Requests from real use shape what gets built next."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "We cannot give interior-design or construction advice for your home, and we cannot redesign a photo of a person or a space you do not have the right to use. We also cannot take payment details over messages: purchases happen only through the checkout on the site."
+      "id": "what-cannot-be-helped",
+      "title": "What the site cannot help with",
+      "body": "Said once, so nobody waits on an answer that will not come.",
+      "items": [
+        {
+          "title": "Design consulting",
+          "body": "The owner is not a designer and cannot advise on your house. The tool shows styles; choosing between them is yours."
+        },
+        {
+          "title": "Rights questions about your photos",
+          "body": "Only upload photos you have the right to use. The site cannot judge a photo you do not own."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Us",
+    "@type": "Article",
+    "headline": "Contact Homedesignal Com",
+    "author": {
+      "@type": "Organization",
+      "name": "Homedesignal Com"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Homedesignal Com"

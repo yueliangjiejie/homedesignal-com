@@ -7,17 +7,17 @@
     "/images/styles-scandi-room.png",
     "/images/vision-manifest.json",
     "/images/who-its-for-photo.png",
-    "/images/entities/free.svg",
-    "/images/entities/pro.svg",
-    "/images/entities/pro-yearly.svg",
-    "/images/entities/credit-pack.svg",
-    "/images/entities/pricing-price.svg",
-    "/images/entities/pricing-minutes.svg",
-    "/images/entities/pricing-expiry.svg",
-    "/images/entities/pricing-signin.svg",
-    "/images/entities/pricing-bestfor.svg",
+    "/images/entities/free-preview.svg",
     "/images/entities/pro-monthly.svg",
-    "/images/entities/pro-yearly.svg"
+    "/images/entities/pro-yearly.svg",
+    "/images/entities/studio-monthly.svg",
+    "/images/entities/studio-yearly.svg",
+    "/images/entities/100-renders-pack.svg",
+    "/images/entities/price-row.svg",
+    "/images/entities/hdai-free-credits.svg",
+    "/images/entities/hdai-starter-credits.svg",
+    "/images/entities/hdai-credit-expiry.svg",
+    "/images/entities/hdai-tool-scope.svg"
   ],
   "missing": []
 }

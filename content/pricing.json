@@ -1,210 +1,131 @@
 {
-  "title": "AI Home Design Pricing – Free Previews and Pro Cloud Renders | Homedesignal Com",
-  "description": "Homedesignal Com pricing: free on-device previews with no sign-up, Pro at $13 a month with 640 cloud renders, and a $6.99 credit pack that never expires.",
-  "h1": "Simple pricing: free previews, Pro cloud renders",
-  "heroText": "You upload a photo of your room or house, and the free preview already runs on your own device with no sign-up and no daily count.",
+  "title": "Pricing & Plans – Free Preview, Pro Cloud Renders | Homedesignal Com",
+  "description": "Free preview in your browser. Pro is $13 a month for 150 cloud renders; 100 renders cost $24 once and never expire.",
+  "h1": "Pricing & Plans",
+  "heroText": "The free preview costs nothing. Plans buy cloud renders.",
   "ctas": [
     {
       "label": "Try the free preview",
       "href": "/redesign-room/",
-      "primary": true
+      "primary": false
+    },
+    {
+      "label": "Get Pro – $6 first month",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy 100 Renders – $24",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "renders-100",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One plan per card. Prices are what you pay today; the comparison below lists what separates them.",
+      "body": "Every paid plan buys cloud renders, the photo-real step. Prices in USD, checkout through Stripe.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. Previews made on your own device. No sign-up, no count, no expiry. Your photo never leaves your device."
+          "title": "Free – $0",
+          "body": "The in-browser preview, no sign up, no watermark. No cloud renders."
         },
         {
-          "title": "Pro",
-          "body": "$13 a month. 640 cloud renders a month. Cancel anytime; unused renders reset at each cycle."
+          "title": "Pro – $6 first month",
+          "body": "Then $13/mo — cancel anytime. 150 cloud renders a month."
         },
         {
-          "title": "Pro yearly",
-          "body": "$10.83 /mo. Save 17%. Billed $130 yearly. Same 640 cloud renders a month."
+          "title": "Pro yearly – $130 a year",
+          "body": "150 cloud renders a month, billed $130 yearly."
         },
         {
-          "title": "Credit pack",
-          "body": "$6.99 once. 160 cloud renders once, and they never expire. For occasional renders without a subscription."
+          "title": "Studio – $25 a month",
+          "body": "400 cloud renders a month."
+        },
+        {
+          "title": "Studio yearly – $250 a year",
+          "body": "400 cloud renders a month, billed $250 yearly."
+        },
+        {
+          "title": "100 Renders – $24 once",
+          "body": "100 cloud renders, one payment, never expire."
         }
-      ],
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference.",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "Plan differences",
         "columns": [
-          "",
           "Free",
-          "Pro",
-          "Pro yearly",
-          "Credit pack"
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
               "Price",
-              "$0",
-              "$13 a month",
-              "$130 a year ($10.83 /mo)",
-              "$6.99 once"
+              "$0"
             ],
             "status": "working",
-            "recordKey": "pricing-price",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Cloud renders",
-              "None — previews run on your device",
-              "640 a month",
-              "640 a month",
-              "160, never expire"
-            ],
-            "status": "working",
-            "recordKey": "pricing-minutes",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "When renders expire",
-              "—",
-              "Reset each monthly cycle",
-              "Reset each monthly cycle",
-              "Never"
-            ],
-            "status": "working",
-            "recordKey": "pricing-expiry",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Sign-in",
-              "Not needed",
-              "Comes with purchase",
-              "Comes with purchase",
-              "Comes with purchase"
-            ],
-            "status": "working",
-            "recordKey": "pricing-signin",
-            "observedAt": "2026-12-09"
-          },
-          {
-            "cells": [
-              "Best for",
-              "Trying a style on your own photo",
-              "Regular redesigns in high resolution",
-              "The same, at the lowest monthly rate",
-              "Occasional renders"
-            ],
-            "status": "working",
-            "recordKey": "pricing-bestfor",
-            "observedAt": "2026-12-09"
+            "recordKey": "price-row",
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://homedesignal.com/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-13"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The questions buyers ask before paying: what a cloud render is, which rooms and exteriors the plans cover, whether free previews run out, how to cancel, and when a refund applies."
-    },
-    {
-      "id": "cta",
-      "title": "Ready to redesign",
-      "body": "Start with a free preview on your own photo, and upgrade only when you want the high-resolution render. Paid checkout and sign-in open soon; today the free preview needs no account.",
-      "steps": [
-        {
-          "title": "Redesign a room",
-          "body": "Open the room tool and try a style on your own photo — [room redesign](/redesign-room/)."
-        },
-        {
-          "title": "Redesign a house exterior",
-          "body": "Same idea for the outside of your home — [exterior design](/exterior-design/)."
-        }
-      ]
+      "body": "Asked before checkout."
     }
   ],
   "faq": [
     {
-      "question": "What is a cloud render?",
-      "answer": "Cloud renders meter the paid plans. A free preview is made on your own device and costs nothing. A cloud render sends your photo to our server, where a stronger cloud model produces a high-resolution redesign, and that work is counted in cloud renders."
-    },
-    {
-      "question": "Which rooms can I redesign?",
-      "answer": "Any room in your home. A living room, a bedroom, and an ai kitchen design all work the same way: you upload a photo of the space, pick a style, and get the redesigned image beside the original. House exteriors work the same way."
-    },
-    {
-      "question": "Do free previews ever run out?",
-      "answer": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. And when a cloud-render allowance does run out, the free preview keeps working — only the high-resolution render waits for the next cycle or a credit pack."
-    },
-    {
-      "question": "How do I cancel Pro?",
-      "answer": "Cancel with the “Manage or cancel your plan” button on the pricing page: it opens your billing portal, where you can cancel at any time. You keep your cloud renders until the end of the period you have paid for, and the subscription does not renew after that."
-    },
-    {
-      "question": "Can I get a refund?",
-      "answer": "Refunds follow our [refund policy](/refund/), which states when a refund applies and how to request one. Credit pack renders never expire, so an unused pack does not lapse. For a billing question that the policy does not answer, [write to us](/contact/)."
+      "question": "Do renders roll over?",
+      "answer": "Subscription renders reset each billing month. Pack renders never expire."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Pricing – Free Previews and Pro Cloud Renders",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Homedesignal Com"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a cloud render?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cloud renders meter the paid plans. A free preview is made on your own device and costs nothing. A cloud render sends your photo to our server, where a stronger cloud model produces a high-resolution redesign, and that work is counted in cloud renders."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which rooms can I redesign?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Any room in your home. A living room, a bedroom, and an ai kitchen design all work the same way: you upload a photo of the space, pick a style, and get the redesigned image beside the original. House exteriors work the same way."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do free previews ever run out?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Free previews run on your own device, so there is no daily count, no sign-up, and no expiry. And when a cloud-render allowance does run out, the free preview keeps working — only the high-resolution render waits for the next cycle or a credit pack."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel Pro?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel with the “Manage or cancel your plan” button on the pricing page: it opens your billing portal, where you can cancel at any time. You keep your cloud renders until the end of the period you have paid for, and the subscription does not renew after that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refunds follow our refund policy, which states when a refund applies and how to request one through the contact form. Credit pack renders never expire, so an unused pack does not lapse."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Product",
+    "name": "Homedesignal Com cloud render plans",
+    "brand": {
+      "@type": "Brand",
+      "name": "Homedesignal Com"
+    }
   }
 }

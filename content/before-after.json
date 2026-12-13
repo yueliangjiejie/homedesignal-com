@@ -1,123 +1,149 @@
 {
-  "title": "AI Room Design Before and After: Real Tool Outputs",
-  "description": "See real AI room design before and after pairs made by the same tool you can use: same photo, several strength levels, walls and windows kept in place.",
-  "h1": "AI Room Design Before and After: Real Outputs, Same Photo",
-  "heroText": "Before you trust any AI home design tool with your own room, you want proof it actually redecorates your room — not quietly generates a different house. Every before and after pair on this page is a real output of Homedesignal's own redesign tool: the before photo was uploaded, a strength and a style were picked, and the after came back with the walls, windows and layout exactly where they started. No stock mockups, no competitor screenshots — and the same pipeline runs on your own photo at the end of this page.",
+  "title": "Before & After: Real AI Room Redesign Results | Homedesignal Com",
+  "description": "See what an AI room redesign changes and what it keeps: your original photo beside the redesigned room, free to make, downloaded without a watermark.",
+  "h1": "Before & After",
+  "heroText": "Every redesign returns a pair: your original photo and the redesigned room beside it, keeping the walls, windows and layout while the finishes and furniture change. Making one is free, needs no sign-up, and the free result downloads with no watermark.",
   "ctas": [
     {
-      "label": "Redesign your room",
+      "label": "Make your own before and after",
       "href": "/redesign-room/",
       "primary": true
-    },
-    {
-      "label": "Exterior redesign",
-      "href": "/exterior-design/"
     }
   ],
   "sections": [
     {
-      "id": "what-real-redesign-changes",
-      "title": "What a Real AI Room Design Changes — and What It Must Not",
-      "body": "Every pair on this page is judged against one standard: a real redesign keeps the room's structure intact and changes only what decoration can change. If an output moves a window, invents a doorway or rearranges the floor plan, it is a fantasy picture of someone else's house — useless for deciding what to do with yours. That is the standard the tool itself is built around, and the one to hold the pairs below to.",
+      "id": "what-changes",
+      "title": "What changes, what stays",
+      "body": "Reading the pair well means knowing which half is fixed:",
       "items": [
         {
-          "title": "What stays fixed",
-          "body": "Walls, windows, doors, the room's proportions and the position of fixed features. In an honest output you can put the before and the after side by side and trace every structural line from one to the other."
+          "title": "Stays from your photo",
+          "body": "Wall positions, windows, doors and the room's layout. The redesigned image is the same room, not a different one."
         },
         {
-          "title": "What changes",
-          "body": "Finishes, wall and furniture color, furniture style, textiles, lighting and mood — the things a decorator, or a weekend of painting and shopping, could actually change in your room."
+          "title": "Changes by style",
+          "body": "Wall colours, flooring, furniture, textiles and decor, chosen by the design style you picked before running the preview."
         },
         {
-          "title": "How to read each pair",
-          "body": "Look first at the windows and walls in both frames. Once you confirm the structure matches, whatever style difference you see is what the tool did — and would do on your photo."
+          "title": "Yours to download",
+          "body": "The result downloads watermark free on the free preview, so you can keep the pair, print it, or send it to a contractor as the brief."
         }
       ]
     },
     {
-      "id": "living-room",
-      "title": "Living Room: One Photo, Three Strength Levels",
-      "body": "The living room is where strength levels matter most, because \"a new look\" can mean anything from new cushions to a complete style swap. Below, one real living room photo was run through the tool three times at increasing strength — same room, same windows, same layout in every frame; only the strength setting moved.",
-      "items": [
+      "id": "make-your-own",
+      "title": "Make your own pair in three steps",
+      "body": "A before and after costs nothing and takes under a minute:",
+      "steps": [
         {
-          "title": "Subtle — textiles and wall color",
-          "body": "The lowest strength keeps the furniture as it is and works on the surface: a new wall color, softer textiles, adjusted lighting. This is the level for seeing your own room tidied and recolored before you buy anything."
+          "title": "Photograph one room",
+          "body": "Daylight, straight on, the whole room in frame. Phone photos are fine — the tool is built for them."
         },
         {
-          "title": "Medium — furniture style swap",
-          "body": "Mid strength replaces the furniture's style — lines, materials, shapes — while each piece stays in its place and the room stays recognizable as yours."
+          "title": "Pick a style",
+          "body": "Choose the look you want from the tool's styles; the [styles guide](/styles/) describes each one."
         },
         {
-          "title": "Bold — full style change",
-          "body": "The highest strength commits to a whole new style direction for the same room. Compare all three against the original and you can see exactly how much change each setting buys before you pick one for your own photo."
+          "title": "Compare and download",
+          "body": "Your photo and the redesign appear side by side. Save the pair, then run a second style on the same photo to compare directions."
         }
       ]
     },
     {
-      "id": "kitchen",
-      "title": "Kitchen: Layout Locked, Finishes Updated",
-      "body": "Kitchens are the hardest test of the keep-the-structure promise, because a kitchen is mostly built-in structure: cabinet runs, counters, window positions. This pair shows one kitchen redesigned with the layout untouched — cabinets in the same positions, the window over the sink where it always was — while the finishes, countertop material and palette are updated.",
+      "id": "judge-a-result",
+      "title": "Judge a pair like a designer",
+      "body": "Three checks separate a useful redesign from a pretty picture:",
       "items": [
         {
-          "title": "What to verify against the original",
-          "body": "Trace the cabinet runs and the window edges from the before photo to the after. They hold. What changed is the finish layer: door styles, counter surface, color scheme — the parts of a kitchen a refacing project changes, not a gut remodel."
+          "title": "Light consistency",
+          "body": "Shadows and window light in the redesigned room should match the original. If they do, the image is believable enough to plan around."
         },
         {
-          "title": "Why that matters before a quote",
-          "body": "The difference between a refacing budget and a full-remodel budget is the biggest money question in any kitchen. Seeing finishes swapped on your intact layout is what tells you which one you actually need."
-        }
-      ]
-    },
-    {
-      "id": "bedroom",
-      "title": "Bedroom: Light and Mood, Footprint Untouched",
-      "body": "Bedrooms live or die on light and mood, so this pair is focused there: softer tones, gentler lighting, layered textiles — with the room's footprint and its window exactly as photographed. Nothing was added to or removed from the floor plan; the change is atmospheric.",
-      "items": [
-        {
-          "title": "Same walls, calmer room",
-          "body": "The bed stays where it is and the window stays where it is; what shifts is how the room feels at rest — calmer colors, warmer light, softer layers on the bed."
+          "title": "Layout you asked for",
+          "body": "Confirm the arrangement you wanted is the one kept — that is the part a contractor will actually build."
         },
         {
-          "title": "The useful level for renters",
-          "body": "If you rent and can't touch the footprint anyway, a mood-level redesign like this shows what paint, lamps and textiles can do — the changes you are actually allowed to make."
+          "title": "Second opinion",
+          "body": "Run the same photo in a second style. Agreement between two results tells you which changes are the room's real opportunities."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/room-variant-bedroom.png",
+        "alt": "A bedroom styled with layered textiles and warm wood tones",
+        "caption": "Layered textiles and warm wood: the kind of change a redesign applies to your own bedroom photo.",
+        "credit": "Max Vakhtbovych via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/decor-in-bedroom-8092163/"
+      }
     },
     {
-      "id": "exterior",
-      "title": "Exterior: Same Roofline, New Facade",
-      "body": "The structure test applies outside too. This facade pair keeps the structure, roofline and every window identical, and changes only the facade finish and palette — siding material, trim color, front-door treatment. It came out of the same pipeline the [exterior design tool](/exterior-design/) runs, so what you see here is what that tool returns on a photo of your own house.",
-      "items": [
-        {
-          "title": "Why a facade is the cleanest proof",
-          "body": "Everyone knows their own roofline and window count. When those survive a redesign untouched and only the finish changes, you are looking at redecoration — not a different house generated around a similar shape."
-        }
-      ]
-    },
-    {
-      "id": "run-your-own",
-      "title": "Run Your Own Before and After",
-      "body": "Every pair above came out of the same upload flow you can use right here: upload a photo of your room, pick a style and a strength, and get your own before and after from the pipeline that produced these. The tool sits directly below — upload, choose, see the result. For interior photos the same tool lives at the [room redesign tool](/redesign-room/); for house exteriors, use the [exterior design tool](/exterior-design/).",
-      "items": [
-        {
-          "title": "What the free preview includes",
-          "body": "Your own photo, real outputs, downloads with no watermark and no artificial expiry. The free tier is the same tool, not a teaser."
-        },
-        {
-          "title": "What the paid tier adds",
-          "body": "Credit packs buy more redesigns, more styles and higher resolution — useful when you want many variants of a listing or a whole-house set. The free preview is never watermarked or cut short to push you there."
-        }
-      ]
+      "id": "cloud-quality",
+      "title": "When you want more than the free preview",
+      "body": "The free preview runs on your device instantly. If you need a sharper, more detailed image — for a listing, a client or a print — the paid plans render it on a stronger cloud model. Compare the [plans](/pricing/) if that is your use, and see the [exterior tool](/exterior-design/) for house facades."
     }
   ],
   "faq": [
     {
-      "question": "What if a redesign moves a window or a wall anyway?",
-      "answer": "Generation is probabilistic, so structure can drift on individual outputs, most often at the boldest strength. If an output drifts, rerun at a lower strength — the strength slider exists to keep the result close to your photo."
+      "question": "Where do the images on this page come from?",
+      "answer": "They are style-reference photographs from a stock library, credited on the page. Your own before-and-after pair is generated from the photo you upload, so the results you keep are of your real room."
     },
     {
-      "question": "What kind of photo gives results closest to these pairs?",
-      "answer": "An ordinary, straight-on phone photo of the room, taken in decent daylight, with the whole room in frame. The pairs on this page started as exactly that kind of photo — no staging, no professional photography."
+      "question": "Is the before and after free to make?",
+      "answer": "Yes. The preview runs on your own device with no sign-up and no daily count, and the free result downloads without a watermark. Cloud renders on paid plans are the only thing that costs money."
+    },
+    {
+      "question": "Will the redesigned room keep my furniture positions?",
+      "answer": "The layout of the room is kept from your photo. Furniture within it is restyled by the design you choose, so treat the result as a style direction rather than a shopping list."
+    },
+    {
+      "question": "Can I show the result to a contractor?",
+      "answer": "Yes, and it works well as a brief: the pair shows the existing room beside the target look. Because the structure in the redesign matches your photo, a contractor can quote against it."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Before & After: Real AI Room Redesign Results",
+        "author": {
+          "@type": "Organization",
+          "name": "Homedesignal Com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Homedesignal Com"
+        },
+        "url": "https://homedesignal.com/before-after/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where do the images on this page come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are style-reference photographs from a stock library, credited on the page. Your own before-and-after pair is generated from the photo you upload, so the results you keep are of your real room."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the before and after free to make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The preview runs on your own device with no sign-up and no daily count, and the free result downloads without a watermark. Cloud renders on paid plans are the only thing that costs money."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I show the result to a contractor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and it works well as a brief: the pair shows the existing room beside the target look. Because the structure in the redesign matches your photo, a contractor can quote against it."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
