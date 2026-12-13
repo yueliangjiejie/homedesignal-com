@@ -56,9 +56,14 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
   ];
   const group: HeaderGroup = {
     label: strings.navToolsLabel,
-    links: extra.map((l) => (
-      <Link key={l.href} href={l.href} aria-current={currentPath === l.href ? "page" : undefined}>{l.label}</Link>
-    )),
+    links: [
+      ...extra.map((l) => (
+        <Link key={l.href} href={l.href} aria-current={currentPath === l.href ? "page" : undefined}>{l.label}</Link>
+      )),
+      // The account rides in the phone menu as a list (chrome contract); the
+      // chrome CSS keeps this copy out of the desktop Tools drop.
+      <span key="account" className="account-drawer"><AccountArea layout="list" /></span>,
+    ],
   };
   return (
     <>
@@ -71,8 +76,10 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
         actions={
           <>
             <a className="nav-cta" href="/#tool">{strings.navCta}</a>
-            {/* Sign in with Google, at the header's right end (owner, 2026-12-04). */}
-            <AccountArea />
+            {/* Sign in with Google, at the header's right end (owner, 2026-12-04).
+                The slot span is what a phone hides: below the header's breakpoint
+                the account moves into the drawer (layout="list"). */}
+            <span className="account-inline"><AccountArea /></span>
           </>
         }
         menuLabel={strings.menuLabel}

@@ -50,6 +50,9 @@ const TIERS = {
   studio: { tier: "studio", creditsPerPeriod: 400, period: "month", kind: "subscription", resolution: "2k", commercial: true, priority: true },
   "studio-annual": { tier: "studio-annual", creditsPerPeriod: 400, period: "month", kind: "subscription", resolution: "2k", commercial: true, priority: true },
   "renders-100": { tier: "renders-100", creditsPerPeriod: 100, period: "pack", kind: "one_off", resolution: "1k", commercial: false, priority: false },
+  // A buyer of the earlier release's "pack" keeps exactly what they paid for:
+  // their order row carries their credits; this alias keeps their tier and kind.
+  pack: { tier: "pack", creditsPerPeriod: 160, period: "pack", kind: "one_off", resolution: "1k", commercial: false, priority: false },
 };
 
 const monthKey = (d = new Date()) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -503,6 +506,19 @@ async function handlePay(request, env, url, method, session) {
         const v = url.searchParams.get(param);
         if (v) metadata[key] = v;
       }
+      // The pricing contract's entry offer (lib/entry-offer.ts: Pro, $6 the
+      // first month): the checkout applies the coupon itself, and only for an
+      // account that has never paid — never a code the buyer types.
+      let couponId;
+      if (plan === "pro" && env.WAFFO_INTRO_COUPON_ID) {
+        const prior = await env.DB?.prepare(
+          "SELECT COUNT(*) AS n FROM orders_plans WHERE user_id = ? AND status = 'paid'",
+        )
+          .bind(session.userId)
+          .first()
+          .catch(() => null);
+        if (!prior?.n) couponId = env.WAFFO_INTRO_COUPON_ID;
+      }
       // The SDK's authenticated checkout session: merges the fields of
       // CreateCheckoutSessionParams (currency required) with the buyer identity.
       const created = await client.checkout.authenticated.create({
@@ -512,6 +528,7 @@ async function handlePay(request, env, url, method, session) {
         buyerEmail: session.email,
         successUrl: `${origin}/api/pay/return`,
         metadata,
+        ...(couponId ? { couponId } : {}),
       });
       const checkoutUrl = created?.checkoutUrl ?? created?.checkout?.checkoutUrl;
       if (!checkoutUrl) return payUnavailable(request, new Error("waffo_checkout: no checkoutUrl in result"));
