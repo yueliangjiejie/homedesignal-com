@@ -474,7 +474,7 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
 @media (max-width: 900px) {
   .first { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
   .nav-cta { display: none; }
-  .site-header [data-shipsite-account] { display: none !important; }
+  .ss-header-actions > [data-shipsite-account] { display: none !important; }
   .hero h1 { font-size: clamp(28px, 7.4vw, 34px); }
   .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .bay { margin-bottom: 14px; }

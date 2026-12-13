@@ -14,7 +14,7 @@ import { renderCopy } from "./SectionBody";
  * is the price the buyer pays today: the $6.99 first month with the struck
  * $13, or the $10/month equivalent billed $120 yearly. Prices are the
  * contract's — pro $13/mo (intro $6.99 first month, once per customer),
- * pro-yearly $120/yr, starter-pack $6.99 once — the same numbers checkout
+ * pro-annual $120/yr, starter-pack $6.99 once — the same numbers checkout
  * charges (40 renders/mo; 20 renders never expiring).
  */
 
@@ -128,7 +128,7 @@ export function PlansBlock({
             <label
               className={yearly ? "plan-option selected" : "plan-option"}
               data-shipsite-plan-option
-              data-product="pro-yearly"
+              data-product="pro-annual"
             >
               <input type="radio" name="pro-billing" checked={yearly} onChange={() => setYearly(true)} />
               <span className="plan-option-text">
@@ -152,12 +152,12 @@ export function PlansBlock({
           </a>
           <a
             className="plan-cta plan-cta-solid only-yearly"
-            href="/api/pay/checkout?plan=pro-yearly"
+            href="/api/pay/checkout?plan=pro-annual"
             data-shipsite-cta
             data-shipsite-moment="page"
-            data-shipsite-offer="pro-yearly"
+            data-shipsite-offer="pro-annual"
             data-shipsite-checkout
-            data-product="pro-yearly"
+            data-product="pro-annual"
             rel="nofollow"
           >
             {t.planCtaProYearly}

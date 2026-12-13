@@ -44,19 +44,21 @@ async function getSession(request, env) {
 // ---- entitlement (tier + cloud credits), the one source QA reconciles -----
 
 // The pricing contract: free(0), pro(40 cloud renders/mo, $13, $6.99 intro
-// first month), pro-yearly(40/mo, $120/yr), starter-pack(20 renders total,
+// first month), pro-annual(40/mo, $120/yr), starter-pack(20 renders total,
 // never expire, $6.99). The ids are the checkout links' plan ids.
 const TIERS = {
   free: { tier: "free", creditsPerPeriod: 0, period: null },
   pro: { tier: "pro", creditsPerPeriod: 40, period: "month", kind: "subscription" },
-  "pro-yearly": { tier: "pro-yearly", creditsPerPeriod: 40, period: "month", kind: "subscription" },
+  "pro-annual": { tier: "pro-annual", creditsPerPeriod: 40, period: "month", kind: "subscription" },
   "starter-pack": { tier: "starter-pack", creditsPerPeriod: 20, period: "pack", kind: "one_off" },
 };
+
+// The contract's prices, so /api/pay/plan can state each tier's measured terms.
+const PLAN_PRICES = { free: 0, pro: 13, "pro-annual": 120, "starter-pack": 6.99 };
 
 // Tiers sold under the earlier contract. Orders already issued keep exactly
 // what they paid for; these are entitlement lookups only, never in /api/pay/plan.
 const LEGACY_TIERS = {
-  "pro-annual": { tier: "pro-annual", creditsPerPeriod: 640, period: "month", kind: "subscription" },
   pack: { tier: "pack", creditsPerPeriod: 160, period: "pack", kind: "one_off" },
   "renders-100": { tier: "renders-100", creditsPerPeriod: 100, period: "pack", kind: "one_off" },
   studio: { tier: "studio", creditsPerPeriod: 640, period: "month", kind: "subscription" },
@@ -470,14 +472,18 @@ async function handlePay(request, env, url, method, session) {
       plans: Object.fromEntries(
         Object.entries(TIERS)
           .map(([id, t]) => {
-            const limits = { cloud_renders_per_period: t.creditsPerPeriod, local_preview: "unlimited" };
-            // The contract names the subscription tiers pro_monthly/pro_yearly;
-            // the checkout links carry pro/pro-yearly. Both keys resolve.
-            const contractId = id === "pro" ? "pro_monthly" : id === "pro-yearly" ? "pro_yearly" : id === "starter-pack" ? "starter_pack" : id;
-            return [
-              [id, { limits }],
-              ...(contractId === id ? [] : [[contractId, { limits }]]),
-            ];
+            const limits = {
+              cloud_renders_per_period: t.creditsPerPeriod,
+              cloud_render_location: "server",
+              cloud_render_speed: "seconds",
+              cloud_render_fidelity: t.kind === "one_off" ? "standard" : "high",
+              cloud_render_priority: t.kind === "one_off" ? "standard" : "priority",
+              cloud_watermark: false,
+              local_preview: "unlimited",
+              local_watermark: false,
+            };
+            // The contract's tier ids are the checkout links' plan ids.
+            return [[id, { kind: t.kind, billing_period: t.period, price_usd: PLAN_PRICES[id], limits }]];
           })
           .flat(),
       ),
@@ -494,7 +500,13 @@ async function handlePay(request, env, url, method, session) {
     }
     const client = waffoClient(env, config);
       try {
-        const product = (await tierProducts(client, env)).find((p) => parseMeta(p).shipsite_tier_id === plan);
+        // Only a product still active in the store: a retired or replaced
+        // product with the same tier tag must never be charged (same rule as
+        // /api/pay/status).
+        const product = (await tierProducts(client, env)).find((p) => {
+          const s = String(p.status ?? "").toLowerCase();
+          return (!s || s === "active") && parseMeta(p).shipsite_tier_id === plan;
+        });
         if (!product) return payUnavailable(request, new Error(`waffo_checkout: no product for tier ${plan}`));
         const origin = new URL(request.url).origin;
         // The intro month ($6.99 first month) is a locked coupon the checkout

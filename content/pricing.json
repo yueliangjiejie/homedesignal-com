@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Get Pro monthly – $6.99 first month",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
       "product": "pro",
@@ -14,15 +14,15 @@
     },
     {
       "label": "Get Pro yearly – $120 billed once",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro-annual",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly",
+      "product": "pro-annual",
       "provider": "waffo"
     },
     {
       "label": "Buy the Starter Pack – $6.99",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=starter-pack",
       "primary": false,
       "action": "checkout",
       "product": "starter-pack",
