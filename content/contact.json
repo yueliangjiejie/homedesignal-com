@@ -1,52 +1,43 @@
 {
-  "title": "Contact Us | Homedesignal Com",
-  "description": "Write to Homedesignal Com through the message form: questions about a result, the paid plans, billing, or your photos and account.",
-  "h1": "Contact us",
-  "heroText": "Homedesignal Com is an independent site run by its owner. The message form below is the fastest way to reach us, and every message is read.",
-  "ctas": [
-    {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Contact Homedesignal Com",
+  "description": "Write to the owner of Homedesignal Com about a result that looks wrong, a billing question or a privacy request. Say what you did and what you expected.",
+  "h1": "Contact Homedesignal Com",
+  "heroText": "This site is run by its owner, and your message goes straight to them through the form below. Say what you were doing, what you expected, and what you got, and you will hear back.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Tell us what you were doing and what you expected, and we can act on the message instead of guessing.",
+      "body": "Most messages fall into one of these kinds.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say which room photo you used, which style you picked, what the result showed, and what you expected instead."
+          "body": "Include the photo you used, the style you picked, the result you got and the result you expected. Without the input we can only guess."
         },
         {
-          "title": "A missing feature or a style",
-          "body": "Name the tool (room or exterior) and the feature or style you looked for."
-        },
-        {
-          "title": "A plan, billing or refund question",
-          "body": "Say which plan or pack you bought, the date, and what happened at checkout or renewal."
+          "title": "Billing or a render problem",
+          "body": "Include the date of the charge or the render, and what went wrong. Check the refund policy first; it answers most questions."
         },
         {
           "title": "Privacy or deletion requests",
-          "body": "Say what you want removed and which email address the purchase was made with, so we can find it."
+          "body": "Say what you want removed and the address you paid from, if the request relates to a purchase. The privacy page explains what the site keeps."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "We cannot give interior-design or construction advice for your home, and we cannot redesign a photo of a person or a space you do not have the right to use. We also cannot take payment details over messages: purchases happen only through the checkout on the site."
+      "id": "not-covered",
+      "title": "What this site cannot help with",
+      "body": "Homedesignal Com is a self-service tool. The owner does not provide interior design consultations, contractor referrals or legal advice on building rules, and cannot edit a result by hand for you."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Us",
+    "@type": "Article",
+    "headline": "Contact Homedesignal Com",
     "publisher": {
       "@type": "Organization",
       "name": "Homedesignal Com"
-    }
+    },
+    "url": "https://homedesignal.com/contact/"
   }
 }

@@ -1,67 +1,39 @@
 {
-  "title": "Privacy Policy — Homedesignal Com",
-  "description": "Privacy Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy | Homedesignal Com",
+  "description": "How Homedesignal Com handles your photos: the free redesign runs on your device and never uploads them; a paid cloud render sends the photo and prompt to our server.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Homedesignal Com. Practices change only after this page is updated.",
+  "heroText": "This policy covers the two ways Homedesignal Com produces a result: the free redesign that runs on your device, and the paid cloud render that runs on our server. What each one touches is different, and the difference is stated plainly below.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) — used to do the job the visitor asked for, kept only for the request and not kept after it unless the visitor saves it; it is processed by the visitor's own browser, or by the OpenAI API for the paid tools that run on a server. Account email — given at sign-in, used for sign-in, purchases and the receipts and notices that go with them, kept while the account is open and deleted on request; processed by the site's sign-in provider. Payment details — used to take payment; held by the payment provider, never by this site."
+      "id": "free-path",
+      "title": "The free path never uploads",
+      "body": "When you redesign a room or an exterior for free, the photo you upload is processed on your own device. It is not sent to, stored on or seen by any server, and no copy of it exists outside your device."
     },
     {
-      "id": "free-lane",
-      "title": "Free previews stay on your device",
-      "body": "The free preview runs in your browser on your own device. The photo you open in it is processed there and is never uploaded to us: we never see it, store it, or train anything on it."
+      "id": "cloud-path",
+      "title": "What a cloud render sends",
+      "body": "A paid cloud render needs our server to do the work: it sends your photo, the style you chose and any custom prompt to our server, uses them to produce your render, and keeps them only as long as needed to deliver the result and handle a billing dispute."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file follows the cloud switch beside the upload control.",
-      "items": [
-        {
-          "title": "On by default",
-          "body": "The switch beside the upload control is on by default: while it is on, a file is kept for at most 1 day, used only to test and improve this tool's quality, and shared with no one else."
-        },
-        {
-          "title": "Deleted automatically",
-          "body": "While the switch is on, the file is deleted after at most 1 day, and the deletion is checked; with the switch off, the file is deleted as soon as the job finishes."
-        },
-        {
-          "title": "On-device uploads nothing",
-          "body": "Processing that runs on your device uploads no file."
-        },
-        {
-          "title": "Only an anonymous summary is recorded",
-          "body": "The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-        }
-      ]
+      "id": "payments-logs",
+      "title": "Payments and usage",
+      "body": "Payments run through Stripe, which holds your card details; we receive only the payment status and the records needed for invoices and refunds. We do not sell data, and the site carries no advertising trackers."
     },
     {
-      "id": "cloud-lane",
-      "title": "Cloud renders send your photo to our server",
-      "body": "A cloud render is different work: your photo is sent to our server so a stronger cloud model can produce the high-resolution redesign you asked for. We use your photo to produce that render and to operate the service; we do not sell your photos or your personal data."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Purchases are handled by our payment processor. We receive the purchase record needed to give you the plan you bought and to support you; we never see your full card details."
-    },
-    {
-      "id": "contact-and-rights",
+      "id": "your-choices",
       "title": "Your choices",
-      "body": "You can ask us what data we hold about you, ask for a correction, or ask for deletion of your account and purchase records. Write through the [contact form](/contact/) and say which email address the purchase was made with, so we can find the records. Questions about this policy go to the same form."
+      "body": "You can ask for the deletion of any data tied to a purchase, or ask any question about this policy, through the message form on the [contact page](/contact/). The [terms of service](/terms/) cover the rules of using the site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-12",
+    "@type": "Article",
+    "headline": "Privacy Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Homedesignal Com"
-    }
+    },
+    "url": "https://homedesignal.com/privacy/"
   }
 }

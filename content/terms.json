@@ -1,54 +1,44 @@
 {
-  "title": "Terms of Service — Homedesignal Com",
-  "description": "Terms of Service for Homedesignal Com: data practices, acceptable use of AI generation, reporting and moderation, commitments, and how to reach the operator.",
-  "h1": "Terms of service",
-  "heroText": "This page states the terms of service for Homedesignal Com. Practices change only after this page is updated.",
+  "title": "Terms of Service | Homedesignal Com",
+  "description": "The terms of using Homedesignal Com: your photos and the rights in them, what the plans charge, acceptable use, and where refunds are handled.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Homedesignal Com. By using the site or buying a plan you accept them.",
   "ctas": [],
   "sections": [
     {
-      "id": "using-the-tool",
-      "title": "What the service does",
-      "body": "Homedesignal Com redesigns photos: given a photo of a room and a chosen style, it produces a redesigned image of that same room keeping its walls, windows and layout; given a photo of a house exterior, it produces a redesigned exterior keeping the building's structure and fixed features. Free previews run on your own device; cloud renders run on our server and are metered in cloud renders as described on the [pricing page](/pricing/)."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "The free redesign runs on your device and is offered as is, for your own use. You must be old enough to make purchases in your jurisdiction to buy a plan."
     },
     {
-      "id": "photos-you-upload",
+      "id": "your-photos",
       "title": "Your photos and the results",
-      "body": "You must own the photos you submit or have permission to use them, and photos of people or private spaces require the consent of those shown. Uploading another person's photo without their consent is prohibited. You keep the rights to your photos. The redesigned results are for your own use; we claim no ownership of them."
+      "body": "You keep the rights to the photos you upload and to the results you generate. You confirm you have the right to use every photo you upload: photograph only rooms and buildings you own, occupy or have permission to photograph. Results are design suggestions, not construction documents."
     },
     {
-      "id": "purchases",
-      "title": "Subscriptions, packs and refunds",
-      "body": "Paid plans and credit packs are billed at the prices shown at checkout. Subscriptions renew each period until you cancel — the “Manage or cancel your plan” button on the pricing page opens your billing portal for that — and cancelling keeps your cloud renders until the end of the period you paid for. Refunds follow the [refund policy](/refund/)."
+      "id": "payments",
+      "title": "Payments and renders",
+      "body": "Paid plans sell cloud renders at the prices shown on the pricing page: monthly and yearly Pro plans with a monthly render allowance, and a one-time Starter Pack whose renders never expire. Allowance renders reset with the billing period and do not roll over."
     },
     {
       "id": "acceptable-use",
-      "title": "Acceptable use and prohibited content",
-      "body": "Homedesignal Com generates AI design visualisations of rooms and building exteriors. You may not use the service to generate any of the following, each of which is prohibited in its own right:\n\n- **Pornographic / NSFW content.** Do not generate sexually explicit, pornographic or adult-oriented imagery of any kind.\n- **Violence / gore.** Do not generate images depicting graphic violence, blood, gore, or cruelty to people or animals.\n- **Hate speech content.** Do not generate imagery that promotes hatred, discrimination or harassment against people based on race, ethnicity, religion, nationality, gender, sexual orientation, disability or any other protected characteristic.\n- **Child-unsafe content (CSAM).** Do not generate any sexualised or exploitative content involving minors. This is absolutely prohibited with zero tolerance and may be reported to the relevant authorities.\n- **Deepfakes / impersonation of real people.** Do not generate images that place identifiable real people in fabricated scenes, statements or situations, or that impersonate a real person without their consent — including face swaps and fabricated depictions, whether or not the person depicted consents.\n- **Copyright / trademark infringement.** Do not generate content that reproduces copyrighted works, trademarks or other protected material you have no right to use.\n\nIn addition, do not use the service to produce misleading images of real properties for sale or rent, or anything unlawful. Submitting prompts designed to produce any of the content above is prohibited in the same way. We may suspend accounts or limit the features used to break these rules."
+      "title": "Acceptable use",
+      "body": "Do not upload images of identifiable private spaces you have no right to photograph, and do not use the service to produce misleading property listings. Accounts used to abuse render allowances can be ended."
     },
     {
-      "id": "reporting",
-      "title": "Reporting prohibited content",
-      "body": "If you come across generated content on Homedesignal Com that breaks these rules, report it through our [contact form](/contact/). Include the page address (URL) or the image itself, a short description of the problem, and a contact email we can reply to. We acknowledge every report within 24 hours and give a decision within 72 hours; reports involving child-unsafe content are escalated immediately and, where the law requires it, to the relevant authorities."
-    },
-    {
-      "id": "moderation",
-      "title": "How we moderate content",
-      "body": "Moderation runs in two layers. Automated filters screen prompts and uploaded photos before generation, and screen cloud renders before they are delivered. Content that is reported is reviewed by a person, not by a filter alone. Response times follow severity: child-safety reports and credible threats to people are actioned within 24 hours, other violations within 72 hours. Where content breaks these rules we remove it, limit the features or account that produced it and, for serious or repeated violations, suspend the account. An enforcement decision can be appealed through the same [contact form](/contact/)."
-    },
-    {
-      "id": "liability",
-      "title": "No design advice, no warranty",
-      "body": "Results are visual concepts, not construction plans, measurements or professional design advice. The service is provided as is; verify anything you act on with a qualified professional. Homedesignal Com is an independent site and is not affiliated with any design brand, software or retailer it may name in its guides."
+      "id": "refunds-liability",
+      "title": "Refunds and liability",
+      "body": "Refunds and cancellations are handled under the refund and cancellation policy. The service is provided without warranties to the extent permitted by law; our liability is limited to what you paid us in the current billing period."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-13",
+    "@type": "Article",
+    "headline": "Terms of Service",
     "publisher": {
       "@type": "Organization",
       "name": "Homedesignal Com"
-    }
+    },
+    "url": "https://homedesignal.com/terms/"
   }
 }

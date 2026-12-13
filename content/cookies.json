@@ -1,61 +1,39 @@
 {
-  "title": "Cookie Policy — Homedesignal Com",
-  "description": "Cookie Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Notice",
-  "heroText": "This page states the cookie policy for Homedesignal Com. Practices change only after this page is updated.",
+  "title": "Cookies Policy | Homedesignal Com",
+  "description": "How Homedesignal Com uses cookies and browser storage: what is kept, what is not, and how to control it.",
+  "h1": "Cookies Policy",
+  "heroText": "Homedesignal Com keeps its use of cookies and browser storage to what the site needs to run. This page says what is stored, what is never stored, and how you control it. Last updated: 13 December 2026.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they are set, and you will be able to block them in your browser settings at any time."
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "The free redesign runs on your device and needs no account, so it sets no login or tracking cookies. The site uses only the browser storage needed to keep the site working and to remember choices you make here, such as the last style you picked."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and brand names belong to their respective owners and are used for identification only."
+      "id": "what-we-not-store",
+      "title": "What is never stored",
+      "body": "Photos you redesign on the free path never leave your device, so there is nothing about them to store or track. We do not run advertising cookies or sell data about your visits."
     },
     {
-      "id": "cookies-we-use",
-      "title": "The cookies this site sets",
-      "body": "Two kinds. Nothing here follows you to other websites, and nothing is used to build an advertising profile.",
-      "items": [
-        {
-          "title": "Strictly necessary",
-          "body": "A short-lived session cookie set only after you sign in or buy, so the site remembers you between pages. Without an account you never receive it."
-        },
-        {
-          "title": "Preference",
-          "body": "A small entry that remembers choices you made, such as a design style you picked last time, so you do not have to choose it again."
-        }
-      ]
+      "id": "paid-lane",
+      "title": "Paid renders",
+      "body": "A paid cloud render sends your photo to our server to produce the result, and a purchase creates an account with its own records. The Privacy Policy covers what that involves."
     },
     {
-      "id": "your-control",
-      "title": "How to control cookies",
-      "body": "Every browser lets you view, block and delete cookies in its settings, and clearing them never breaks the free tool. For the rest of how your data is handled, see the [privacy policy](/privacy/) and the [terms of service](/terms/).",
-      "items": [
-        {
-          "title": "Delete everything",
-          "body": "Clearing site data in your browser removes every cookie this site set. You simply sign in again next time you need your account."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do cookies store my photos?",
-      "answer": "No. Photos you upload for a free redesign never leave your device, and cookie storage is never used for image data. Saved cloud results live in your account, not in a cookie."
-    },
-    {
-      "question": "Do you use advertising or tracking cookies?",
-      "answer": "No. This site sets no advertising, analytics or cross-site tracking cookies. The only cookies are the session and preference cookies described above."
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser settings at any time; the free tool keeps working without them. Questions about this policy go through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-12"
+    "name": "Cookies Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com",
+      "url": "https://homedesignal.com/"
+    }
   }
 }

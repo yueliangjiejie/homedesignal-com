@@ -1,87 +1,44 @@
 {
-  "title": "Refund Policy — Homedesignal Com",
-  "description": "Refund Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Homedesignal Com. Practices change only after this page is updated.",
+  "title": "Refund & Cancellation Policy | Homedesignal Com",
+  "description": "How to cancel a Homedesignal Com plan or request a refund, and what happens to your renders when you do.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "You can cancel a plan at any time and request a refund through the contact form. This page says exactly what happens to your money and your remaining renders when you do. Last updated: 13 December 2026.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-you-bought",
-      "title": "What the plans are",
-      "body": "One number decides most refund questions: cloud renders are paid features, never free samples. The free redesign runs on your device and is not part of any purchase.",
-      "table": {
-        "caption": "What each purchase includes",
-        "columns": [
-          "Purchase",
-          "Price",
-          "What you get"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Pro, monthly",
-              "$13 a month",
-              "640 cloud renders a month"
-            ]
-          },
-          {
-            "cells": [
-              "Pro, yearly",
-              "$130 a year",
-              "640 cloud renders a month"
-            ]
-          },
-          {
-            "cells": [
-              "Credit pack",
-              "$6.99 once",
-              "160 cloud renders once, never expire"
-            ]
-          }
-        ]
-      }
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Pro is $13 a month for 40 renders a month; the yearly Pro is $120 a year. Cancel any time by writing through the contact form or from your account after purchase. Your plan and its monthly renders stay active to the end of the period you already paid for, and it does not renew after that."
     },
     {
-      "id": "when-we-refund",
-      "title": "When you get a refund",
-      "body": "A refund follows the promise, not a mood. If a cloud render failed, never completed, or came back unusable through no fault of the photo you gave it, the cloud renders it used go back to your allowance, and a purchase that never worked at all is refunded.",
-      "items": [
-        {
-          "title": "Used renders by choice",
-          "body": "Cloud renders you received results for and kept are the product, delivered. A change of mind after use is handled case by case, honestly, not automatically refused."
-        }
-      ]
+      "id": "intro-offer",
+      "title": "The first-month offer",
+      "body": "New customers can start Pro at $6.99 for the first month, then $13/month, once per customer. Cancelling works the same way: the offer does not change the cancellation terms above."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask for a refund",
-      "body": "Write through the contact form and include the email you paid with, the date of the payment, and what went wrong, in a sentence or two. A failed render is easiest to fix when you also say which photo and style produced it.",
-      "steps": [
-        {
-          "title": "Open the contact form",
-          "body": "It is on the [contact page](/contact/) and reaches the site owner directly."
-        },
-        {
-          "title": "Describe what happened",
-          "body": "Payment date, amount, and the problem. One sentence each is enough."
-        },
-        {
-          "title": "Get an answer",
-          "body": "Every request is read by the person who runs the site, and refunds are handled through the payment provider you paid with."
-        }
-      ]
-    }
-  ],
-  "faq": [
+      "id": "starter-pack",
+      "title": "Starter Pack credits",
+      "body": "The Starter Pack is $6.99 once for 20 renders, and the credits never expire. Because they do not expire, there is no deadline pressure to use them; if you believe a purchase was made in error, write to us and we will consider a refund case by case."
+    },
     {
-      "question": "Are cloud renders refundable one by one?",
-      "answer": "A render that failed returns to your balance automatically, so you do not lose paid cloud renders to an error. Renders that produced results you received are the product and are not individually refundable."
+      "id": "requesting-refund",
+      "title": "Requesting a refund",
+      "body": "Write through the contact form with the email you paid with, the date of the charge and what went wrong. Refunds are considered case by case and approved ones are returned to the original payment method. If a paid render failed through our fault, tell us: that is the clearest case for a full refund."
+    },
+    {
+      "id": "free-path",
+      "title": "The free path needs no refund",
+      "body": "The free redesign runs on your device and costs nothing, so there is nothing to cancel and nothing to refund on it. Only paid plans and packs involve money."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-12"
+    "name": "Refund & Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com",
+      "url": "https://homedesignal.com/"
+    }
   }
 }
