@@ -1,45 +1,87 @@
 {
-  "title": "Refund and Cancellation Policy | Homedesignal Com",
-  "description": "When Homedesignal Com refunds a plan and how to cancel: monthly and yearly Pro, and credit packs whose minutes never expire.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "",
+  "title": "Refund Policy — Homedesignal Com",
+  "description": "Refund Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Homedesignal Com. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "refunds",
+      "id": "what-you-bought",
+      "title": "What the plans are",
+      "body": "One number decides most refund questions: cloud renders are paid features, never free samples. The free redesign runs on your device and is not part of any purchase.",
+      "table": {
+        "caption": "What each purchase includes",
+        "columns": [
+          "Purchase",
+          "Price",
+          "What you get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro, monthly",
+              "$13 a month",
+              "640 cloud renders a month"
+            ]
+          },
+          {
+            "cells": [
+              "Pro, yearly",
+              "$130 a year",
+              "640 cloud renders a month"
+            ]
+          },
+          {
+            "cells": [
+              "Credit pack",
+              "$6.99 once",
+              "160 cloud renders once, never expire"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "when-we-refund",
       "title": "When you get a refund",
-      "body": "If a purchase on Homedesignal Com fails to work as described, you get your money back. Tell us within 14 days of the charge through the form on the [contact page](/contact/), include the email you paid with, and say what went wrong. Technical faults we cannot fix, a double charge, and a purchase made in error that has barely been used all qualify."
-    },
-    {
-      "id": "when-not",
-      "title": "When we may not refund",
-      "body": "We may decline a refund when a plan has been used heavily over most of its period, or when a claim comes long after the charge with no fault to point at. We always say why in writing, and we would rather fix a broken render than argue about it."
-    },
-    {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "You can cancel Pro at any time through the same checkout you paid with. Cancelling stops the next charge. You keep access to paid cloud rendering and your monthly minutes until the end of the period you already paid for, then the plan simply ends. No cancellation fee."
-    },
-    {
-      "id": "credit-packs",
-      "title": "Credit packs",
-      "body": "A credit pack costs $6.99 once for 160 cloud minutes that never expire, so there is no expiry to chase and no renewal to cancel. If you bought a pack by mistake and have not used any of its minutes, tell us within 14 days and we refund it in full."
+      "body": "A refund follows the promise, not a mood. If a cloud render failed, never completed, or came back unusable through no fault of the photo you gave it, the cloud renders it used go back to your allowance, and a purchase that never worked at all is refunded.",
+      "items": [
+        {
+          "title": "Used renders by choice",
+          "body": "Cloud renders you received results for and kept are the product, delivered. A change of mind after use is handled case by case, honestly, not automatically refused."
+        }
+      ]
     },
     {
       "id": "how-to-ask",
       "title": "How to ask for a refund",
-      "body": "Refunds are handled by people, not forms alone: write to us through the [contact page](/contact/) with your purchase email, the date of the charge and one sentence on what went wrong. We reply within a few working days, and a refund goes back to the card you paid with."
+      "body": "Write through the contact form and include the email you paid with, the date of the payment, and what went wrong, in a sentence or two. A failed render is easiest to fix when you also say which photo and style produced it.",
+      "steps": [
+        {
+          "title": "Open the contact form",
+          "body": "It is on the [contact page](/contact/) and reaches the site owner directly."
+        },
+        {
+          "title": "Describe what happened",
+          "body": "Payment date, amount, and the problem. One sentence each is enough."
+        },
+        {
+          "title": "Get an answer",
+          "body": "Every request is read by the person who runs the site, and refunds are handled through the payment provider you paid with."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are cloud renders refundable one by one?",
+      "answer": "A render that failed returns to your balance automatically, so you do not lose paid cloud renders to an error. Renders that produced results you received are the product and are not individually refundable."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund and Cancellation Policy",
-    "url": "https://homedesignal.com/refund/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
-    }
+    "name": "Refund Policy",
+    "dateModified": "2026-12-12"
   }
 }

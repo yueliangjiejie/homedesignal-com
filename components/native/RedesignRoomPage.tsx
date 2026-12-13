@@ -22,7 +22,7 @@ export function RedesignRoomPage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">Redesign a room now.</a>}
-          toolNode={<RedesignTool kind="interior" styles={interiorStyles} strings={t} offer={entryOffer} />}
+          toolNode={<RedesignTool toolId="interior" styles={interiorStyles} strings={t} offer={entryOffer} />}
         />
       </main>
       <SiteFooter />

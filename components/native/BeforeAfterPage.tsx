@@ -2,16 +2,15 @@ import { PageSections, renderCopy } from "./SectionBody";
 import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { interiorStyles } from "@/lib/redesign-engine";
-import { entryOffer } from "@/lib/entry-offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 
 /** AI room design before and after: proof page. The approved copy renders as
- *  it is: the gallery holds the licensed reference photos the copy names,
- *  with their credits, and the same tool that makes the visitor's own pair
- *  sits in the "how your own pair is made" section — the page ends back at
- *  it. No new look, no new tool, no sign-in, no price. */
+ *  it is; every pair below is a real output of the site's own redesign tool
+ *  (its composed comparison image, generated with the live engine), and the
+ *  same tool the pairs came from sits in the last section. No new look, no
+ *  new tool, no sign-in, no price. */
 
 const figure = (
   src: string,
@@ -28,37 +27,60 @@ const figure = (
 );
 
 const media: Readonly<Record<string, ReactNode>> = {
-  // The reference photos the gallery items name, with the credits the copy
-  // states: Stanislav Kondratiev, Max Vakhtbovych and Wolf Art via Pexels.
-  gallery: (
+  // "one real living room photo was run through the tool three times":
+  // the same room photo, the same style, three strengths of the live engine.
+  "living-room": (
     <>
       {figure(
-        "/images/styles-scandi-room.png",
-        "A bright living room with a white brick wall, grey sofa and plants — the Scandinavian look the preset renders toward",
-        "Reference photo, Scandinavian living room — Stanislav Kondratiev via Pexels.",
-        1880,
-        1253,
+        "/images/before-after/living-room-strength-30.png",
+        "Before and after: the same living room photo, subtle redesign strength 30 of 100",
+        "Real tool output — subtle: strength 30 of 100, one style, same photo.",
+        3616,
+        1203,
       )}
       {figure(
-        "/images/room-variant-bedroom.png",
-        "A bright bedroom with a wrought-iron bed and pale blue quilted bedding — the soft contemporary look the preset renders toward",
-        "Reference photo, bedroom — Max Vakhtbovych via Pexels.",
-        1880,
-        1255,
+        "/images/before-after/living-room-strength-60.png",
+        "Before and after: the same living room photo, medium redesign strength 60 of 100",
+        "Real tool output — medium: strength 60 of 100, same photo and style.",
+        3616,
+        1203,
       )}
       {figure(
-        "/images/exterior-house.png",
-        "A two-storey brick house with a gabled roof and shrubs at the front — the exterior look the preset renders toward",
-        "Reference photo, house exterior — Wolf Art via Pexels.",
-        867,
-        1300,
+        "/images/before-after/living-room-strength-85.png",
+        "Before and after: the same living room photo, bold redesign strength 85 of 100",
+        "Real tool output — bold: strength 85 of 100, same photo and style.",
+        3616,
+        1203,
       )}
     </>
   ),
-  // The copy promises the live tool in this section: "How your own pair is
-  // made" reads beside the actual tool.
-  "how-samples-made": (
-    <RedesignTool kind="interior" styles={interiorStyles} strings={uiStringsFor("en")} offer={entryOffer} />
+  kitchen: figure(
+    // Source photo: Naomi Hébert, "Kitchen (Unsplash).jpg", pre-2017-06-05
+    // Unsplash upload via Wikimedia Commons, CC0 1.0 (verified on the
+    // Commons file page); the after frame is this site's own engine output.
+    "/images/before-after/kitchen-before-after.png",
+    "Before and after: one kitchen photo redesigned, layout untouched",
+    "Real tool output — strength 60 of 100, warm classic, layout untouched.",
+    2566,
+    850,
+  ),
+  bedroom: figure(
+    "/images/before-after/bedroom-before-after.png",
+    "Before and after: one bedroom photo redesigned into softer, warmer tones",
+    "Real tool output — strength 45 of 100, warm classic: softer tones, warmer light.",
+    3616,
+    1205,
+  ),
+  exterior: figure(
+    "/images/before-after/exterior-before-after.png",
+    "Before and after: the same house photo with a curb-appeal refresh",
+    "Real tool output — curb-appeal refresh at strength 60 of 100, same roofline.",
+    1740,
+    1300,
+  ),
+  // The copy promises the live tool here: "The tool sits directly below."
+  "run-your-own": (
+    <RedesignTool toolId="interior" styles={interiorStyles} strings={uiStringsFor("en")} offer={null} />
   ),
 };
 
@@ -88,7 +110,7 @@ export function BeforeAfterPage({ content, config }: NativeRouteProps) {
         <PageSections
           sections={content.sections}
           faq={content.faq}
-          closingAction={<a href="#how-samples-made">Redesign your own room now.</a>}
+          closingAction={<a href="/redesign-room/">Redesign your own room now.</a>}
           media={media}
         />
       </main>

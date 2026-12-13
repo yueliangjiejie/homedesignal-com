@@ -22,7 +22,7 @@ export function ExteriorDesignPage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">Redesign your house exterior now.</a>}
-          toolNode={<RedesignTool kind="exterior" styles={exteriorStyles} strings={t} offer={entryOffer} />}
+          toolNode={<RedesignTool toolId="exterior" styles={exteriorStyles} strings={t} offer={entryOffer} />}
         />
       </main>
       <SiteFooter />

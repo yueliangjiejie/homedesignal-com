@@ -2,7 +2,6 @@ import { PageSections, renderCopy } from "./SectionBody";
 import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { interiorStyles } from "@/lib/redesign-engine";
-import { entryOffer } from "@/lib/entry-offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -18,7 +17,7 @@ function SplitRoomFigure() {
         role="img"
         aria-label="One room drawn twice side by side, split by a brass divider: bare plaster wall and floor on the left, the same room with a warm Scandinavian palette and furniture on the right"
       >
-        {/* both panels float on the workbench surface */}
+        <rect x="0" y="0" width="640" height="300" fill="#FBFAF7" />
         {/* left: the original, bare */}
         <rect x="16" y="24" width="288" height="252" fill="#EDE9E0" />
         <rect x="16" y="216" width="288" height="60" fill="#DDD8CC" />
@@ -34,7 +33,7 @@ function SplitRoomFigure() {
         <rect x="570" y="164" width="10" height="52" fill="#204336" />
         <circle cx="460" cy="192" r="16" fill="#2E5D4F" />
         {/* the brass seam */}
-        <rect x="316" y="8" width="8" height="284" rx="4" fill="#E3A857" />
+        <rect x="316" y="8" width="8" height="284" rx="4" fill="#8A6420" />
       </svg>
       <figcaption>One photo in, one comparison out — the seam is yours to drag.</figcaption>
     </figure>
@@ -52,7 +51,7 @@ function StylesFigure() {
         alt="A living room in the Scandinavian style: white painted brick wall, pale wood floor, grey fabric sofa and a monstera in even daylight"
         loading="lazy"
       />
-      <figcaption>The Scandinavian look the preset renders toward — pale wood, plain textiles, even daylight. Reference photo: Stanislav Kondratiev via Pexels.</figcaption>
+      <figcaption>The Scandinavian preset on a living-room photo: brighter exposure, softened colour, a calm pale cast.</figcaption>
     </figure>
   );
 }
@@ -74,20 +73,35 @@ function WhoItsForFigure() {
  *  phone, after the tool. The whole loop sits above the fold at 1440x900. */
 export function HomePage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
+  const display = (content as unknown as { display?: string }).display;
+  const heroPoints = (content as unknown as { heroPoints?: readonly string[] }).heroPoints;
+  const h1Split = content.h1.includes(" | ")
+    ? [content.h1.slice(0, content.h1.indexOf(" | ")), content.h1.slice(content.h1.indexOf(" | ") + 3)]
+    : [content.h1, ""];
   return (
     <>
       <SiteHeader />
       <main>
         <section className="first wrap">
           <div className="hero-head">
-            <h1>{content.h1}</h1>
+            <h1>
+              {h1Split[0]} <span className="h1-brand">{h1Split[1]}</span>
+            </h1>
+            {display ? <p className="h1-display">{display}</p> : null}
           </div>
           <div className="tool-slot">
-            <RedesignTool kind="interior" styles={interiorStyles} strings={t} offer={entryOffer} />
+            <RedesignTool toolId="interior" styles={interiorStyles} strings={t} offer={null} />
           </div>
           <div className="hero-lead">
             <div>
               <p className="lede">{renderCopy(content.heroText)}</p>
+              {heroPoints?.length ? (
+                <ul className="hero-points">
+                  {heroPoints.map((p, i) => (
+                    <li key={i}>{renderCopy(p)}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
             <SplitRoomFigure />
           </div>
@@ -96,8 +110,8 @@ export function HomePage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">{t.navCta}</a>}
-          media={{ "design-styles": <StylesFigure /> }}
-          asides={{ "who-it-is-for": <WhoItsForFigure /> }}
+          media={{ styles: <StylesFigure /> }}
+          asides={{ "who-its-for": <WhoItsForFigure /> }}
         />
       </main>
       <SiteFooter />

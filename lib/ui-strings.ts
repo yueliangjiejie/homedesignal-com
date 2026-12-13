@@ -56,6 +56,7 @@ const primary = {
   resultShown: "Comparison ready",
   resultNote: "Same walls, windows and layout kept — {style} at {value}%: colours, light and finish restyled.",
   resultNoteExterior: "Same structure, roofline and openings kept — {style} at {value}%: materials and palette restyled.",
+  resultDownloadHint: "Use the Download button to save the full-size comparison.",
   photoMissing: "Add a room photo first — the redesign runs on your photo.",
   photoMissingExterior: "Add a house photo first — the redesign runs on your photo.",
   stageRead: "Reading your photo",

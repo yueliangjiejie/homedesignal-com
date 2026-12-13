@@ -1,286 +1,174 @@
 {
-  "title": "Homedesignal Com - AI Home Design to Redesign a Room from a Photo",
-  "description": "Homedesignal Com: AI home design that keeps your walls and windows. Redesign a room from one photo, free in your browser, no sign-up, results without a watermark.",
-  "h1": "Homedesignal.com AI Home Design: Redesign a Room from a Photo",
-  "heroText": "This is AI home design for the room you actually have. Upload one photo, pick a style, and get a redesigned picture of that same room with its walls, windows and layout kept in place, shown beside the original and ready to download. The free path runs in your browser: no account, no watermark on your results, and your photo never leaves your device.",
+  "title": "AI Home Design – Redesign Your Room From a Photo | Homedesignal Com",
+  "description": "Free AI home design: upload a room photo, pick a style, and get a redesign that keeps its walls and windows. Runs on your device, no sign-up, no watermark.",
+  "h1": "AI Home Design – Redesign Your Room From a Photo",
+    "display": "A redesign that knows which walls to keep.",
+  "heroText": "Upload a photo of one room, choose a design style, and get a redesigned image of that same room.",
+  "heroPoints": [
+    "Free ai room design runs on your own device: your photo never leaves it, no sign-up is needed, and free results come without a watermark.",
+    "The redesign keeps the room's walls, windows and layout, so you see the change on your actual room, shown beside the original and ready to download.",
+    "This is ai home design for people who want a real answer about their own space before they spend money on paint, furniture or a designer."
+  ],
   "ctas": [
     {
       "label": "Redesign my room",
       "href": "/redesign-room/",
       "primary": true
-    },
-    {
-      "label": "See design styles",
-      "href": "/styles/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Run it on your own photo",
-      "body": "The panel above is the whole tool. Choose the example room or your own photo, pick one of the five design styles, set how much to change, and press Redesign this photo. The redesigned room appears beside the original with a seam you can drag, and the pair downloads as one comparison image."
-    },
-    {
+      "body": "Upload one photo of a room, pick a style, and the tool returns a before-and-after of that same room, made in your browser in seconds. The free result needs no account and no sign-in, and it works best on a clear photo of a single room in even daylight — the [photo checklist](/redesign-room/#how-it-works) has the detail:",
       "id": "how-it-works",
-      "title": "How a redesign works",
-      "body": "Four steps, all inside the tool on this page. Nothing to install, nothing to sign.",
       "steps": [
         {
-          "title": "Give it a photo",
-          "body": "Use the example room that ships with the site, or upload your own: one room, shot facing the main wall. JPG, PNG or WebP, up to 30 MB. The photo never leaves your browser."
+          "body": "Drag a photo onto the tool or use its upload control: JPEG, PNG or WebP up to 30 MB and 1800 px on the long edge. Phone photos are fine.",
+          "title": "Upload a photo of one room"
         },
         {
-          "title": "Choose a style and a strength",
-          "body": "Five presets: Modern minimalist, Scandinavian, Industrial loft, Warm farmhouse, Japanese zen. For rooms, How much to change sets how far the restyle goes, from 10% to 100%."
+          "body": "Pick one of four presets and set the strength: lower keeps more of your original light and colour, higher takes the style further. Each run is free, so trying several looks is normal.",
+          "title": "Choose a style and strength"
         },
         {
-          "title": "Run the redesign",
-          "body": "Press Redesign this photo and the progress line walks through Reading your photo, then Applying the style you picked, then Building the comparison. The render takes seconds, on your device."
-        },
-        {
-          "title": "Compare and keep it",
-          "body": "Drag the seam to reveal more or less of the redesigned side, download the comparison as one PNG — original and redesign side by side — or press Start over and try another style."
+          "body": "Original and redesign sit side by side, split by a brass seam you can drag to check any detail. The download is one watermark-free PNG named room-redesign-<style>.png.",
+          "title": "Compare, then download"
         }
-      ]
+      ],
+      "title": "How the tool works"
     },
     {
-      "id": "keep-your-layout",
-      "title": "Your room stays your room",
-      "body": "The render is built around the room in your photo, not a generated replacement of it.",
+      "body": "The free result is honest because it is your own photo, restyled in place:",
+      "id": "what-stays-the-same",
       "items": [
         {
-          "title": "Structure stays fixed",
-          "body": "Walls, windows, doors and built-ins stay exactly where the photo put them. The tool restyles surfaces; it never redraws the floor plan."
+          "body": "The redesign is built from your own photo: nothing is redrawn or invented, so every wall, window and doorway sits exactly where it was. What changes is the colour and light treatment, not the room.",
+          "title": "Walls and windows hold their place"
         },
         {
-          "title": "The seam lines up pixel for pixel",
-          "body": "Because both sides share one geometry, the draggable seam reads cleanly at any position, fully left or fully right."
-        },
-        {
-          "title": "Honest at the edges",
-          "body": "A photo taken at a hard angle still gets a clean restyle; what the tool will not do is invent a different room."
+          "body": "The style pass re-grades the photo — contrast, colour balance, light temperature — toward the look you picked. The furniture you own and the positions it is in stay in the picture; the mood around it changes.",
+          "title": "Layout stays, mood changes"
         }
-      ]
+      ],
+      "title": "What stays the same"
     },
     {
-      "id": "rooms-and-exteriors",
-      "title": "Rooms and houses it covers",
-      "body": "One photo, one space: the tool is built around single-room interiors and single-facade exteriors.",
-      "image": {
-        "src": "/images/exterior-house.png",
-        "alt": "A modern house facade, the kind of exterior photo the tool redesigns",
-        "credit": "Wolf Art via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/modern-mansion-facade-26595553/"
+      "body": "Each style changes what the room feels like — light, colour and contrast — not where its walls and windows sit. Each run applies one style, so a result always tells you which style made it. The presets that ship with the tool are:",
+      "id": "styles",
+      "items": [
+        {
+          "body": "Cool, even light, lowered colour noise and a cleaner, quieter palette: the room reads calm and uncluttered.",
+          "title": "Modern minimal"
+        },
+        {
+          "body": "Brighter exposure, softened colour and a warm pale cast — the light-wood, white-wall look.",
+          "title": "Scandinavian"
+        },
+        {
+          "body": "Deeper contrast, desaturated colour and a darker overall grade for a loft-like, concrete-and-steel mood.",
+          "title": "Industrial"
+        },
+        {
+          "body": "A warm sepia-leaning grade with richer colour: wood tones and classic warmth.",
+          "title": "Warm classic"
+        }
+      ],
+      "title": "Design styles to try"
+    },
+    {
+      "body": "Everything on this page starts free, and the table below is the whole price list: each row is one way to use the tool. A paid redesign made in the cloud spends one cloud render, and the pricing page explains when that is worth it and what happens when a month's renders run out.",
+      "id": "plans",
+      "table": {
+        "caption": "Ways to use Homedesignal Com",
+        "columns": [
+          "Plan",
+          "Price",
+          "What it includes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "The whole tool on your own device, no sign-in, no daily count, results without a watermark"
+            ]
+          },
+          {
+            "cells": [
+              "Pro",
+              "$13 a month",
+              "640 cloud renders a month: your redesigns run on a stronger cloud model instead of waiting on your device"
+            ]
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$130 a year",
+              "The same 640 cloud renders a month, billed once a year"
+            ]
+          },
+          {
+            "cells": [
+              "Credit pack",
+              "$6.99 once",
+              "160 cloud renders that never expire, with nothing to renew"
+            ]
+          }
+        ]
       },
-      "items": [
-        {
-          "title": "Living rooms and lounges",
-          "body": "Sofas, shelving and floor finishes restyle well from a straight-on photo."
-        },
-        {
-          "title": "Bedrooms",
-          "body": "The example room is a real bedroom photo, so you can see the effect before using your own."
-        },
-        {
-          "title": "Kitchens and dining",
-          "body": "Cabinet colours, counters and light follow the style; the layout you photographed stays."
-        },
-        {
-          "title": "Offices, studios and bathrooms",
-          "body": "Any single-room photo works; busier rooms read best with the change amount lowered."
-        },
-        {
-          "title": "Whole-house exteriors",
-          "body": "The exterior tool on [exterior design](/exterior-design/) keeps structure, roofline and openings and restyles materials and palette."
-        }
-      ]
+      "title": "Free use and the paid option"
     },
     {
-      "id": "design-styles",
-      "title": "Design styles in the library",
-      "body": "The library holds five presets, each a named combination of palette, light and material grades the renderer applies to your photo.",
-      "image": {
-        "src": "/images/styles-scandi-room.png",
-        "alt": "A living room in Scandinavian style, similar to the tool's preset output",
-        "credit": "Stanislav Kondratiev via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/interior-of-a-living-room-7836571/"
-      },
-      "items": [
-        {
-          "title": "Modern minimalist",
-          "body": "Crisp whites and greys, flat finishes, even light — the default for the exterior tool."
-        },
-        {
-          "title": "Scandinavian",
-          "body": "Pale woods, soft daylight, calm neutral textiles — the default for room redesigns."
-        },
-        {
-          "title": "Industrial loft",
-          "body": "Exposed-brick tones, darker metal accents, moodier light."
-        },
-        {
-          "title": "Warm farmhouse",
-          "body": "Creamy walls, aged wood tones, a golden afternoon cast."
-        },
-        {
-          "title": "Japanese zen",
-          "body": "A low-contrast natural palette, paper-white walls, quiet shadow."
-        },
-        {
-          "title": "Switch freely",
-          "body": "Every preset works on any photo. The [styles page](/styles/) explains each one and links back into the tool with that style pre-selected."
-        }
-      ]
+      "body": "The tool was built for people who have a real room and a real decision to make about it, not for browsing pictures of other people's houses: homeowners planning a change, renters who cannot change much, and small-scale agents who want honest, brighter listing photos.",
+      "id": "who-its-for",
+      "title": "Who this is for"
     },
     {
-      "id": "before-after",
-      "title": "Before and after",
-      "body": "The result is a pair by construction: the downloaded comparison PNG holds your original photo and the redesign side by side, split by the amber seam you dragged in the tool.",
-      "items": [
-        {
-          "title": "What the pair proves",
-          "body": "The before side is your untouched photo, so the redesign is measured against the room you actually have."
-        },
-        {
-          "title": "Where pairs are explained",
-          "body": "The [before and after page](/before-after/) shows how a pair is made and what stays in it."
-        },
-        {
-          "title": "Your own pair, free",
-          "body": "The tool above makes the same comparison from your photo in seconds — no account, no watermark."
-        }
-      ]
+      "body": "The free result is made entirely in your browser: the photo is read, restyled and saved on your own device, and it is never sent to a server. Only a paid cloud render sends your photo anywhere, and then only to the site's own storage to make your render. The [privacy policy](/privacy/) has the full detail.",
+      "id": "privacy",
+      "title": "Where your photo goes"
     },
     {
-      "id": "who-it-is-for",
-      "title": "Who uses this",
-      "body": "People deciding something about a real room, not browsing mood boards.",
-      "items": [
-        {
-          "title": "Homeowners before a redecorate",
-          "body": "See a Scandinavian or minimalist version of your own living room before buying paint."
-        },
-        {
-          "title": "Renters",
-          "body": "Restyle the room you cannot renovate and keep the render as a shopping reference."
-        },
-        {
-          "title": "Estate agents and landlords",
-          "body": "Show a tired listing photo restyled, with the original kept honest beside it."
-        }
-      ]
-    },
-    {
-      "id": "photo-tips",
-      "title": "Get a better render from a better photo",
-      "body": "The renderer reads colour, light and finish, so a clean photo shows the style at its best.",
-      "image": {
-        "src": "/images/good-photo-phone.png",
-        "alt": "A person photographing a room with a smartphone, the input the tool expects",
-        "credit": "Teona Swift via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-taking-photo-of-potted-plants-on-smartphone-6912832/"
-      },
-      "steps": [
-        {
-          "title": "Face the main wall",
-          "body": "Stand so the wall you care about looks straight back at the camera; the engine reads it as the room's anchor surface."
-        },
-        {
-          "title": "Daylight, lights on",
-          "body": "Shoot in the daytime with the room lights on, so colours come out true instead of yellow."
-        },
-        {
-          "title": "One room per frame",
-          "body": "Crop out doorways into other rooms; a photo of one space restyles cleanly."
-        },
-        {
-          "title": "Sharp and small enough",
-          "body": "A sharp phone photo is ideal. Files up to 30 MB are accepted, and very large photos are downscaled to a 1800-pixel long edge so the render stays quick."
-        }
-      ]
-    },
-    {
-      "id": "honest-limits",
-      "title": "What it does not do",
-      "body": "The tool restyles what is in the photo. It does not invent anything new.",
-      "items": [
-        {
-          "title": "No structural changes",
-          "body": "It cannot move walls, add windows or resize rooms — by design, so the before and after stay comparable."
-        },
-        {
-          "title": "No new furniture",
-          "body": "A style changes the colours, light and finish of what you photographed; it does not swap your sofa for a different one."
-        },
-        {
-          "title": "Photos, not plans",
-          "body": "It reads JPG, PNG and WebP up to 30 MB and works on the photo you give it; no floor-plan or sketch input."
-        }
-      ]
-    },
-    {
-      "id": "free-and-paid",
-      "title": "Free renders and the paid cloud",
-      "body": "The on-device render is free and unlimited. Paid plans buy cloud renders — a stronger model on a slower, metered lane.",
-      "items": [
-        {
-          "title": "Free, no strings",
-          "body": "Unlimited renders in your browser: no account, no watermark, photos never uploaded."
-        },
-        {
-          "title": "Paid cloud renders",
-          "body": "A $6.99 pack buys 160 cloud renders that never expire; Pro at $13 a month (or $130 a year) includes 640 cloud credits every month."
-        }
-      ]
-    },
-    {
-      "id": "compare",
-      "title": "How it compares",
-      "body": "Rival tools in this category gate the free tier behind a sign-up, a credit counter and a watermark. This tool renders on your device instead: no account, no watermark, no wait beyond the seconds the render takes. Paid plans buy the cloud lane, a stronger model for buyers who want it. The full comparison, with sources, sits on the [Homedesignal Com vs Home Design AI](/compare/home-design-ai/) page."
-    },
-    {
+      "body": "A redesign of your own room is one click away.",
       "id": "closing",
-      "title": "Redesign your room now",
-      "body": "Pick a photo, choose a style, and see your own room in a new design this minute: [redesign your room](#tool)."
+      "title": "Try it on your own room"
     }
   ],
   "faq": [
     {
-      "question": "What is AI home design?",
-      "answer": "AI home design means software that restyles a photo you already have. This tool reads your room or facade in the browser and re-renders its colours, light and finish toward a named style, while the walls, windows and layout in the photo stay exactly as shot."
+      "answer": "No. The free redesign runs entirely in your browser, and nothing about the free path asks for an account, a sign-in or payment.",
+      "question": "Do I need to create an account to redesign a room?"
     },
     {
-      "question": "How many free renders do I get?",
-      "answer": "As many as you like. The render runs on your device with no account, no daily count and no watermark, so you can try every style on the same photo before you spend anything."
+      "answer": "When you want a sharper, more realistic render than the on-device grade: the paid plan renders the same photo in the cloud with more detail. The free path stays free and on your device either way; cloud renders are sold on the pricing page and never mixed into the free result.",
+      "question": "When is paying worth it?"
     },
     {
-      "question": "What happens to a photo I send for a cloud render?",
-      "answer": "The render on this page never uploads anything — it runs in your browser. A cloud render, which only paid plans buy, is the one case where a photo leaves the browser: it goes to the operator's own storage for processing, as the [privacy policy](/privacy/) describes under Your Files."
+      "answer": "Seconds. The free result is made on your device, and a progress bar shows each stage while it works. A paid cloud render takes longer because it runs on a server, and the tool tells you when it starts.",
+      "question": "How long does a redesign take?"
     },
     {
-      "question": "Can it move walls or fix structural problems?",
-      "answer": "No. The tool keeps walls, windows, doors and layout exactly where your photo has them, which is what makes the before and after pair comparable. Structural changes are renovation work, and no render should promise them."
+      "answer": "One clear photo of a single room, taken straight on in even daylight, with the whole room in frame. The result is a restyle of your own photo — the room's real walls and layout, graded toward the style — so the clearer the photo, the more faithful the redesign.",
+      "question": "What kind of photo gives the best result?"
     },
     {
-      "question": "Which devices does it work on?",
-      "answer": "Any modern browser — phone, tablet, laptop or desktop — because the render runs on the device's own canvas. Very large photos are downscaled to a 1800-pixel long edge so phones stay quick."
+      "answer": "Yes. The [exterior design tool](/exterior-design/) applies the same before-and-after treatment to a house photo, with a curb-appeal look plus three of the interior styles.",
+      "question": "Can it redesign the outside of my house too?"
     },
     {
-      "question": "Can I compare several styles for one room?",
-      "answer": "Yes. Render one style, press Start over, pick the next and run again — free renders are unlimited, so comparing all five presets costs a minute. Each comparison downloads as its own PNG."
+      "answer": "Try a different style, or move the strength slider: lower strength keeps more of your original light and colour, higher takes the style further. Each run is free and takes seconds, so trying several is the normal way to use it.",
+      "question": "What if the first result is not what I wanted?"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Homedesignal Com",
-        "url": "https://homedesignal.com/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web",
-        "description": "Redesign a room from one photo with AI, keeping the walls, windows and layout in place. Free renders run in the browser; paid plans sell cloud renders.",
+        "url": "https://site.example/",
+        "description": "Upload a photo of a room, choose a design style, and get a redesigned image of the same room that keeps its walls, windows and layout, shown beside the original and downloadable. Free use runs on the visitor's own device.",
         "offers": [
           {
             "@type": "Offer",
@@ -296,12 +184,6 @@
           },
           {
             "@type": "Offer",
-            "name": "Pro",
-            "price": "130",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
             "name": "Credit pack",
             "price": "6.99",
             "priceCurrency": "USD"
@@ -313,50 +195,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is AI home design?",
+            "name": "Do I need to create an account to redesign a room?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is a way to see a new design for a room you already have. You give it a photo of the room, pick a style, and it produces a picture of that same room in that style while keeping the fixed structure."
+              "text": "No. The free tool runs on your own device with no sign-in and no daily count, so you can redesign a room the moment the page loads. An account only enters the picture if you buy a paid plan, because buying is how the cloud option is switched on."
             }
           },
           {
             "@type": "Question",
-            "name": "How many free renders do I get?",
+            "name": "How long does a redesign take?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no count on the free path, which runs on your device. Paid plans sell renders processed on the site's server, as a monthly plan or a one-time pack with credits that never expire."
+              "text": "It depends on where the work runs. On the free path the redesign is computed on your own device, so a newer computer or phone finishes faster than an older one, and a complex room takes longer than a simple one. Paid cloud renders exist for exactly this: they move the same job to a stronger cloud model when you would rather not wait."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens to a photo I send for a cloud render?",
+            "name": "What kind of photo gives the best result?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is used to produce the image you asked for and is not kept after the request finishes unless you save the result. Photos only leave your device on a paid cloud render."
+              "text": "One room per photo, taken in daylight, with the whole room and its walls and windows in frame and the camera held level. The redesign is built from what the photo shows, so a clear, straight-on shot of the space produces the most faithful image. Avoid night shots and rooms lit by several different lamps."
             }
           },
           {
             "@type": "Question",
-            "name": "Can it move walls or fix structural problems?",
+            "name": "Can it redesign the outside of my house too?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Walls, windows and doors stay where they are. The redesign changes finishes, furniture, colour, lighting and decor, and renders are not construction drawings."
+              "text": "Yes. The exterior tool works from a photo of a house and applies a style or an improvement while keeping the building's structure and fixed features, such as the roofline and window positions, unchanged. The result is shown beside the original and downloads like any interior redesign."
             }
           },
           {
             "@type": "Question",
-            "name": "Which devices does it work on?",
+            "name": "What if the first result is not what I wanted?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It works in a current browser on a phone, tablet or laptop, with nothing to install. Older devices render more slowly, which is what the paid cloud path is for."
+              "text": "Run the same photo with a different style, or improve the photo: more daylight, the whole room in frame, camera level. Each free run costs nothing, so trying three styles on one room is a normal way to work. The guide on using AI for interior design walks through choosing styles and reading results."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I compare several styles for one room?",
+            "name": "When is paying worth it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Run the same photo with different styles; each result keeps your room's structure, so images differ only by design choices."
+              "text": "When you would rather not wait for your own device, or when you run many styles over many rooms in one sitting. Paid cloud renders produce the redesign on a stronger cloud model, and they are bought only through the plans on the pricing page. The free device path stays open whatever you choose."
             }
           }
         ]

@@ -1,6 +1,4 @@
 import { PageSections, renderCopy } from "./SectionBody";
-import { MustHaveMatcher } from "./MustHaveMatcher";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
@@ -34,7 +32,6 @@ export function CompareHomeDesignAiPage({ content, config }: NativeRouteProps) {
         <PageSections
           sections={content.sections}
           faq={content.faq}
-          media={{ "comparison-table": <MustHaveMatcher strings={uiStringsFor("en")} /> }}
           closingAction={<a href="/redesign-room/">{ctas[0]?.label ?? "Redesign a room now."}</a>}
         />
       </main>

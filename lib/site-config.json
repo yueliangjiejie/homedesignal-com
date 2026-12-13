@@ -9,11 +9,11 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Homedesignal Com - AI Home Design to Redesign a Room from a Photo",
-      "description": "Homedesignal Com: AI home design that keeps your walls and windows. Redesign a room from one photo, free in your browser, no sign-up, results without a watermark.",
+      "title": "AI Home Design – Redesign Your Room From a Photo | Homedesignal Com",
+      "description": "Free AI home design: upload a room photo, pick a style, and get a redesign that keeps its walls and windows. Runs on your device, no sign-up, no watermark.",
       "index": true,
       "canonical": "/",
-      "navLabel": "AI Home Design",
+      "navLabel": "Home",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -21,7 +21,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "85a19a10e9609b4b6cee9faa69e9a8b24865234bee50d58cce0901b55c22fa72",
+      "designIrHash": "b2b85c9164bfdada99e6ba07e102772ea4cf0f3ab8b2f0373a6c3f3414a730ff",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -39,19 +39,19 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:0dd0404047010d0a1cfe67e442a1689cf14c4d421a0e4f613ea79b6c685c4075",
+      "copyContractRef": "copy:4b7325cd347bd03d935b1ea478d89d030fe2e848cda0555b856af58a8b4fcc9b",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/redesign-room/",
       "contentKey": "redesign-room",
-      "title": "AI Room Design - Redesign Your Room from a Photo | Homedesignal Com",
-      "description": "Upload a photo of any room, pick a design style, and see a redesigned version that keeps your walls, windows and layout. Free, no sign-up, no watermark.",
+      "title": "AI Room Design – Redesign Your Room From a Photo | Homedesignal Com",
+      "description": "Upload a photo of your room and redesign your room in a new style with AI. Free on your device, walls and windows stay put, download without a watermark.",
       "index": true,
       "canonical": "/redesign-room/",
-      "navLabel": "Redesign a Room",
+      "navLabel": "Room Redesign",
       "role": "tool",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -59,7 +59,7 @@
       "compositionIdOrTemplateFamily": "route:/redesign-room/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "61be9c9eb7244d544444dacf7a3f792d44f845cd13cfbed2e3d84df98c6fddd4",
+      "designIrHash": "5b2b8e0005670ddeabe33accd65184ef79d523263b7b7c48eda37906a3cb930c",
       "requiredStates": [
         "ready"
       ],
@@ -67,16 +67,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:d937c9ae5a1969fd6cec8c45ac69ce5ef7d47019f06e2030c0ab31e2239bba6e",
+      "copyContractRef": "copy:286fb59da3c05df0880c0a0a5f0ce156f2a31e82e718766364236df66f2de422",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/exterior-design/",
       "contentKey": "exterior-design",
-      "title": "AI Exterior Home Design - Redesign Your Home's Exterior",
-      "description": "Upload a photo of your house, pick a style or improvement, and see a redesigned exterior that keeps the building's structure. Free, no sign-up, no watermark.",
+      "title": "AI Exterior Home Design – Redesign Your House Photo | Homedesignal Com",
+      "description": "Upload a photo of your house and see ai exterior home design at work: new siding, colours and landscaping ideas while the structure stays. Free on your device.",
       "index": true,
       "canonical": "/exterior-design/",
       "navLabel": "Exterior Design",
@@ -87,7 +87,7 @@
       "compositionIdOrTemplateFamily": "route:/exterior-design/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "102920a536e0e72dc6f03eabd98ad78b4f9de380a5c99a10cf39e06b78925678",
+      "designIrHash": "b78b08b0629adf5bdec6bda5eeb526e012bb0a3d1f709c3e941df76914b4f7cf",
       "requiredStates": [
         "ready"
       ],
@@ -95,16 +95,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:94a4506f03f3864febbd464d903f8e80b3d50f99d3d81fcf6864ba74bd6e857c",
+      "copyContractRef": "copy:2769df821c945a26ce29c385c02edf8e85b63454d1bfbefcce15858581e274aa",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing - Free Renders and Credit Packs | Homedesignal Com",
-      "description": "Free room and exterior renders with no sign-up, Pro at $13 a month, or a $6.99 credit pack that never expires. See exactly what each Homedesignal Com plan buys.",
+      "title": "Pricing – Free Previews and Pro Cloud Renders | Homedesignal Com",
+      "description": "Homedesignal Com pricing: free on-device previews with no sign-up, Pro at $13 a month with 640 cloud minutes, and a $6.99 credit pack that never expires.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -115,7 +115,7 @@
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "fc4a96dd9a16997870ec80f6e1faa52f6787fc1de7b40db272c884302a316044",
+      "designIrHash": "8dbccd846acef77a1a2b696cb46aaebb9e15a644e822825d148e6d0349955037",
       "requiredStates": [
         "plans_ready",
         "checkout_unavailable_or_removed"
@@ -124,100 +124,16 @@
         "inspect_plan_limits",
         "select_plan_or_contact"
       ],
-      "copyContractRef": "copy:24f7fcac72cadf73f974492ef51bacf8e90a6507a64af6c868eec4d20235cac1",
+      "copyContractRef": "copy:0ed053c1e963e96979b2189c4e92fc1d3fefeff3840aefee57eb3ba56b9e0bd0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
-    },
-    {
-      "path": "/styles/",
-      "contentKey": "styles",
-      "title": "AI Interior Design Styles - Browse All Presets | Homedesignal Com",
-      "description": "Browse every AI interior design style Homedesignal Com renders, see what each look changes in a room photo, and render your own room free in one minute.",
-      "index": true,
-      "canonical": "/styles/",
-      "navLabel": "Design Styles",
-      "role": "directory",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/styles/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "4065a4e7a0e3012cccb275b55adec0d024e1e38518a92e578372523d4fe4765e",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:94c2a716a21653a5c6190127c1f368edc0e8df40d74cb0b562709c86e00813a2",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-13"
-    },
-    {
-      "path": "/before-after/",
-      "contentKey": "before-after",
-      "title": "AI Room Design Before and After - Real Examples | Homedesignal Com",
-      "description": "See what an AI room design before and after pair contains, then make your own free: no sign-up, no watermark, and your room's layout kept as it is.",
-      "index": true,
-      "canonical": "/before-after/",
-      "navLabel": "Before & After",
-      "role": "landing_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/before-after/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "6f61d0e582e3cf810135e6c6eb16804ec542748f37bafd04d908312dbeb33374",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:48baeed78434652726c383af7be90f6cefd57a698823d37eca069545bf0c9bd6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-13"
-    },
-    {
-      "path": "/compare/home-design-ai/",
-      "contentKey": "compare-home-design-ai",
-      "title": "Homedesignal Com vs Home Design AI - Honest Comparison",
-      "description": "An honest comparison of Homedesignal Com and Home Design AI: free use, credit pricing and where each ai room design tool is stronger. Read this before you pick.",
-      "index": true,
-      "canonical": "/compare/home-design-ai/",
-      "navLabel": "Comparison",
-      "role": "compare",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/compare/home-design-ai/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "1f2776254ad729f61d96291579831cc1385ee95d524c2741cc2212dd843070c6",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:9476dcb08143840f766bd808f94f04c6f178964230e56d7250f80115edc44e9f",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Us | Homedesignal Com",
-      "description": "Write to Homedesignal Com about a render that looks wrong, billing, privacy or a missing feature. Tell us your inputs and the result you expected.",
+      "description": "Write to Homedesignal Com through the message form: questions about a result, the paid plans, billing, or your photos and account.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -228,7 +144,7 @@
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "965428cd934d644a9c9a16c83ff0739ec4ae883e59b500570fa25a433c130c4f",
+      "designIrHash": "6ce952060fd5d35f11a58e2dec7598da9cfa08ee68ae211abe098f2baacc64f7",
       "requiredStates": [
         "ready"
       ],
@@ -236,16 +152,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:c9b8b5b2baf4fcaa385e3a8433c509c905454d1f6eb4e69efe207142797f3886",
+      "copyContractRef": "copy:307f21393d35683efc89a5e486dd3e8636b679ec8b06532ae24f64c4d081a24a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy | Homedesignal Com",
-      "description": "How Homedesignal Com handles your photos: the free AI room design tool runs on your device and your photo is never uploaded. Cloud renders are stated plainly.",
+      "description": "How Homedesignal Com handles your photos and data: free previews never leave your device, cloud renders send only the photo you submit, and payments run through Stripe.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy Policy",
@@ -256,7 +172,7 @@
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "ab9af25ba7e119b8a0b4af1b35e4a2a5f8482c9649d2255412e9d54e07a5d82f",
+      "designIrHash": "ce8bc7124375a87e8fa4fc744937f3439ed9442d56c6fd58d998c0deaf925390",
       "requiredStates": [
         "ready"
       ],
@@ -264,16 +180,16 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:b4b24c2057bdc40b133b00a86bbacee84fb89b75557758f831a5e8345c595095",
+      "copyContractRef": "copy:fb6caa99d52509326e8bf3b1fb544ec0500c1d2da339a43f37cb04734e0265b2",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Service | Homedesignal Com",
-      "description": "The rules for using Homedesignal Com: what the free AI room design tool gives you, what paid plans include, and what you may do with your renders.",
+      "description": "The terms for using Homedesignal Com: what the tool does, your rights to the photos you submit, subscriptions and billing, and acceptable use.",
       "index": true,
       "canonical": "/terms/",
       "navLabel": "Terms of Service",
@@ -284,7 +200,7 @@
       "compositionIdOrTemplateFamily": "route:/terms/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "8e93d69f441cbb2b5e1eef8022f8c652fbb24c52eb98781cc6f953b1632304d0",
+      "designIrHash": "82166a5dd242b89dd9e9e41d8ab1da569eb20284736f002c41c19fbbc69f0cfc",
       "requiredStates": [
         "ready"
       ],
@@ -292,27 +208,27 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:3d86afa435f8b7d914ead5ad5ab70f9692e1babc30918de279a1a0fb6ce1c1d1",
+      "copyContractRef": "copy:bf24653093a420f9ec5b88d9f143756c8b570d12628f2c2392511a5accc7d070",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie Policy | Homedesignal Com",
-      "description": "Which cookies Homedesignal Com sets, what each one does, and how to refuse the ones that are not needed for the site to work.",
-      "index": true,
+      "title": "Cookie Notice – Homedesignal Com",
+      "description": "What Homedesignal Com stores in your browser, why, and how to control or delete it from your own browser settings.",
+      "index": false,
       "canonical": "/cookies/",
-      "navLabel": "Cookie Policy",
+      "navLabel": "Cookie Notice",
       "role": "legal",
       "routeArchetype": "legal",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/cookies/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "171cfe14d707b710f3092c89f3094cf704b642d7eb853c7d7eb6b91711061a8b",
+      "designIrHash": "8f5c9410ddd724af307f1d7fee1badd4321d9c45f3a10867bdbe8808e03e13e2",
       "requiredStates": [
         "ready"
       ],
@@ -320,27 +236,27 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:a834c1a0ca21ac1d47ebbf306b8ff5461ffd2eef687ac287a9256e121cf90016",
+      "copyContractRef": "copy:466db2d84a08fd78006e00d76a4e88a87f6c22a8b088dda4a8ca2852167b6b84",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund and Cancellation Policy | Homedesignal Com",
-      "description": "When Homedesignal Com refunds a plan and how to cancel: monthly and yearly Pro, and credit packs whose minutes never expire.",
-      "index": true,
+      "title": "Refund Policy – Homedesignal Com",
+      "description": "When Homedesignal Com refunds a plan or credit pack, how to ask, and how fast a refund is handled. Written in plain sentences.",
+      "index": false,
       "canonical": "/refund/",
       "navLabel": "Refund Policy",
       "role": "legal",
       "routeArchetype": "legal",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/refund/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "ae86376027d9e52d926dd439e58cd7de6902b3f5ed4b31b735f4a810efc5f570",
+      "designIrHash": "ce2433376cd4541464be816ce4b222d538bac5c995ba4758544aaa57da54ced3",
       "requiredStates": [
         "ready"
       ],
@@ -348,10 +264,43 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:b395c36cfdae20428af42de369bb62417300d13124bfedf22d960a9657909790",
+      "copyContractRef": "copy:eb0ac8c5169bc5f0f837c2c54167ca257e79332a5f272a6fa95e1a40316d1d8a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/compare/home-design-ai/",
+      "contentKey": "compare-home-design-ai",
+      "role": "compare",
+      "title": "home-design.ai Alternatives: Honest 2026 Comparison",
+      "description": "A checkable comparison of home-design.ai, AI HomeDesign and HomeDesignsAI — strengths, limits and where Homedesignal fits. No ad page.",
+      "index": true,
+      "navLabel": "Compare",
+      "lastModified": "2026-12-12",
+      "canonical": "/compare/home-design-ai/"
+    },
+    {
+      "path": "/styles/",
+      "contentKey": "styles",
+      "role": "tool_variant",
+      "title": "AI Interior Design Styles: See Each on Your Own Room",
+      "description": "Learn the major interior design styles, then preview each on your own room photo — every style section ends in a one-click preset of our AI redesign tool.",
+      "index": true,
+      "navLabel": "Design Styles",
+      "lastModified": "2026-12-12",
+      "canonical": "/styles/"
+    },
+    {
+      "path": "/before-after/",
+      "contentKey": "before-after",
+      "role": "landing_variant",
+      "title": "AI Room Design Before and After: Real Tool Outputs",
+      "description": "See real AI room design before and after pairs made by the same tool you can use: same photo, several strength levels, walls and windows kept in place.",
+      "index": true,
+      "navLabel": "Before & After",
+      "lastModified": "2026-12-12",
+      "canonical": "/before-after/"
     }
   ],
   "nav": [
@@ -369,7 +318,7 @@
       "label": "Guides",
       "items": [
         {
-          "label": "Redesign a Room",
+          "label": "Room Redesign",
           "href": "/redesign-room/"
         },
         {
@@ -377,8 +326,16 @@
           "href": "/exterior-design/"
         },
         {
+          "label": "Compare",
+          "href": "/compare/home-design-ai/"
+        },
+        {
           "label": "Design Styles",
           "href": "/styles/"
+        },
+        {
+          "label": "Before & After",
+          "href": "/before-after/"
         }
       ]
     }
@@ -699,119 +656,6 @@
         ]
       }
     },
-    "/styles/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "scannable style cards, each naming what the look changes in",
-            "source": "style-index"
-          },
-          {
-            "type": "media",
-            "variant": "one 4:3 Scandinavian room figure with caption",
-            "source": "style-index"
-          },
-          {
-            "type": "prose",
-            "source": "how-to-use"
-          },
-          {
-            "type": "actions",
-            "variant": "one link to the tool: render your room in a style",
-            "source": "how-to-use"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/before-after/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "gallery",
-            "variant": "before/after pairs as the page's proof",
-            "source": "gallery"
-          },
-          {
-            "type": "prose",
-            "source": "how-samples-made"
-          },
-          {
-            "type": "tool",
-            "variant": "the workbench card preset to the example-room demo, so the v",
-            "source": "faq",
-            "capability": "hd-room-redesign"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/compare/home-design-ai/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "honest comparison headline",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "rival-strengths"
-          },
-          {
-            "type": "prose",
-            "source": "where-we-fit"
-          },
-          {
-            "type": "tool",
-            "variant": "the must-have matcher sitting above the static table, preset",
-            "source": "comparison-table",
-            "capability": "hd-musthave-matcher"
-          },
-          {
-            "type": "table",
-            "variant": "true comparison table, honest about where the rival wins",
-            "source": "comparison-table"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/contact/": {
       "root": {
         "type": "shell",
@@ -889,35 +733,24 @@
             "type": "nav"
           },
           {
-            "type": "hero"
+            "type": "prose",
+            "source": "using-the-tool"
           },
           {
             "type": "prose",
-            "source": "using-the-site"
+            "source": "photos-you-upload"
           },
           {
             "type": "prose",
-            "source": "free-use"
+            "source": "purchases"
           },
           {
             "type": "prose",
-            "source": "paid-plans"
-          },
-          {
-            "type": "prose",
-            "source": "your-photos"
-          },
-          {
-            "type": "prose",
-            "source": "renders-are-visuals"
+            "source": "acceptable-use"
           },
           {
             "type": "prose",
             "source": "liability"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
           },
           {
             "type": "footer"
@@ -1081,6 +914,119 @@
             "type": "actions",
             "variant": "one page-internal link back to the tool, labelled with the t",
             "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/styles/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "scannable style cards, each naming what the look changes in",
+            "source": "style-index"
+          },
+          {
+            "type": "media",
+            "variant": "one 4:3 Scandinavian room figure with caption",
+            "source": "style-index"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-use"
+          },
+          {
+            "type": "actions",
+            "variant": "one link to the tool: render your room in a style",
+            "source": "how-to-use"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/before-after/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "gallery",
+            "variant": "before/after pairs as the page's proof",
+            "source": "gallery"
+          },
+          {
+            "type": "prose",
+            "source": "how-samples-made"
+          },
+          {
+            "type": "tool",
+            "variant": "the workbench card preset to the example-room demo, so the v",
+            "source": "faq",
+            "capability": "hd-room-redesign"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/compare/home-design-ai/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "honest comparison headline",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "rival-strengths"
+          },
+          {
+            "type": "prose",
+            "source": "where-we-fit"
+          },
+          {
+            "type": "tool",
+            "variant": "the must-have matcher sitting above the static table, preset",
+            "source": "comparison-table",
+            "capability": "hd-musthave-matcher"
+          },
+          {
+            "type": "table",
+            "variant": "true comparison table, honest about where the rival wins",
+            "source": "comparison-table"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
           },
           {
             "type": "footer"
@@ -1447,7 +1393,6 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2027,19 +1972,23 @@
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "Use the tool",
+      "title": "Product",
       "links": [
         {
-          "label": "AI Home Design",
-          "href": "/"
-        },
-        {
-          "label": "Redesign a Room",
+          "label": "Room Redesign",
           "href": "/redesign-room/"
         },
         {
           "label": "Exterior Design",
           "href": "/exterior-design/"
+        },
+        {
+          "label": "Compare",
+          "href": "/compare/home-design-ai/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
         },
         {
           "label": "Design Styles",
@@ -2052,19 +2001,15 @@
       ]
     },
     {
-      "title": "Compare & pricing",
+      "title": "Support",
       "links": [
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Comparison",
-          "href": "/compare/home-design-ai/"
-        },
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
         }
       ]
     },
@@ -2080,12 +2025,8 @@
           "href": "/terms/"
         },
         {
-          "label": "Cookie Policy",
+          "label": "Cookie Notice",
           "href": "/cookies/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund/"
         }
       ]
     }
@@ -2093,6 +2034,19 @@
   "footerNote": "Homedesignal Com is an independent site and is not affiliated with Home Design AI, HomeDesignsAI or AI HomeDesign. Renders are visual ideas, not construction plans. Photos uploaded for a paid cloud render are deleted within 24 hours.",
   "qualityData": {
     "cloudUploads": true,
-    "retentionDays": 1
+    "retentionDays": 1,
+    "donation": false,
+    "uploadNotice": {
+      "notice": "Uploaded files are deleted automatically after 1 day; until then they may be used to improve quality. You can switch this off.",
+      "optOut": "Allow use to improve quality"
+    }
+  },
+  "analyticsTags": {
+    "ga4": "G-11M7KV0N1K",
+    "cloudflare": "3f40e0d05f5b41f7826fb069a588c713",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "homedesignal.com"
+    }
   }
 }

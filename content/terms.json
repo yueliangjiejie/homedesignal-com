@@ -1,55 +1,44 @@
 {
-  "title": "Terms of Service | Homedesignal Com",
-  "description": "The rules for using Homedesignal Com: what the free AI room design tool gives you, what paid plans include, and what you may do with your renders.",
-  "h1": "Terms of Service",
-  "heroText": "",
+  "title": "Terms of Service — Homedesignal Com",
+  "description": "Terms of Service for Homedesignal Com: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of service",
+  "heroText": "This page states the terms of service for Homedesignal Com. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "using-the-site",
-      "title": "Using the site",
-      "body": "Homedesignal Com is an independent site run by its owner. It is not affiliated with any design brand, software maker or photography service named on these pages. You may use the free tools as they are, for lawful purposes, with photos you have the right to use."
+      "id": "using-the-tool",
+      "title": "What the service does",
+      "body": "Homedesignal Com redesigns photos: given a photo of a room and a chosen style, it produces a redesigned image of that same room keeping its walls, windows and layout; given a photo of a house exterior, it produces a redesigned exterior keeping the building's structure and fixed features. Free previews run on your own device; cloud renders run on our server and are metered in cloud renders as described on the [pricing page](/pricing/)."
     },
     {
-      "id": "free-use",
-      "title": "Free use",
-      "body": "The free AI room design tool and the free exterior redesign run on your own device. They are free without sign-in, with no daily count, and free results carry no watermark. We may change how the free tools work as we improve them."
+      "id": "photos-you-upload",
+      "title": "Your photos and the results",
+      "body": "You must own the photos you submit or have permission to use them, and photos of people or private spaces require the consent of those shown. You keep the rights to your photos. The redesigned results are for your own use; we claim no ownership of them."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans",
-      "body": "Paid plans add rendering with a stronger cloud model. Pro costs $13 a month for 640 cloud minutes a month, or $130 a year on the yearly plan. The credit pack costs $6.99 once for 160 cloud minutes that never expire. A cloud minute is one rendered image; unused monthly minutes do not roll over, while pack minutes never expire."
+      "id": "purchases",
+      "title": "Subscriptions, packs and refunds",
+      "body": "Paid plans and credit packs are billed at the prices shown at checkout. Subscriptions renew each period until you cancel — the “Manage or cancel your plan” button on the pricing page opens your billing portal for that — and cancelling keeps your cloud renders until the end of the period you paid for. Refunds follow the [refund policy](/refund/)."
     },
     {
-      "id": "your-photos",
-      "title": "Your photos and your renders",
-      "body": "You keep the rights to the photos you submit and to the renders you download. You are responsible for having the right to photograph and redesign the spaces you send: your own home, a client's project with their permission, or a listing you are authorised to work on. Do not submit photos of other people's private interiors or of people themselves."
-    },
-    {
-      "id": "renders-are-visuals",
-      "title": "What the renders are for",
-      "body": "A render is a visual suggestion, not a construction document. Dimensions, materials and structural details in a render can differ from what is physically possible. Check with a professional before you build, buy or quote anything based on one."
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the service to produce misleading images of real properties for sale or rent, images of people, or anything unlawful. We may suspend accounts that break these rules."
     },
     {
       "id": "liability",
-      "title": "Availability and liability",
-      "body": "We work to keep the site available, but we do not promise it will never be down, and we do not accept liability for losses caused by a render you acted on or by downtime. If a paid purchase fails to deliver what these terms promise, our [refund policy](/refund/) says what we do."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "We may update these terms as the product changes. The current version always lives on this page. Keeping your subscription after a change means you accept the updated terms; if you disagree, you can cancel, and the [refund policy](/refund/) covers what happens to your remaining minutes."
+      "title": "No design advice, no warranty",
+      "body": "Results are visual concepts, not construction plans, measurements or professional design advice. The service is provided as is; verify anything you act on with a qualified professional. Homedesignal Com is an independent site and is not affiliated with any design brand, software or retailer it may name in its guides."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
-    "url": "https://homedesignal.com/terms/",
+    "dateModified": "2026-12-12",
     "publisher": {
       "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
+      "name": "Homedesignal Com"
     }
   }
 }
