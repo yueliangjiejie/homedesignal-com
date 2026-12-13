@@ -281,6 +281,17 @@
       "canonical": "/compare/home-design-ai/"
     },
     {
+      "path": "/compare/roomgpt/",
+      "contentKey": "compare-roomgpt",
+      "role": "compare",
+      "title": "RoomGPT Alternatives: Honest 2026 Comparison",
+      "description": "A checkable comparison of RoomGPT (roomgpt.io) — strengths, limits and where Homedesignal fits. No ad page.",
+      "index": true,
+      "navLabel": "Compare",
+      "lastModified": "2026-12-13",
+      "canonical": "/compare/roomgpt/"
+    },
+    {
       "path": "/styles/",
       "contentKey": "styles",
       "role": "tool_variant",
@@ -1794,6 +1805,8 @@
   "footerNote": "Homedesignal Com is an independent site run by its owner and is not affiliated with any design software brand. Redesigns are visual previews, not construction plans or professional design advice.",
   "analyticsTags": {
     "ga4": "G-11M7KV0N1K",
+    "clarity": "zsfumgasqp",
+    "cloudflare": "3f40e0d05f5b41f7826fb069a588c713",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "homedesignal.com"
