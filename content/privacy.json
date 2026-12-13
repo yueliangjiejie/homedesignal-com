@@ -16,9 +16,14 @@
       "body": "A paid cloud render needs our server to do the work: it sends your photo, the style you chose and any custom prompt to our server, uses them to produce your render, and keeps them only as long as needed to deliver the result and handle a billing dispute."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control sets which path your photo takes: with the free on-device render, the photo stays in your browser, is processed there and is never sent anywhere; when you switch to a cloud render (the paid lane), your photo is sent to our server, which keeps it only as long as the render and any billing dispute need, then deletes it. Nothing from the on-device path leaves your device, and no render is used to train any model. You can ask for the deletion of a stored file through the message form on the [contact page](/contact/)."
+    },
+    {
       "id": "payments-logs",
       "title": "Payments and usage",
-      "body": "Payments run through Stripe, which holds your card details; we receive only the payment status and the records needed for invoices and refunds. We do not sell data, and the site carries no advertising trackers."
+      "body": "Payments run through Waffo's hosted checkout, which holds your card details; we receive only the payment status and the records needed for invoices and refunds. We do not sell data, and the site carries no advertising trackers."
     },
     {
       "id": "your-choices",

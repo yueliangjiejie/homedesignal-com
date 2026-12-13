@@ -19,7 +19,7 @@
     {
       "id": "side-by-side",
       "title": "RoomGPT and Homedesignal Com, side by side",
-      "body": "Read the rows that matter to you and follow the links. Rows marked unconfirmed could not be checked on RoomGPT's site.",
+      "body": "Read the rows that matter to you and follow the links to RoomGPT's own pages.",
       "table": {
         "caption": "RoomGPT vs Homedesignal Com, checked 13 December 2026",
         "columns": [
@@ -27,14 +27,6 @@
           "Homedesignal Com"
         ],
         "rows": [
-          {
-            "cells": [
-              "First result",
-              "Sign-up requirement not confirmed on their site"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "roomgpt-first-result"
-          },
           {
             "cells": [
               "How you pay",

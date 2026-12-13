@@ -10,7 +10,7 @@
       "primary": true,
       "action": "checkout",
       "product": "pro",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Get Pro yearly – $120 billed once",
@@ -18,7 +18,7 @@
       "primary": false,
       "action": "checkout",
       "product": "pro-yearly",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Buy the Starter Pack – $6.99",
@@ -26,7 +26,7 @@
       "primary": false,
       "action": "checkout",
       "product": "starter-pack",
-      "provider": "stripe"
+      "provider": "waffo"
     }
   ],
   "sections": [
@@ -71,6 +71,7 @@
               "Where the result runs",
               "Your device",
               "Our server",
+              "Our server",
               "Our server"
             ],
             "status": "working",
@@ -80,6 +81,7 @@
             "cells": [
               "Sign-up needed",
               "No",
+              "With purchase",
               "With purchase",
               "With purchase"
             ],
@@ -91,7 +93,8 @@
               "Unused renders",
               "Not applicable",
               "Reset monthly",
-              "Reset monthly"
+              "Reset monthly",
+              "Never expire"
             ],
             "status": "working",
             "observedAt": "2026-12-13"
@@ -99,6 +102,7 @@
           {
             "cells": [
               "Watermark on results",
+              "None",
               "None",
               "None",
               "None"
@@ -111,7 +115,8 @@
               "Suits",
               "Anyone trying the tool",
               "Regular redesigns",
-              "A year of regular redesigns"
+              "A year of regular redesigns",
+              "One-off projects"
             ],
             "status": "working",
             "observedAt": "2026-12-13"
@@ -145,7 +150,7 @@
     },
     {
       "question": "Is checkout secure?",
-      "answer": "Payment runs through Stripe, and no card details ever touch our servers. Secure checkout, cancel anytime."
+      "answer": "Checkout is hosted by our payment provider, and no card details ever touch our servers. Secure checkout, cancel anytime."
     }
   ],
   "schema": {

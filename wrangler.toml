@@ -23,6 +23,9 @@ NEXT_PUBLIC_SITE_URL = "https://prj-ad36ecb8-da1-homedesignal-co.shipsite-previe
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
 WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"
+# The intro month (Pro first month $6.99, once per customer): the Worker
+# applies this locked coupon at checkout only when the customer never paid.
+WAFFO_INTRO_COUPON_ID = "CPN_1r4jGZp0rCpY1GJNZXkwNN"
 
 [env.preview]
 name = "homedesignal-com-preview"
@@ -50,6 +53,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-ad36ecb8-da1-homedesignal-co.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
 WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"
+WAFFO_INTRO_COUPON_ID = "CPN_1r4jGZp0rCpY1GJNZXkwNN"
 
 [env.production]
 name = "homedesignal-com"
@@ -73,7 +77,8 @@ database_name = "homedesignal-production"
 database_id = "761bbbcb-2d17-4224-b33f-46f2c71ab57d"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://homedesignal-com.yueliangjiejie520.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://homedesignal.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
 WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"
+WAFFO_INTRO_COUPON_ID = "CPN_1r4jGZp0rCpY1GJNZXkwNN"

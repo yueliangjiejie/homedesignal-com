@@ -1,7 +1,7 @@
 {
   "title": "AI Home Design: Redesign Any Room From a Photo | Homedesignal Com",
   "description": "AI home design that works before you pay: upload one room photo, pick a style, and see the redesign free in your browser. No sign-up, no watermark.",
-  "h1": "AI Home Design: Redesign Any Room From a Photo",
+  "h1": "AI Home Design at homedesignal.com: Redesign Any Room From a Photo",
   "heroText": "Homedesignal Com shows you what your own room looks like in a new style. Upload one photo of the room, pick a design style or describe the change you want, and the room redesign renders free in your browser with no sign-up and no watermark. The preview runs on your device, so your photo never leaves it unless you choose a paid cloud render. When the result looks right, it sits beside the original and downloads as an image. Start now: [redesign a room from a photo](/redesign-room/).",
   "ctas": [
     {
@@ -161,7 +161,7 @@
     {
       "id": "plans",
       "title": "Free preview and paid renders",
-      "body": "Two lanes. Free: the result is made on the visitor's own device in the browser, with no account and no daily count; that file is never uploaded, and it carries no watermark. Paid: a cloud render sends the photo to the site's server, and renders are sold on the paid plans only. What each plan gives:",
+      "body": "Two lanes. Free: the result is made on the visitor's own device in the browser, with no account and no daily count; the free lane's photo never reaches the server, and the result carries no watermark. Paid: a cloud render sends the photo to the site's server, where it is held only for the request and not retained; renders are sold on the paid plans only. What each plan gives:",
       "items": [
         {
           "title": "When the free preview is enough",
@@ -188,7 +188,7 @@
             "cells": [
               "Free",
               "$0",
-              "On-device previews, no sign-up, no watermark, the file is never uploaded"
+              "On-device previews, no sign-up, no watermark, the photo never reaches the server"
             ],
             "status": "working",
             "recordKey": "tier-free",
@@ -254,7 +254,7 @@
     {
       "id": "privacy",
       "title": "Where your photo goes",
-      "body": "Two lanes, and the difference is simple. In the free preview the redesign is made on your own device: the photo is never uploaded anywhere, which is why the tool works with no account. A paid cloud render is the one case where the photo is sent to the site's server, because the render needs more power than a phone or laptop has.",
+      "body": "Two lanes, and the difference is simple. In the free preview the redesign is made on your own device: the photo never reaches the server, which is why the tool works with no account. A paid cloud render is the one case where the photo is sent to the site's server, because the render needs more power than a phone or laptop has.",
       "items": [
         {
           "title": "Free: stays on your device",

@@ -5,7 +5,7 @@ import { interiorStyles } from "@/lib/redesign-engine";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
-/** The comp's hero figure: one room drawn twice, split by the brass seam the
+/** The comp's hero figure: one room drawn twice, split by the slate seam the
  *  visitor drags in the real result — the page's first proof that the redesign
  *  keeps the room and changes its mood. Desktop: under the headline. Phone:
  *  below the tool, so the first screen stays headline + tool. */
@@ -15,7 +15,7 @@ function SplitRoomFigure() {
       <svg
         viewBox="0 0 640 300"
         role="img"
-        aria-label="One room drawn twice side by side, split by a brass divider: bare plaster wall and floor on the left, the same room with a warm Scandinavian palette and furniture on the right"
+        aria-label="One room drawn twice side by side, split by a slate divider: bare plaster wall and floor on the left, the same room with a warm Scandinavian palette and furniture on the right"
       >
         <rect x="0" y="0" width="640" height="300" fill="#FBFAF7" />
         {/* left: the original, bare */}
@@ -26,14 +26,14 @@ function SplitRoomFigure() {
         {/* right: the redesign, warm */}
         <rect x="336" y="24" width="288" height="252" fill="#EAE2D3" />
         <rect x="336" y="216" width="288" height="60" fill="#C9A97A" />
-        <rect x="368" y="60" width="88" height="100" fill="#F6EFE2" stroke="#8A6420" strokeWidth="3" />
-        <line x1="412" y1="60" x2="412" y2="160" stroke="#8A6420" strokeWidth="3" />
-        <rect x="484" y="150" width="104" height="14" rx="3" fill="#2E5D4F" />
+        <rect x="368" y="60" width="88" height="100" fill="#F6F4EE" stroke="#274A5B" strokeWidth="3" />
+        <line x1="412" y1="60" x2="412" y2="160" stroke="#274A5B" strokeWidth="3" />
+        <rect x="484" y="150" width="104" height="14" rx="3" fill="#274A5B" />
         <rect x="492" y="164" width="10" height="52" fill="#204336" />
         <rect x="570" y="164" width="10" height="52" fill="#204336" />
-        <circle cx="460" cy="192" r="16" fill="#2E5D4F" />
-        {/* the brass seam */}
-        <rect x="316" y="8" width="8" height="284" rx="4" fill="#8A6420" />
+        <circle cx="460" cy="192" r="16" fill="#274A5B" />
+        {/* the slate seam */}
+        <rect x="316" y="8" width="8" height="284" rx="4" fill="#274A5B" />
       </svg>
       <figcaption>One photo in, one comparison out — the seam is yours to drag.</figcaption>
     </figure>

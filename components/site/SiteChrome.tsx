@@ -56,9 +56,17 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
   ];
   const group: HeaderGroup = {
     label: strings.navToolsLabel,
-    links: extra.map((l) => (
-      <Link key={l.href} href={l.href} aria-current={currentPath === l.href ? "page" : undefined}>{l.label}</Link>
-    )),
+    links: [
+      ...extra.map((l) => (
+        <Link key={l.href} href={l.href} aria-current={currentPath === l.href ? "page" : undefined}>{l.label}</Link>
+      )),
+      // Sign in rides in the phone drawer's list; on the desktop row the
+      // account control already sits at the right end, so the dropdown's
+      // copy of it hides itself (the .account-drawer rules in globals.css).
+      <span key="account-drawer" className="account-drawer">
+        <AccountArea layout="list" />
+      </span>,
+    ],
   };
   return (
     <>

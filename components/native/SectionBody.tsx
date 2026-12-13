@@ -11,20 +11,26 @@ type TableBlock = { caption?: string; columns?: string[]; rows?: { cells: string
 type CopySection = { id: string; title?: string; body?: string; items?: Item[]; steps?: Step[]; table?: TableBlock };
 type Faq = { question: string; answer: string };
 
-/** Copy may carry plain markdown links ([text](href)) and bold (**text**); render them as real anchors and strong text. */
+/** Copy may carry plain markdown links ([text](href)), bold (**text**) and a
+ *  struck-through old price (~~text~~); render them as anchors, strong and
+ *  <s> so a struck price reads as struck, never as literal tildes. */
 export function renderCopy(s: string | undefined): ReactNode | undefined {
   if (!s) return undefined;
   const parts: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const re = /\*\*([^*]+)\*\*|~~([^~]+)~~|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   let k = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > last) parts.push(s.slice(last, m.index));
     parts.push(
-      m[1] !== undefined
-        ? <strong key={k++}>{m[1]}</strong>
-        : <a key={k++} href={m[3]}>{m[2]}</a>,
+      m[1] !== undefined ? (
+        <strong key={k++}>{m[1]}</strong>
+      ) : m[2] !== undefined ? (
+        <s key={k++}>{m[2]}</s>
+      ) : (
+        <a key={k++} href={m[4]}>{m[3]}</a>
+      ),
     );
     last = m.index + m[0].length;
   }
