@@ -19,57 +19,57 @@
     {
       "id": "tool",
       "title": "Redesign a room from a photo",
-      "body": "The tool is ready above. Everything below it explains what it does and why the result keeps your room recognisable, in case you would rather understand the process before trying it."
+      "body": "Upload one room photo or run the example bedroom, pick a style, and press Redesign this photo. The redesign runs on your device in seconds, and the pair — original and redesign side by side — downloads as one comparison PNG."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "This page explains how ai interior design works, end to end, so you know exactly what happens to your photo before you upload a photo and start. It is four steps, and nothing in them needs an account.",
+      "body": "The tool on this page is the whole product; these are its four steps.",
       "steps": [
         {
-          "title": "The tool reads your photo",
-          "body": "It measures the room from the picture: where the walls, windows, doors and large furniture sit, and how far apart they are. That measurement is what lets the result keep your existing layout instead of inventing a new room."
+          "title": "Pick the photo",
+          "body": "Keep Use an example room — a real bedroom photo already on the page — or choose My own photo and drop in a JPG, PNG or WebP up to 30 MB."
         },
         {
-          "title": "You choose a style",
-          "body": "Each style preset carries its own materials, colours and furniture choices. The same photo comes out differently as Scandinavian, modern or warm minimalist. Every preset is listed on the styles page."
+          "title": "Choose the style",
+          "body": "Five presets: Modern minimalist, Scandinavian, Industrial loft, Warm farmhouse and Japanese zen. How much to change sets the restyle depth from 10% to 100%."
         },
         {
-          "title": "The redesign is generated",
-          "body": "The model repaints the room inside the shapes it found in step one: new finishes and furniture, same walls and windows. This is why a living room redesign looks like your living room, not a sample room from a catalogue."
+          "title": "Render and inspect",
+          "body": "Press Redesign this photo and watch the progress line run Reading your photo, then Applying the style you picked, then Building the comparison. The result appears with a seam you can drag."
         },
         {
-          "title": "You compare and download",
-          "body": "The result appears beside your original photo, so you can see exactly what changed and what did not. Download it, then try another style on the same photo. Comparing styles costs nothing extra."
+          "title": "Download or re-run",
+          "body": "Download the comparison PNG — original and redesign side by side — or press Start over and try the next style on the same photo."
         }
       ]
     },
     {
       "id": "faq",
       "title": "Questions before you start",
-      "body": "The short answers to what people ask before their first render."
+      "body": "Short answers first; the longer ones follow."
     }
   ],
   "faq": [
     {
       "question": "What kind of photo works best?",
-      "answer": "One room per photo, taken from standing height with the whole room in frame. Daylight helps. Avoid shots where furniture hides the walls or the camera is close on one corner: the tool needs the room's shape to keep your layout."
+      "answer": "A sharp, straight-on photo of one room in daylight, room lights on. Phone photos are fine: the tool accepts JPG, PNG or WebP up to 30 MB and downscales very large files to a 1800-pixel long edge before rendering."
     },
     {
       "question": "Which rooms can I redesign?",
-      "answer": "Any interior room: living room, bedroom, kitchen, bathroom or home office. A living room redesign is the most common request, but the process is identical for every room type. For the outside of a house, use the [AI exterior home design](/exterior-design/) page instead."
+      "answer": "Any single-room photo: living rooms, bedrooms, kitchens, bathrooms, home offices. Each render keeps that room's own walls, windows and layout, and restyles its colours, light and finish toward the chosen style."
     },
     {
       "question": "Is the free render really free?",
-      "answer": "Yes. It runs on your own device, needs no account, and the result carries no watermark. Your photo is not uploaded. Paid plans add cloud renders for heavier use; what they cost and include is on the [pricing page](/pricing/)."
+      "answer": "Yes. The render runs on your device, so it costs the site nothing and you nothing: no account, no daily count, no watermark. Paid plans buy a different lane — cloud renders on a stronger model."
     },
     {
       "question": "Can I see real examples first?",
-      "answer": "Yes. The before and after page shows rooms redesigned with the tool next to their original photos, so you can judge the quality before spending time on your own. See the [before and after examples](/before-after/)."
+      "answer": "Yes, in two ways. The tool ships a real example bedroom photo you can render free in seconds, and the [before and after page](/before-after/) shows how a pair is built and what stays in it."
     },
     {
       "question": "How is this different from just asking an AI for ideas?",
-      "answer": "A chat with an AI gives you a description of a room that does not exist. This tool works from your photo, so the result keeps your room's real walls, windows and layout, and it is an image you can download and show. If you are weighing tools, the [comparison with Home Design AI](/compare/home-design-ai/) lists the differences honestly."
+      "answer": "An idea generator invents a room that looks nothing like yours. This tool starts from your photo, keeps its geometry exactly, and restyles what is really there — so the result is your room, styled, not a stranger's room."
     }
   ],
   "schema": {

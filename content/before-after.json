@@ -19,7 +19,7 @@
     {
       "id": "gallery",
       "title": "What a before and after pair shows",
-      "body": "Every pair Homedesignal Com makes holds the original photo on one side and the redesigned render beside it, so the comparison is between styles, not between rooms. The reference photos below show the looks the style presets render toward.",
+      "body": "Every pair Homedesignal Com makes holds the original photo on the left and the redesigned render on the right in one comparison image, so the judgement is between styles, not between rooms. The tool’s free render builds that pair from your photo in about a minute, and a slider on the result reveals more or less of the redesigned side. The reference photos below show the looks the style presets render toward.",
       "items": [
         {
           "title": "Living room, Scandinavian",
@@ -38,23 +38,23 @@
     {
       "id": "how-samples-made",
       "title": "How your own pair is made",
-      "body": "You bring one photo and one choice of style. The tool does the rest in four steps.",
+      "body": "You bring one photo — or run the tool on its example bedroom first — and choose a style. The tool does the rest in four steps.",
       "steps": [
         {
-          "title": "Upload one room photo",
-          "body": "Any clear photo of a single room works: phone shots are fine. The free render is made on your own device, so the file is never uploaded and there is no sign-up step."
+          "title": "Pick the photo",
+          "body": "The tool opens on an example bedroom, so you can see a pair made without uploading anything. To use your own, choose “My own photo” and pick a JPG, PNG or WebP shot of one room, up to 30 MB. The free render runs on your device, so the file is never uploaded and there is no sign-up."
         },
         {
           "title": "Choose a style",
-          "body": "Pick one preset from the style collection. Each preset carries its own palette, materials and furniture feel, from Scandinavian calm to industrial texture."
+          "body": "Pick one of five presets from the Design style menu: Modern Minimalist, Scandinavian, Industrial Loft, Warm Farmhouse or Japanese Zen. Each carries its own palette, materials and furniture feel, from Scandinavian calm to industrial texture."
         },
         {
-          "title": "Get the render",
-          "body": "The redesign keeps your walls and windows where they are, along with the room's layout, and applies the style around them. Free results carry no watermark and download as an image."
+          "title": "Set how much to change, then render",
+          "body": "“How much to change” runs from 10% to 100% and opens at 60 — how far colours, light and finish move from your photo. Press “Redesign this photo” and a progress line follows the work: reading your photo, applying the style, building the comparison."
         },
         {
           "title": "Compare and decide",
-          "body": "The original and the render sit side by side, so you can judge each change against your own room. Swap the style and render again to compare two directions before you spend anything on furniture."
+          "body": "The pair arrives as a wipe comparison — the original on the left, the redesigned render on the right, with a slider that reveals more or less of the new look. “Download the comparison” saves it as one image with no watermark, and “Start over” resets the tool to try another style or photo."
         }
       ],
       "table": {
@@ -104,19 +104,19 @@
   "faq": [
     {
       "question": "Are the example images on this page real tool outputs?",
-      "answer": "No, and we say so plainly: they are licensed reference photos that show the look each style preset renders toward. Your own pair is generated from your photo, so the honest comparison is the one you make yourself, free, in about a minute."
+      "answer": "No, and the page says so plainly: the photos above are licensed reference images that show the look each style preset renders toward. Your own pair is made by the tool from your photo, so the honest comparison is the one you make yourself — free, in about a minute, with no sign-up."
     },
     {
       "question": "Will the after render keep my room's layout?",
-      "answer": "Yes. The render keeps the walls and windows, the room's proportions and the positions the photo shows, and applies the chosen style's colours, materials and furniture feel around them, so the pair compares style rather than architecture."
+      "answer": "Yes. The render is built from your photo, so the walls and windows, the room's proportions and the positions the camera saw stay as they are; the chosen style changes the colours, light and finish around them. The “How much to change” setting opens at 60% and runs to 100% if you want a stronger take."
     },
     {
-      "question": "Do the renders read as realistic renders next to the original photo?",
-      "answer": "They hold the lighting, angles and fixed features of your own photo, which is what makes a side-by-side pair readable: the eye compares the finish, not the room. Exactness varies with photo quality, so a clear, well-lit shot gives the closest match."
+      "question": "What exactly do I download?",
+      "answer": "One image that holds both sides: your original photo and the redesigned render, as the wipe comparison you can also scrub on the page. The download carries no watermark on the free tier, and the photo never left your browser — the render runs on your device."
     },
     {
       "question": "Does making a pair cost anything?",
-      "answer": "No. The tool runs free on the first screen with no sign-in and no daily count, and free results download without a watermark. Rendering toward a stronger cloud model is what [the paid plan](/pricing/) sells."
+      "answer": "No. The tool runs free on this page with no sign-in and no daily count, and free results download without a watermark. Rendering toward a stronger cloud model is what [the paid plan](/pricing/) sells."
     }
   ],
   "schema": {

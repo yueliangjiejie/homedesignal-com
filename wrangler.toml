@@ -15,6 +15,12 @@ not_found_handling = "404-page"
 [observability]
 enabled = true
 
+# Renders lifecycle (contract be-6): renders rows and PHOTOS objects older
+# than 24h are deleted by worker.mjs scheduled. Shipsite owns bench/cloud/
+# expiry on the BENCH bucket; this cron never touches it.
+[triggers]
+crons = ["0 * * * *"]
+
 [version_metadata]
 binding = "CF_VERSION_METADATA"
 
@@ -36,6 +42,9 @@ not_found_handling = "404-page"
 
 [env.preview.observability]
 enabled = true
+
+[env.preview.triggers]
+crons = ["0 * * * *"]
 
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
@@ -64,6 +73,9 @@ not_found_handling = "404-page"
 [env.production.observability]
 enabled = true
 
+[env.production.triggers]
+crons = ["0 * * * *"]
+
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
@@ -77,3 +89,25 @@ NEXT_PUBLIC_SITE_URL = "https://homedesignal-com.yueliangjiejie520.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
 WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"
+
+# The site's own R2 buckets. BENCH holds the quality-switched input copies
+# (bench/cloud/<UTC date>/<16 hex>/photo.<ext> + keep.json; privacy, "Your
+# Files") — Shipsite sets the bucket's expiry rule and checks the deletion;
+# this Worker never sweeps or reads bench/cloud/. PHOTOS holds the paid
+# renders' uploaded original + result (deleted within 24h by cleanupRenders
+# on the hourly cron), served only to the owning account.
+[[env.preview.r2_buckets]]
+binding = "BENCH"
+bucket_name = "homedesignal-com-bench"
+
+[[env.preview.r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "homedesignal-com-photos-preview"
+
+[[env.production.r2_buckets]]
+binding = "BENCH"
+bucket_name = "homedesignal-com-bench"
+
+[[env.production.r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "homedesignal-com-photos-prod"

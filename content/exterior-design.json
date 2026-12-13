@@ -19,57 +19,57 @@
     {
       "id": "tool",
       "title": "Redesign your home's exterior",
-      "body": "The tool is ready above. If you would rather know exactly how a facade redesign is made before trying one, the steps below walk through it."
+      "body": "Pick the example house or your own facade photo, choose an Improvement, and press Redesign this photo. Structure, roofline and openings stay; materials and palette restyle. The pair downloads as one comparison PNG."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Exterior redesigns follow the same principle as the room tool, applied to a building: the structure is measured and kept, only the surfaces and surroundings change. Here is the full process, so you know what happens to your photo before you upload a photo.",
+      "body": "The exterior tool works like the room tool, tuned for facades: it reads cladding, roof and trim, and never redraws the structure.",
       "steps": [
         {
-          "title": "The tool reads the building",
-          "body": "It finds the fixed features in your photo: the roofline, the windows and doors, the cladding and the position of the house in its plot. These are treated as fixed, because they are the parts of a real renovation you could not change cheaply or at all."
+          "title": "Pick the photo",
+          "body": "Keep Use an example house — a real photo already on the page — or choose My own photo: one facade, straight on, JPG, PNG or WebP up to 30 MB."
         },
         {
-          "title": "You choose a style or an improvement",
-          "body": "A style restyles the whole facade in one look, for example modern or traditional. An improvement targets one thing, such as new exterior colours, updated cladding or different planting around the house. Both presets are on the styles page."
+          "title": "Choose the Improvement",
+          "body": "The same five presets drive exterior restyles: Modern minimalist, Scandinavian, Industrial loft, Warm farmhouse, Japanese zen — each a palette, material and light treatment."
         },
         {
-          "title": "The redesign is generated",
-          "body": "The model redraws the surfaces and surroundings inside the structure it found in step one: the same roof, the same windows in the same places, new materials and colours around them. The result is your house with a different skin, not a different house."
+          "title": "Render and inspect",
+          "body": "Press Redesign this photo; the progress line runs Reading your photo, then Applying the chosen style, Building the comparison. Drag the seam to check exactly what changed."
         },
         {
-          "title": "You compare and download",
-          "body": "The redesigned exterior appears beside your original photo, so you can judge the change against the real building. Download the result, then try another style on the same photo to compare looks side by side."
+          "title": "Download the pair",
+          "body": "The comparison PNG keeps the original beside the render — the honest format for contractor quotes or a planning discussion."
         }
       ]
     },
     {
       "id": "faq",
       "title": "Questions about exterior redesigns",
-      "body": "What people ask before rendering the outside of their house for the first time."
+      "body": "Answers on shooting, what stays, and what the free render includes."
     }
   ],
   "faq": [
     {
       "question": "How should I photograph my house?",
-      "answer": "Stand back far enough to fit the whole facade in frame, shoot in daylight, and keep the camera level so the roofline is not skewed. A straight-on or slightly angled shot works; a photo taken from inside a car or through trees does not."
+      "answer": "From the street, straight on, in daylight: one facade fills the frame, with cars and bins out of the way. JPG, PNG or WebP, up to 30 MB; very large photos are downscaled to a 1800-pixel long edge before rendering."
     },
     {
       "question": "What counts as a fixed feature that stays?",
-      "answer": "The building's structure: the roof shape, where the windows and doors sit, the chimney and the plot position. The redesign changes surfaces and surroundings such as cladding, colours, and planting. That matches what a real facade renovation can and cannot move."
+      "answer": "Structure and geometry: the roofline, windows, doors and openings stay exactly as photographed. What changes is the treatment of surfaces — cladding colour and material feel, trim, and the overall palette and light."
     },
     {
       "question": "What does the free render include?",
-      "answer": "The full redesigned exterior image, shown beside your original and downloadable, made on your own device without an account or a watermark. Heavier use moves to cloud renders on the paid plans listed on the [pricing page](/pricing/)."
+      "answer": "The full render, on your device: the before and after pair with a draggable seam, and the comparison PNG download. No account, no watermark, no daily limit."
     },
     {
       "question": "Can I redesign the inside of my home too?",
-      "answer": "Yes. The [room redesign tool](/redesign-room/) works the same way for interiors: upload a photo of one room, choose a style, and get a version of that room with its walls and windows kept."
+      "answer": "Yes — the [room redesign tool](/redesign-room/) is the same engine tuned for interiors, with a How much to change control from 10% to 100%."
     },
     {
       "question": "Where can I see exterior examples?",
-      "answer": "The before and after page collects real results next to their source photos, including exteriors. Look at the [before and after examples](/before-after/) to see how far a style change goes before you render your own house."
+      "answer": "The tool ships an example house photo — render it free and inspect the pair in seconds before using your own photo. The [before and after page](/before-after/) explains what a pair keeps and what it changes."
     }
   ],
   "schema": {

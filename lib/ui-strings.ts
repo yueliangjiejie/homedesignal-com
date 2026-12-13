@@ -75,6 +75,14 @@ const primary = {
   offerBulletPack: "160 cloud renders for $6.99 — one purchase, never expire",
   offerBulletPro: "Or Pro at $13/month: 640 cloud renders every month",
   offerWorkaround: "The free on-device preview keeps working — no account and no time limit.",
+  cloudNotConnected: "Cloud rendering is not connected on this deployment yet — your renders run on your device, free, until it is.",
+  cloudKeep: "Keep a copy of my photo for one day to test quality",
+  cloudStage: "Rendering in the cloud — this usually takes under a minute",
+  cloudQuotaTitle: "Out of cloud renders for now",
+  cloudQuotaFreeLabel: "Free plan",
+  cloudQuotaPaidLabel: "With the pack",
+  cloudResultNote: "Cloud render on a stronger model — the walls, windows and layout stay as photographed; {style} applied at {value}%.",
+
   errorRender: "Something went wrong while restyling — try again.",
   errorExample: "The example photo could not be loaded — check your connection and try again.",
 

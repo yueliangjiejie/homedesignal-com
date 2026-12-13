@@ -6,994 +6,480 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Homedesignal Com - AI Home Design to Redesign a Room from a Photo",
-    "description": "Homedesignal Com: AI home design that keeps your walls and windows. Redesign a room from one photo, free in your browser, no sign-up, results without a watermark.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "AI Home Design",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "85a19a10e9609b4b6cee9faa69e9a8b24865234bee50d58cce0901b55c22fa72",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:0dd0404047010d0a1cfe67e442a1689cf14c4d421a0e4f613ea79b6c685c4075",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/redesign-room/",
-    "contentKey": "redesign-room",
-    "title": "AI Room Design - Redesign Your Room from a Photo | Homedesignal Com",
-    "description": "Upload a photo of any room, pick a design style, and see a redesigned version that keeps your walls, windows and layout. Free, no sign-up, no watermark.",
-    "index": true,
-    "canonical": "/redesign-room/",
-    "navLabel": "Redesign a Room",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/redesign-room/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "61be9c9eb7244d544444dacf7a3f792d44f845cd13cfbed2e3d84df98c6fddd4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d937c9ae5a1969fd6cec8c45ac69ce5ef7d47019f06e2030c0ab31e2239bba6e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/exterior-design/",
-    "contentKey": "exterior-design",
-    "title": "AI Exterior Home Design - Redesign Your Home's Exterior",
-    "description": "Upload a photo of your house, pick a style or improvement, and see a redesigned exterior that keeps the building's structure. Free, no sign-up, no watermark.",
-    "index": true,
-    "canonical": "/exterior-design/",
-    "navLabel": "Exterior Design",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/exterior-design/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "102920a536e0e72dc6f03eabd98ad78b4f9de380a5c99a10cf39e06b78925678",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:94a4506f03f3864febbd464d903f8e80b3d50f99d3d81fcf6864ba74bd6e857c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing - Free Renders and Credit Packs | Homedesignal Com",
-    "description": "Free room and exterior renders with no sign-up, Pro at $13 a month, or a $6.99 credit pack that never expires. See exactly what each Homedesignal Com plan buys.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "fc4a96dd9a16997870ec80f6e1faa52f6787fc1de7b40db272c884302a316044",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:24f7fcac72cadf73f974492ef51bacf8e90a6507a64af6c868eec4d20235cac1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/styles/",
-    "contentKey": "styles",
-    "title": "AI Interior Design Styles - Browse All Presets | Homedesignal Com",
-    "description": "Browse every AI interior design style Homedesignal Com renders, see what each look changes in a room photo, and render your own room free in one minute.",
-    "index": true,
-    "canonical": "/styles/",
-    "navLabel": "Design Styles",
-    "role": "directory",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/styles/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4065a4e7a0e3012cccb275b55adec0d024e1e38518a92e578372523d4fe4765e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:94c2a716a21653a5c6190127c1f368edc0e8df40d74cb0b562709c86e00813a2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/before-after/",
-    "contentKey": "before-after",
-    "title": "AI Room Design Before and After - Real Examples | Homedesignal Com",
-    "description": "See what an AI room design before and after pair contains, then make your own free: no sign-up, no watermark, and your room's layout kept as it is.",
-    "index": true,
-    "canonical": "/before-after/",
-    "navLabel": "Before & After",
-    "role": "landing_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/before-after/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6f61d0e582e3cf810135e6c6eb16804ec542748f37bafd04d908312dbeb33374",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:48baeed78434652726c383af7be90f6cefd57a698823d37eca069545bf0c9bd6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/compare/home-design-ai/",
-    "contentKey": "compare-home-design-ai",
-    "title": "Homedesignal Com vs Home Design AI - Honest Comparison",
-    "description": "An honest comparison of Homedesignal Com and Home Design AI: free use, credit pricing and where each ai room design tool is stronger. Read this before you pick.",
-    "index": true,
-    "canonical": "/compare/home-design-ai/",
-    "navLabel": "Comparison",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/compare/home-design-ai/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1f2776254ad729f61d96291579831cc1385ee95d524c2741cc2212dd843070c6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9476dcb08143840f766bd808f94f04c6f178964230e56d7250f80115edc44e9f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Us | Homedesignal Com",
-    "description": "Write to Homedesignal Com about a render that looks wrong, billing, privacy or a missing feature. Tell us your inputs and the result you expected.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "965428cd934d644a9c9a16c83ff0739ec4ae883e59b500570fa25a433c130c4f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c9b8b5b2baf4fcaa385e3a8433c509c905454d1f6eb4e69efe207142797f3886",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | Homedesignal Com",
-    "description": "How Homedesignal Com handles your photos: the free AI room design tool runs on your device and your photo is never uploaded. Cloud renders are stated plainly.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ab9af25ba7e119b8a0b4af1b35e4a2a5f8482c9649d2255412e9d54e07a5d82f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b4b24c2057bdc40b133b00a86bbacee84fb89b75557758f831a5e8345c595095",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | Homedesignal Com",
-    "description": "The rules for using Homedesignal Com: what the free AI room design tool gives you, what paid plans include, and what you may do with your renders.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Service",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8e93d69f441cbb2b5e1eef8022f8c652fbb24c52eb98781cc6f953b1632304d0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3d86afa435f8b7d914ead5ad5ab70f9692e1babc30918de279a1a0fb6ce1c1d1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy | Homedesignal Com",
-    "description": "Which cookies Homedesignal Com sets, what each one does, and how to refuse the ones that are not needed for the site to work.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "171cfe14d707b710f3092c89f3094cf704b642d7eb853c7d7eb6b91711061a8b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a834c1a0ca21ac1d47ebbf306b8ff5461ffd2eef687ac287a9256e121cf90016",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund and Cancellation Policy | Homedesignal Com",
-    "description": "When Homedesignal Com refunds a plan and how to cancel: monthly and yearly Pro, and credit packs whose minutes never expire.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ae86376027d9e52d926dd439e58cd7de6902b3f5ed4b31b735f4a810efc5f570",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b395c36cfdae20428af42de369bb62417300d13124bfedf22d960a9657909790",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Homedesignal Com - AI Home Design to Redesign a Room from a Photo",
+      "description": "Homedesignal Com: AI home design that keeps your walls and windows. Redesign a room from one photo, free in your browser, no sign-up, results without a watermark.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "AI Home Design",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "85a19a10e9609b4b6cee9faa69e9a8b24865234bee50d58cce0901b55c22fa72",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:0dd0404047010d0a1cfe67e442a1689cf14c4d421a0e4f613ea79b6c685c4075",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/redesign-room/",
+      "contentKey": "redesign-room",
+      "title": "AI Room Design - Redesign Your Room from a Photo | Homedesignal Com",
+      "description": "Upload a photo of any room, pick a design style, and see a redesigned version that keeps your walls, windows and layout. Free, no sign-up, no watermark.",
+      "index": true,
+      "canonical": "/redesign-room/",
+      "navLabel": "Redesign a Room",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/redesign-room/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "61be9c9eb7244d544444dacf7a3f792d44f845cd13cfbed2e3d84df98c6fddd4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d937c9ae5a1969fd6cec8c45ac69ce5ef7d47019f06e2030c0ab31e2239bba6e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/exterior-design/",
+      "contentKey": "exterior-design",
+      "title": "AI Exterior Home Design - Redesign Your Home's Exterior",
+      "description": "Upload a photo of your house, pick a style or improvement, and see a redesigned exterior that keeps the building's structure. Free, no sign-up, no watermark.",
+      "index": true,
+      "canonical": "/exterior-design/",
+      "navLabel": "Exterior Design",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/exterior-design/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "102920a536e0e72dc6f03eabd98ad78b4f9de380a5c99a10cf39e06b78925678",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:94a4506f03f3864febbd464d903f8e80b3d50f99d3d81fcf6864ba74bd6e857c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing - Free Renders and Credit Packs | Homedesignal Com",
+      "description": "Free room and exterior renders with no sign-up, Pro at $13 a month, or a $6.99 credit pack that never expires. See exactly what each Homedesignal Com plan buys.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fc4a96dd9a16997870ec80f6e1faa52f6787fc1de7b40db272c884302a316044",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:24f7fcac72cadf73f974492ef51bacf8e90a6507a64af6c868eec4d20235cac1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/styles/",
+      "contentKey": "styles",
+      "title": "AI Interior Design Styles - Browse All Presets | Homedesignal Com",
+      "description": "Browse every AI interior design style Homedesignal Com renders, see what each look changes in a room photo, and render your own room free in one minute.",
+      "index": true,
+      "canonical": "/styles/",
+      "navLabel": "Design Styles",
+      "role": "directory",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/styles/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4065a4e7a0e3012cccb275b55adec0d024e1e38518a92e578372523d4fe4765e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:94c2a716a21653a5c6190127c1f368edc0e8df40d74cb0b562709c86e00813a2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/before-after/",
+      "contentKey": "before-after",
+      "title": "AI Room Design Before and After - Real Examples | Homedesignal Com",
+      "description": "See what an AI room design before and after pair contains, then make your own free: no sign-up, no watermark, and your room's layout kept as it is.",
+      "index": true,
+      "canonical": "/before-after/",
+      "navLabel": "Before & After",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/before-after/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6f61d0e582e3cf810135e6c6eb16804ec542748f37bafd04d908312dbeb33374",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:48baeed78434652726c383af7be90f6cefd57a698823d37eca069545bf0c9bd6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/compare/home-design-ai/",
+      "contentKey": "compare-home-design-ai",
+      "title": "Homedesignal Com vs Home Design AI - Honest Comparison",
+      "description": "An honest comparison of Homedesignal Com and Home Design AI: free use, credit pricing and where each ai room design tool is stronger. Read this before you pick.",
+      "index": true,
+      "canonical": "/compare/home-design-ai/",
+      "navLabel": "Comparison",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/compare/home-design-ai/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1f2776254ad729f61d96291579831cc1385ee95d524c2741cc2212dd843070c6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9476dcb08143840f766bd808f94f04c6f178964230e56d7250f80115edc44e9f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Us | Homedesignal Com",
+      "description": "Write to Homedesignal Com about a render that looks wrong, billing, privacy or a missing feature. Tell us your inputs and the result you expected.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "965428cd934d644a9c9a16c83ff0739ec4ae883e59b500570fa25a433c130c4f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c9b8b5b2baf4fcaa385e3a8433c509c905454d1f6eb4e69efe207142797f3886",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Homedesignal Com",
+      "description": "How Homedesignal Com handles your photos: the free AI room design tool runs on your device and your photo is never uploaded. Cloud renders are stated plainly.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ab9af25ba7e119b8a0b4af1b35e4a2a5f8482c9649d2255412e9d54e07a5d82f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b4b24c2057bdc40b133b00a86bbacee84fb89b75557758f831a5e8345c595095",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | Homedesignal Com",
+      "description": "The rules for using Homedesignal Com: what the free AI room design tool gives you, what paid plans include, and what you may do with your renders.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8e93d69f441cbb2b5e1eef8022f8c652fbb24c52eb98781cc6f953b1632304d0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3d86afa435f8b7d914ead5ad5ab70f9692e1babc30918de279a1a0fb6ce1c1d1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy | Homedesignal Com",
+      "description": "Which cookies Homedesignal Com sets, what each one does, and how to refuse the ones that are not needed for the site to work.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "171cfe14d707b710f3092c89f3094cf704b642d7eb853c7d7eb6b91711061a8b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a834c1a0ca21ac1d47ebbf306b8ff5461ffd2eef687ac287a9256e121cf90016",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund and Cancellation Policy | Homedesignal Com",
+      "description": "When Homedesignal Com refunds a plan and how to cancel: monthly and yearly Pro, and credit packs whose minutes never expire.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ae86376027d9e52d926dd439e58cd7de6902b3f5ed4b31b735f4a810efc5f570",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b395c36cfdae20428af42de369bb62417300d13124bfedf22d960a9657909790",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    }
+  ],
   "nav": [
-  {
-    "label": "AI Home Design",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "AI Home Design",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Redesign a Room",
-        "href": "/redesign-room/"
-      },
-      {
-        "label": "Exterior Design",
-        "href": "/exterior-design/"
-      },
-      {
-        "label": "Design Styles",
-        "href": "/styles/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Redesign a Room",
+          "href": "/redesign-room/"
+        },
+        {
+          "label": "Exterior Design",
+          "href": "/exterior-design/"
+        },
+        {
+          "label": "Design Styles",
+          "href": "/styles/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#241a12",
-  "surface": "#332619",
-  "text": "#f1e8dc",
-  "accent": "#e3a857",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "keep-your-layout",
-    "rooms-and-exteriors",
-    "design-styles",
-    "before-after",
-    "who-it-is-for",
-    "photo-tips",
-    "honest-limits",
-    "free-and-paid",
-    "compare",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#241a12",
     "surface": "#332619",
     "text": "#f1e8dc",
     "accent": "#e3a857",
-    "secondary": "#c9bba8",
-    "gradient": {
-      "angle": 195,
-      "from": "#3b2b1a",
-      "to": "#5d4527"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "keep-your-layout",
+      "rooms-and-exteriors",
+      "design-styles",
+      "before-after",
+      "who-it-is-for",
+      "photo-tips",
+      "honest-limits",
+      "free-and-paid",
+      "compare",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#241a12",
+      "surface": "#332619",
+      "text": "#f1e8dc",
+      "accent": "#e3a857",
+      "secondary": "#c9bba8",
+      "gradient": {
+        "angle": 195,
+        "from": "#3b2b1a",
+        "to": "#5d4527"
+      },
+      "font": "'Inter', system-ui, sans-serif",
+      "headingFont": "'Newsreader', Georgia, serif"
     },
-    "font": "'Inter', system-ui, sans-serif",
-    "headingFont": "'Newsreader', Georgia, serif"
-  },
-  "variantDefaults": {
-    "button": "",
-    "upload": "",
-    "input": "",
-    "select": "",
-    "slider": "",
-    "tool": "",
-    "faq": "",
-    "cards": "",
-    "hero": "",
-    "media": "",
-    "statusStrip": "",
-    "table": ""
-  },
-  "aestheticDirection": "warm-lamp workbench",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.3
+    "variantDefaults": {
+      "button": "",
+      "upload": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "tool": "",
+      "faq": "",
+      "cards": "",
+      "hero": "",
+      "media": "",
+      "statusStrip": "",
+      "table": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your room, kept — restyled.",
-    "lede": "Upload one photo and see your own room in a new style, walls and windows exactly where they are."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "warm-lamp workbench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.3
       },
-      {
-        "type": "hero",
-        "variant": "one compact tool-title line, no lede, no badge",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "one large warm workbench card: dropzone left, style and inte",
-        "source": "tool",
-        "capability": "hd-room-redesign",
-        "motion": "result wipe handle eases in; progress bar fills with named s"
-      },
-      {
-        "type": "statusStrip",
-        "variant": "one quiet line inside the tool card: free lane runs on your",
-        "source": "tool"
-      },
-      {
-        "type": "steps",
-        "variant": "three plain numbered moves at body size, no badges",
-        "source": "how-it-works"
-      },
-      {
-        "type": "prose",
-        "source": "keep-your-layout",
-        "emphasis": "lead"
-      },
-      {
-        "type": "cards",
-        "variant": "two wide cards: room redesign and exterior redesign, each li",
-        "source": "rooms-and-exteriors"
-      },
-      {
-        "type": "cards",
-        "variant": "five slim style cards, one per preset, each card's name says",
-        "source": "design-styles"
-      },
-      {
-        "type": "gallery",
-        "variant": "one wide before/after figure pair with a caption",
-        "source": "before-after"
-      },
-      {
-        "type": "prose",
-        "source": "who-it-is-for"
-      },
-      {
-        "type": "media",
-        "variant": "one 4:3 figure with a one-line caption, photo dimmed to the",
-        "source": "who-it-is-for"
-      },
-      {
-        "type": "prose",
-        "source": "photo-tips"
-      },
-      {
-        "type": "media",
-        "variant": "one 4:3 figure: hands framing a room on a phone",
-        "source": "photo-tips"
-      },
-      {
-        "type": "prose",
-        "source": "honest-limits"
-      },
-      {
-        "type": "prose",
-        "source": "free-and-paid"
-      },
-      {
-        "type": "table",
-        "variant": "true table, row labels left, values right, tinted Homedesign",
-        "source": "compare"
-      },
-      {
-        "type": "prose",
-        "source": "closing"
-      },
-      {
-        "type": "actions",
-        "variant": "one page-internal link back to the tool, labelled with the t",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/redesign-room/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact tool-title line",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the home's workbench card preset to the room variant, with t",
-          "source": "tool",
-          "capability": "hd-room-redesign"
-        },
-        {
-          "type": "statusStrip",
-          "source": "tool"
-        },
-        {
-          "type": "steps",
-          "source": "how-it-works"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one page-internal link back to this page's tool",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your room, kept — restyled.",
+      "lede": "Upload one photo and see your own room in a new style, walls and windows exactly where they are."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/exterior-design/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact tool-title line",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the workbench card preset to the exterior variant, example h",
-          "source": "tool",
-          "capability": "hd-exterior-redesign"
-        },
-        {
-          "type": "statusStrip",
-          "source": "tool"
-        },
-        {
-          "type": "steps",
-          "source": "how-it-works"
-        },
-        {
-          "type": "media",
-          "variant": "one 4:3 house-exterior figure with caption",
-          "source": "how-it-works"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one page-internal link back to this page's tool",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "short pricing headline, no lede",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan columns side by side: Free, Pro subscription, one",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "true feature comparison table, Pro column tinted",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one link back to the tool on this page's verb: redesign a ph",
-          "source": "cta"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/styles/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "scannable style cards, each naming what the look changes in",
-          "source": "style-index"
-        },
-        {
-          "type": "media",
-          "variant": "one 4:3 Scandinavian room figure with caption",
-          "source": "style-index"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-use"
-        },
-        {
-          "type": "actions",
-          "variant": "one link to the tool: render your room in a style",
-          "source": "how-to-use"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/before-after/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "gallery",
-          "variant": "before/after pairs as the page's proof",
-          "source": "gallery"
-        },
-        {
-          "type": "prose",
-          "source": "how-samples-made"
-        },
-        {
-          "type": "tool",
-          "variant": "the workbench card preset to the example-room demo, so the v",
-          "source": "faq",
-          "capability": "hd-room-redesign"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/compare/home-design-ai/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "honest comparison headline",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "rival-strengths"
-        },
-        {
-          "type": "prose",
-          "source": "where-we-fit"
-        },
-        {
-          "type": "tool",
-          "variant": "the must-have matcher sitting above the static table, preset",
-          "source": "comparison-table",
-          "capability": "hd-musthave-matcher"
-        },
-        {
-          "type": "table",
-          "variant": "true comparison table, honest about where the rival wins",
-          "source": "comparison-table"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help"
-        },
-        {
-          "type": "prose",
-          "source": "before-you-write"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-this-covers"
-        },
-        {
-          "type": "prose",
-          "source": "free-lane"
-        },
-        {
-          "type": "prose",
-          "source": "cloud-lane"
-        },
-        {
-          "type": "prose",
-          "source": "accounts"
-        },
-        {
-          "type": "prose",
-          "source": "analytics-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "your-rights"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "using-the-site"
-        },
-        {
-          "type": "prose",
-          "source": "free-use"
-        },
-        {
-          "type": "prose",
-          "source": "paid-plans"
-        },
-        {
-          "type": "prose",
-          "source": "your-photos"
-        },
-        {
-          "type": "prose",
-          "source": "renders-are-visuals"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "refusing"
-        },
-        {
-          "type": "prose",
-          "source": "third-parties"
-        },
-        {
-          "type": "prose",
-          "source": "questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "refunds"
-        },
-        {
-          "type": "prose",
-          "source": "when-not"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "credit-packs"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-ask"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -1087,992 +573,1526 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/redesign-room/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact tool-title line",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the home's workbench card preset to the room variant, with t",
+            "source": "tool",
+            "capability": "hd-room-redesign"
+          },
+          {
+            "type": "statusStrip",
+            "source": "tool"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one page-internal link back to this page's tool",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/exterior-design/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact tool-title line",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the workbench card preset to the exterior variant, example h",
+            "source": "tool",
+            "capability": "hd-exterior-redesign"
+          },
+          {
+            "type": "statusStrip",
+            "source": "tool"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "media",
+            "variant": "one 4:3 house-exterior figure with caption",
+            "source": "how-it-works"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one page-internal link back to this page's tool",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short pricing headline, no lede",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan columns side by side: Free, Pro subscription, one",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "true feature comparison table, Pro column tinted",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one link back to the tool on this page's verb: redesign a ph",
+            "source": "cta"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/styles/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "scannable style cards, each naming what the look changes in",
+            "source": "style-index"
+          },
+          {
+            "type": "media",
+            "variant": "one 4:3 Scandinavian room figure with caption",
+            "source": "style-index"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-use"
+          },
+          {
+            "type": "actions",
+            "variant": "one link to the tool: render your room in a style",
+            "source": "how-to-use"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/before-after/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "gallery",
+            "variant": "before/after pairs as the page's proof",
+            "source": "gallery"
+          },
+          {
+            "type": "prose",
+            "source": "how-samples-made"
+          },
+          {
+            "type": "tool",
+            "variant": "the workbench card preset to the example-room demo, so the v",
+            "source": "faq",
+            "capability": "hd-room-redesign"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/compare/home-design-ai/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "honest comparison headline",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "rival-strengths"
+          },
+          {
+            "type": "prose",
+            "source": "where-we-fit"
+          },
+          {
+            "type": "tool",
+            "variant": "the must-have matcher sitting above the static table, preset",
+            "source": "comparison-table",
+            "capability": "hd-musthave-matcher"
+          },
+          {
+            "type": "table",
+            "variant": "true comparison table, honest about where the rival wins",
+            "source": "comparison-table"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help"
+          },
+          {
+            "type": "prose",
+            "source": "before-you-write"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-this-covers"
+          },
+          {
+            "type": "prose",
+            "source": "free-lane"
+          },
+          {
+            "type": "prose",
+            "source": "cloud-lane"
+          },
+          {
+            "type": "prose",
+            "source": "accounts"
+          },
+          {
+            "type": "prose",
+            "source": "analytics-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "your-rights"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "using-the-site"
+          },
+          {
+            "type": "prose",
+            "source": "free-use"
+          },
+          {
+            "type": "prose",
+            "source": "paid-plans"
+          },
+          {
+            "type": "prose",
+            "source": "your-photos"
+          },
+          {
+            "type": "prose",
+            "source": "renders-are-visuals"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "refusing"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "when-not"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "credit-packs"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact tool-title line, no lede, no badge",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one large warm workbench card: dropzone left, style and inte",
+            "source": "tool",
+            "capability": "hd-room-redesign",
+            "motion": "result wipe handle eases in; progress bar fills with named s"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "one quiet line inside the tool card: free lane runs on your",
+            "source": "tool"
+          },
+          {
+            "type": "steps",
+            "variant": "three plain numbered moves at body size, no badges",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "source": "keep-your-layout",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "two wide cards: room redesign and exterior redesign, each li",
+            "source": "rooms-and-exteriors"
+          },
+          {
+            "type": "cards",
+            "variant": "five slim style cards, one per preset, each card's name says",
+            "source": "design-styles"
+          },
+          {
+            "type": "gallery",
+            "variant": "one wide before/after figure pair with a caption",
+            "source": "before-after"
+          },
+          {
+            "type": "prose",
+            "source": "who-it-is-for"
+          },
+          {
+            "type": "media",
+            "variant": "one 4:3 figure with a one-line caption, photo dimmed to the",
+            "source": "who-it-is-for"
+          },
+          {
+            "type": "prose",
+            "source": "photo-tips"
+          },
+          {
+            "type": "media",
+            "variant": "one 4:3 figure: hands framing a room on a phone",
+            "source": "photo-tips"
+          },
+          {
+            "type": "prose",
+            "source": "honest-limits"
+          },
+          {
+            "type": "prose",
+            "source": "free-and-paid"
+          },
+          {
+            "type": "table",
+            "variant": "true table, row labels left, values right, tinted Homedesign",
+            "source": "compare"
+          },
+          {
+            "type": "prose",
+            "source": "closing"
+          },
+          {
+            "type": "actions",
+            "variant": "one page-internal link back to the tool, labelled with the t",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "hd-room-redesign",
-    "title": "Redesign this photo",
-    "jtbd": "Given a photo of one interior room and a chosen design style, produce a redesigned image of that same room that keeps its walls, windows and layout, shown beside the original and downloadable.",
-    "inputs": [
-      {
-        "id": "hdsource",
-        "kind": "select",
-        "label": "Photo source",
-        "required": true,
-        "options": [
-          {
-            "value": "own",
-            "label": "My own photo"
+    {
+      "id": "hd-room-redesign",
+      "title": "Redesign this photo",
+      "jtbd": "Given a photo of one interior room and a chosen design style, produce a redesigned image of that same room that keeps its walls, windows and layout, shown beside the original and downloadable.",
+      "inputs": [
+        {
+          "id": "hdsource",
+          "kind": "select",
+          "label": "Photo source",
+          "required": true,
+          "options": [
+            {
+              "value": "own",
+              "label": "My own photo"
+            },
+            {
+              "value": "example",
+              "label": "Use an example room"
+            }
+          ]
+        },
+        {
+          "id": "hdfile",
+          "kind": "file",
+          "label": "Your room photo",
+          "required": true
+        },
+        {
+          "id": "hdstyle",
+          "kind": "select",
+          "label": "Design style",
+          "required": true,
+          "options": [
+            {
+              "value": "modern-minimalist",
+              "label": "Modern minimalist"
+            },
+            {
+              "value": "scandinavian",
+              "label": "Scandinavian"
+            },
+            {
+              "value": "industrial-loft",
+              "label": "Industrial loft"
+            },
+            {
+              "value": "warm-farmhouse",
+              "label": "Warm farmhouse"
+            },
+            {
+              "value": "japanese-zen",
+              "label": "Japanese zen"
+            }
+          ]
+        },
+        {
+          "id": "hdint",
+          "kind": "number",
+          "label": "How much to change"
+        }
+      ],
+      "output": {
+        "label": "Redesigned room beside your original",
+        "description": "One before/after wipe view with a draggable divider and a Download button; the free render carries no watermark."
+      },
+      "acceptance": [
+        {
+          "id": "a1",
+          "given": {
+            "hdsource": "example",
+            "hdstyle": "scandinavian",
+            "hdint": "60"
           },
-          {
-            "value": "example",
-            "label": "Use an example room"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "walls"
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "given": {
+            "hdsource": "own",
+            "hdstyle": "warm-farmhouse",
+            "hdint": "90"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "not-contains",
+              "value": "uploaded"
+            }
+          ],
+          "files": {
+            "hdfile": {
+              "name": "room.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
           }
-        ]
-      },
-      {
-        "id": "hdfile",
-        "kind": "file",
-        "label": "Your room photo",
-        "required": true
-      },
-      {
-        "id": "hdstyle",
-        "kind": "select",
-        "label": "Design style",
-        "required": true,
-        "options": [
-          {
-            "value": "modern-minimalist",
-            "label": "Modern minimalist"
+        },
+        {
+          "id": "a3",
+          "given": {
+            "hdsource": "example",
+            "hdstyle": "industrial-loft",
+            "hdint": "30"
           },
-          {
-            "value": "scandinavian",
-            "label": "Scandinavian"
-          },
-          {
-            "value": "industrial-loft",
-            "label": "Industrial loft"
-          },
-          {
-            "value": "warm-farmhouse",
-            "label": "Warm farmhouse"
-          },
-          {
-            "value": "japanese-zen",
-            "label": "Japanese zen"
-          }
-        ]
-      },
-      {
-        "id": "hdint",
-        "kind": "number",
-        "label": "How much to change"
-      }
-    ],
-    "output": {
-      "label": "Redesigned room beside your original",
-      "description": "One before/after wipe view with a draggable divider and a Download button; the free render carries no watermark."
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Stated in one line inside the tool card and in full on /privacy/."
     },
-    "acceptance": [
-      {
-        "id": "a1",
-        "given": {
-          "hdsource": "example",
-          "hdstyle": "scandinavian",
-          "hdint": "60"
+    {
+      "id": "hd-exterior-redesign",
+      "title": "Redesign this exterior",
+      "jtbd": "Given a photo of a house exterior and a chosen style or improvement, produce a redesigned exterior image that keeps the building's structure and fixed features, shown beside the original and downloadable.",
+      "inputs": [
+        {
+          "id": "exsource",
+          "kind": "select",
+          "label": "Photo source",
+          "required": true,
+          "options": [
+            {
+              "value": "own",
+              "label": "My own photo"
+            },
+            {
+              "value": "example",
+              "label": "Use an example house"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "walls"
-          }
-        ]
+        {
+          "id": "exfile",
+          "kind": "file",
+          "label": "Your house photo",
+          "required": true
+        },
+        {
+          "id": "exstyle",
+          "kind": "select",
+          "label": "Improvement",
+          "required": true,
+          "options": [
+            {
+              "value": "modern-minimalist",
+              "label": "Modern minimalist"
+            },
+            {
+              "value": "scandinavian",
+              "label": "Scandinavian"
+            },
+            {
+              "value": "industrial-loft",
+              "label": "Industrial loft"
+            },
+            {
+              "value": "warm-farmhouse",
+              "label": "Warm farmhouse"
+            },
+            {
+              "value": "japanese-zen",
+              "label": "Japanese zen"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Redesigned exterior beside your original",
+        "description": "One before/after wipe view with a draggable divider and a Download button."
       },
-      {
-        "id": "a2",
-        "given": {
-          "hdsource": "own",
-          "hdstyle": "warm-farmhouse",
-          "hdint": "90"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
+      "acceptance": [
+        {
+          "id": "b1",
+          "given": {
+            "exsource": "example",
+            "exstyle": "modern-minimalist"
           },
-          {
-            "kind": "not-contains",
-            "value": "uploaded"
-          }
-        ],
-        "files": {
-          "hdfile": {
-            "name": "room.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "structure"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "given": {
+            "exsource": "own",
+            "exstyle": "japanese-zen"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Download"
+            }
+          ],
+          "files": {
+            "exfile": {
+              "name": "house.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
           }
         }
-      },
-      {
-        "id": "a3",
-        "given": {
-          "hdsource": "example",
-          "hdstyle": "industrial-loft",
-          "hdint": "30"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Stated in one line inside the tool card and in full on /privacy/."
-  },
-  {
-    "id": "hd-exterior-redesign",
-    "title": "Redesign this exterior",
-    "jtbd": "Given a photo of a house exterior and a chosen style or improvement, produce a redesigned exterior image that keeps the building's structure and fixed features, shown beside the original and downloadable.",
-    "inputs": [
-      {
-        "id": "exsource",
-        "kind": "select",
-        "label": "Photo source",
-        "required": true,
-        "options": [
-          {
-            "value": "own",
-            "label": "My own photo"
-          },
-          {
-            "value": "example",
-            "label": "Use an example house"
-          }
-        ]
-      },
-      {
-        "id": "exfile",
-        "kind": "file",
-        "label": "Your house photo",
-        "required": true
-      },
-      {
-        "id": "exstyle",
-        "kind": "select",
-        "label": "Improvement",
-        "required": true,
-        "options": [
-          {
-            "value": "modern-minimalist",
-            "label": "Modern minimalist"
-          },
-          {
-            "value": "scandinavian",
-            "label": "Scandinavian"
-          },
-          {
-            "value": "industrial-loft",
-            "label": "Industrial loft"
-          },
-          {
-            "value": "warm-farmhouse",
-            "label": "Warm farmhouse"
-          },
-          {
-            "value": "japanese-zen",
-            "label": "Japanese zen"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Redesigned exterior beside your original",
-      "description": "One before/after wipe view with a draggable divider and a Download button."
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Same as hd-room-redesign."
     },
-    "acceptance": [
-      {
-        "id": "b1",
-        "given": {
-          "exsource": "example",
-          "exstyle": "modern-minimalist"
+    {
+      "id": "hd-musthave-matcher",
+      "title": "Find your tool",
+      "jtbd": "Given the visitor's selected must-haves (free without sign-in, no watermark on free results, credits that never expire, keeps your existing layout, real render times, full mobile use), return the comparison tools that meet every one.",
+      "inputs": [
+        {
+          "id": "mhfreenosignin",
+          "kind": "select",
+          "label": "Free without sign-in",
+          "options": [
+            {
+              "value": "must",
+              "label": "Must have"
+            },
+            {
+              "value": "any",
+              "label": "Not required"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "structure"
-          }
-        ]
-      },
-      {
-        "id": "b2",
-        "given": {
-          "exsource": "own",
-          "exstyle": "japanese-zen"
+        {
+          "id": "mhnowatermark",
+          "kind": "select",
+          "label": "No watermark on free results",
+          "options": [
+            {
+              "value": "must",
+              "label": "Must have"
+            },
+            {
+              "value": "any",
+              "label": "Not required"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "Download"
-          }
-        ],
-        "files": {
-          "exfile": {
-            "name": "house.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-          }
+        {
+          "id": "mhcredits",
+          "kind": "select",
+          "label": "Credits that never expire",
+          "options": [
+            {
+              "value": "must",
+              "label": "Must have"
+            },
+            {
+              "value": "any",
+              "label": "Not required"
+            }
+          ]
+        },
+        {
+          "id": "mhlayout",
+          "kind": "select",
+          "label": "Keeps your existing layout",
+          "options": [
+            {
+              "value": "must",
+              "label": "Must have"
+            },
+            {
+              "value": "any",
+              "label": "Not required"
+            }
+          ]
         }
-      }
+      ],
+      "output": {
+        "label": "Tools that meet every must-have",
+        "description": "A table of comparison tools whose every selected must-have is met; an honest empty row when none meets them all."
+      },
+      "acceptance": [
+        {
+          "id": "c1",
+          "given": {
+            "mhfreenosignin": "must",
+            "mhnowatermark": "must"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "tools",
+                "metAll"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "given": {
+            "mhfreenosignin": "must",
+            "mhnowatermark": "must",
+            "mhcredits": "must",
+            "mhlayout": "must"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Nothing is transmitted."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Given a photo of one interior room and a chosen design style, produce a redesigned image of that same room that keeps its walls, windows and layout, shown beside the original and downloadable.",
+      "Given a photo of a house exterior and a chosen style or improvement, produce a redesigned exterior image that keeps the building's structure and fixed features, shown beside the original and downloadable.",
+      "Given the visitor's selected must-haves (free without sign-in, no watermark on free results, credits that never expire, keeps your existing layout, real render times, full mobile use), return the comparison tools that meet every one."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Same as hd-room-redesign."
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "hd-musthave-matcher",
-    "title": "Find your tool",
-    "jtbd": "Given the visitor's selected must-haves (free without sign-in, no watermark on free results, credits that never expire, keeps your existing layout, real render times, full mobile use), return the comparison tools that meet every one.",
-    "inputs": [
-      {
-        "id": "mhfreenosignin",
-        "kind": "select",
-        "label": "Free without sign-in",
-        "options": [
-          {
-            "value": "must",
-            "label": "Must have"
-          },
-          {
-            "value": "any",
-            "label": "Not required"
-          }
-        ]
-      },
-      {
-        "id": "mhnowatermark",
-        "kind": "select",
-        "label": "No watermark on free results",
-        "options": [
-          {
-            "value": "must",
-            "label": "Must have"
-          },
-          {
-            "value": "any",
-            "label": "Not required"
-          }
-        ]
-      },
-      {
-        "id": "mhcredits",
-        "kind": "select",
-        "label": "Credits that never expire",
-        "options": [
-          {
-            "value": "must",
-            "label": "Must have"
-          },
-          {
-            "value": "any",
-            "label": "Not required"
-          }
-        ]
-      },
-      {
-        "id": "mhlayout",
-        "kind": "select",
-        "label": "Keeps your existing layout",
-        "options": [
-          {
-            "value": "must",
-            "label": "Must have"
-          },
-          {
-            "value": "any",
-            "label": "Not required"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Tools that meet every must-have",
-      "description": "A table of comparison tools whose every selected must-have is met; an honest empty row when none meets them all."
-    },
-    "acceptance": [
-      {
-        "id": "c1",
-        "given": {
-          "mhfreenosignin": "must",
-          "mhnowatermark": "must"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "json-has-fields",
-            "fields": [
-              "tools",
-              "metAll"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "c2",
-        "given": {
-          "mhfreenosignin": "must",
-          "mhnowatermark": "must",
-          "mhcredits": "must",
-          "mhlayout": "must"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Nothing is transmitted."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given a photo of one interior room and a chosen design style, produce a redesigned image of that same room that keeps its walls, windows and layout, shown beside the original and downloadable.","Given a photo of a house exterior and a chosen style or improvement, produce a redesigned exterior image that keeps the building's structure and fixed features, shown beside the original and downloadable.","Given the visitor's selected must-haves (free without sign-in, no watermark on free results, credits that never expire, keeps your existing layout, real render times, full mobile use), return the comparison tools that meet every one."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "c8abbf729c2be37976670c0f54a41de21e1d5e2dbd5b26ef547fa1a03d456d6e",
   "assetPlan": [
-  {
-    "path": "/images/room-variant-bedroom.png",
-    "subject": "A bright pale-blue bedroom used as the example room the no-upload demo renders from",
-    "purpose": "",
-    "alt": "A bright bedroom with a white wrought-iron bed and pale blue bedding",
-    "source": "https://images.pexels.com/photos/8092163/pexels-photo-8092163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/decor-in-bedroom-8092163/",
-    "license": "pexels-license",
-    "attribution": "Max Vakhtbovych via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/before-after/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Cut as the left half of a before/after wipe pair, saturated down and rounded to the site's 12px figure radius, caption in dim brass-grey beneath",
-    "caption": "One of the sample rooms the example demo renders from."
-  },
-  {
-    "path": "/images/styles-scandi-room.png",
-    "subject": "A Scandinavian-style living room with white brick wall, grey sofa and monstera",
-    "purpose": "",
-    "alt": "A bright Scandinavian living room with white brick wall, grey sofa and a monstera plant",
-    "source": "https://images.pexels.com/photos/7836571/pexels-photo-7836571.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/interior-of-a-living-room-7836571/",
-    "license": "pexels-license",
-    "attribution": "Stanislav Kondratiev via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/styles/",
-    "sectionId": "style-index",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set at the style-index column's width beside the preset cards, dimmed to the ground, one-line caption",
-    "caption": "The Scandinavian preset in a living room: pale wood, white walls, one plant."
-  },
-  {
-    "path": "/images/good-photo-phone.png",
-    "subject": "Two hands framing a bright dining area with a smartphone camera",
-    "purpose": "",
-    "alt": "Two hands holding a smartphone horizontally, framing a bright dining area with plants",
-    "source": "https://images.pexels.com/photos/6912832/pexels-photo-6912832.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-taking-photo-of-potted-plants-on-smartphone-6912832/",
-    "license": "pexels-license",
-    "attribution": "Teona Swift via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "photo-tips",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small 4:3 figure under the photo-tips prose, dimmed, one-line caption",
-    "caption": "Stand back, hold level, let the light in: the photo the render works from."
-  },
-  {
-    "path": "/images/exterior-house.png",
-    "subject": "A red-brick two-storey suburban house, the example exterior the demo renders from",
-    "purpose": "",
-    "alt": "Exterior of a two-storey red brick suburban house with dark shingled roof and gabled dormers",
-    "source": "https://images.pexels.com/photos/26595553/pexels-photo-26595553.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/modern-mansion-facade-26595553/",
-    "license": "pexels-license",
-    "attribution": "Wolf Art via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/exterior-design/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Wide 4:3 figure under the exterior how-it-works steps, dimmed to the ground",
-    "caption": "The example house: roofline, windows and footprint stay where they are."
-  },
-  {
-    "path": "/images/who-its-for-photo.png",
-    "subject": "A woman unpacking moving boxes in a half-furnished room",
-    "purpose": "",
-    "alt": "A woman in a white shirt sits unpacking a box in a room with stacked moving boxes",
-    "source": "https://images.pexels.com/photos/4554351/pexels-photo-4554351.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-in-white-v-neck-t-shirt-sitting-on-gray-sofa-4554351/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "who-it-is-for",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small 4:3 figure beside the who-it-is-for prose, dimmed, one-line caption",
-    "caption": "New place, no budget for a designer yet — the moment this tool is for."
-  },
-  {
-    "path": "/images/account-saved-corner.png",
-    "subject": "A dim warm interior corner with a plaid wingback chair and coffee on a rustic table",
-    "purpose": "",
-    "alt": "A dim warm interior with a plaid wingback armchair and a coffee cup on a rustic wooden table",
-    "source": "https://images.pexels.com/photos/16092389/pexels-photo-16092389.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/cozy-interior-design-of-cafe-16092389/",
-    "license": "pexels-license",
-    "attribution": "hello aesthe via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "who-it-is-for",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Paired beside the who-its-for figure as a two-figure row, both dimmed toward the brown ground",
-    "caption": "The evening-room mood the render is viewed in."
-  },
-  {
-    "path": "/images/entities/price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/credits.svg",
-    "subject": "Credits",
-    "purpose": "",
-    "alt": "Credits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "credits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/runs-where.svg",
-    "subject": "Where the render runs",
-    "purpose": "",
-    "alt": "Where the render runs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "runs-where",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/signin.svg",
-    "subject": "Sign-in",
-    "purpose": "",
-    "alt": "Sign-in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "signin",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/watermark.svg",
-    "subject": "Watermark on the result",
-    "purpose": "",
-    "alt": "Watermark on the result",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "watermark",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/expiry.svg",
-    "subject": "Credits expire",
-    "purpose": "",
-    "alt": "Credits expire",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "expiry",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/best-for.svg",
-    "subject": "Best for",
-    "purpose": "",
-    "alt": "Best for",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "best-for",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-minimalist.svg",
-    "subject": "Minimalist",
-    "purpose": "",
-    "alt": "Minimalist",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-minimalist",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-scandinavian.svg",
-    "subject": "Scandinavian",
-    "purpose": "",
-    "alt": "Scandinavian",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-scandinavian",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-japandi.svg",
-    "subject": "Japandi",
-    "purpose": "",
-    "alt": "Japandi",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-japandi",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-farmhouse.svg",
-    "subject": "Modern farmhouse",
-    "purpose": "",
-    "alt": "Modern farmhouse",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-farmhouse",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-industrial.svg",
-    "subject": "Industrial",
-    "purpose": "",
-    "alt": "Industrial",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-industrial",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-midcentury.svg",
-    "subject": "Mid-century modern",
-    "purpose": "",
-    "alt": "Mid-century modern",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-midcentury",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-bohemian.svg",
-    "subject": "Bohemian",
-    "purpose": "",
-    "alt": "Bohemian",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-bohemian",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-coastal.svg",
-    "subject": "Coastal",
-    "purpose": "",
-    "alt": "Coastal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-coastal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-luxury.svg",
-    "subject": "Luxury contemporary",
-    "purpose": "",
-    "alt": "Luxury contemporary",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-luxury",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/style-rustic.svg",
-    "subject": "Warm rustic",
-    "purpose": "",
-    "alt": "Warm rustic",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "style-rustic",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pair-keeps-structure.svg",
-    "subject": "Walls, windows and layout",
-    "purpose": "",
-    "alt": "Walls, windows and layout",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pair-keeps-structure",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pair-changes-style.svg",
-    "subject": "Colours, materials and furniture feel",
-    "purpose": "",
-    "alt": "Colours, materials and furniture feel",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pair-changes-style",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pair-shows-original.svg",
-    "subject": "Original photo",
-    "purpose": "",
-    "alt": "Original photo",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pair-shows-original",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/homedesignal.svg",
-    "subject": "Homedesignal Com",
-    "purpose": "",
-    "alt": "Homedesignal Com",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "homedesignal",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/home-design-ai.svg",
-    "subject": "Home Design AI",
-    "purpose": "",
-    "alt": "Home Design AI",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "home-design-ai",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/interior-ai.svg",
-    "subject": "Interior AI",
-    "purpose": "",
-    "alt": "Interior AI",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "interior-ai",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/homedesignsai.svg",
-    "subject": "HomeDesignsAI",
-    "purpose": "",
-    "alt": "HomeDesignsAI",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "homedesignsai",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/room-variant-bedroom.png",
+      "subject": "A bright pale-blue bedroom used as the example room the no-upload demo renders from",
+      "purpose": "",
+      "alt": "A bright bedroom with a white wrought-iron bed and pale blue bedding",
+      "source": "https://images.pexels.com/photos/8092163/pexels-photo-8092163.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/decor-in-bedroom-8092163/",
+      "license": "pexels-license",
+      "attribution": "Max Vakhtbovych via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/before-after/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Cut as the left half of a before/after wipe pair, saturated down and rounded to the site's 12px figure radius, caption in dim brass-grey beneath",
+      "caption": "One of the sample rooms the example demo renders from."
+    },
+    {
+      "path": "/images/styles-scandi-room.png",
+      "subject": "A Scandinavian-style living room with white brick wall, grey sofa and monstera",
+      "purpose": "",
+      "alt": "A bright Scandinavian living room with white brick wall, grey sofa and a monstera plant",
+      "source": "https://images.pexels.com/photos/7836571/pexels-photo-7836571.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/interior-of-a-living-room-7836571/",
+      "license": "pexels-license",
+      "attribution": "Stanislav Kondratiev via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/styles/",
+      "sectionId": "style-index",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set at the style-index column's width beside the preset cards, dimmed to the ground, one-line caption",
+      "caption": "The Scandinavian preset in a living room: pale wood, white walls, one plant."
+    },
+    {
+      "path": "/images/good-photo-phone.png",
+      "subject": "Two hands framing a bright dining area with a smartphone camera",
+      "purpose": "",
+      "alt": "Two hands holding a smartphone horizontally, framing a bright dining area with plants",
+      "source": "https://images.pexels.com/photos/6912832/pexels-photo-6912832.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-taking-photo-of-potted-plants-on-smartphone-6912832/",
+      "license": "pexels-license",
+      "attribution": "Teona Swift via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "photo-tips",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small 4:3 figure under the photo-tips prose, dimmed, one-line caption",
+      "caption": "Stand back, hold level, let the light in: the photo the render works from."
+    },
+    {
+      "path": "/images/exterior-house.png",
+      "subject": "A red-brick two-storey suburban house, the example exterior the demo renders from",
+      "purpose": "",
+      "alt": "Exterior of a two-storey red brick suburban house with dark shingled roof and gabled dormers",
+      "source": "https://images.pexels.com/photos/26595553/pexels-photo-26595553.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/modern-mansion-facade-26595553/",
+      "license": "pexels-license",
+      "attribution": "Wolf Art via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/exterior-design/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide 4:3 figure under the exterior how-it-works steps, dimmed to the ground",
+      "caption": "The example house: roofline, windows and footprint stay where they are."
+    },
+    {
+      "path": "/images/who-its-for-photo.png",
+      "subject": "A woman unpacking moving boxes in a half-furnished room",
+      "purpose": "",
+      "alt": "A woman in a white shirt sits unpacking a box in a room with stacked moving boxes",
+      "source": "https://images.pexels.com/photos/4554351/pexels-photo-4554351.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-in-white-v-neck-t-shirt-sitting-on-gray-sofa-4554351/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "who-it-is-for",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small 4:3 figure beside the who-it-is-for prose, dimmed, one-line caption",
+      "caption": "New place, no budget for a designer yet — the moment this tool is for."
+    },
+    {
+      "path": "/images/account-saved-corner.png",
+      "subject": "A dim warm interior corner with a plaid wingback chair and coffee on a rustic table",
+      "purpose": "",
+      "alt": "A dim warm interior with a plaid wingback armchair and a coffee cup on a rustic wooden table",
+      "source": "https://images.pexels.com/photos/16092389/pexels-photo-16092389.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/cozy-interior-design-of-cafe-16092389/",
+      "license": "pexels-license",
+      "attribution": "hello aesthe via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "who-it-is-for",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Paired beside the who-its-for figure as a two-figure row, both dimmed toward the brown ground",
+      "caption": "The evening-room mood the render is viewed in."
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/credits.svg",
+      "subject": "Credits",
+      "purpose": "",
+      "alt": "Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "credits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/runs-where.svg",
+      "subject": "Where the render runs",
+      "purpose": "",
+      "alt": "Where the render runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "runs-where",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/signin.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "signin",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/watermark.svg",
+      "subject": "Watermark on the result",
+      "purpose": "",
+      "alt": "Watermark on the result",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "watermark",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/expiry.svg",
+      "subject": "Credits expire",
+      "purpose": "",
+      "alt": "Credits expire",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "expiry",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/best-for.svg",
+      "subject": "Best for",
+      "purpose": "",
+      "alt": "Best for",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "best-for",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-minimalist.svg",
+      "subject": "Minimalist",
+      "purpose": "",
+      "alt": "Minimalist",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-minimalist",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-scandinavian.svg",
+      "subject": "Scandinavian",
+      "purpose": "",
+      "alt": "Scandinavian",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-scandinavian",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-japandi.svg",
+      "subject": "Japandi",
+      "purpose": "",
+      "alt": "Japandi",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-japandi",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-farmhouse.svg",
+      "subject": "Modern farmhouse",
+      "purpose": "",
+      "alt": "Modern farmhouse",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-farmhouse",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-industrial.svg",
+      "subject": "Industrial",
+      "purpose": "",
+      "alt": "Industrial",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-industrial",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-midcentury.svg",
+      "subject": "Mid-century modern",
+      "purpose": "",
+      "alt": "Mid-century modern",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-midcentury",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-bohemian.svg",
+      "subject": "Bohemian",
+      "purpose": "",
+      "alt": "Bohemian",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-bohemian",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-coastal.svg",
+      "subject": "Coastal",
+      "purpose": "",
+      "alt": "Coastal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-coastal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-luxury.svg",
+      "subject": "Luxury contemporary",
+      "purpose": "",
+      "alt": "Luxury contemporary",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-luxury",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/style-rustic.svg",
+      "subject": "Warm rustic",
+      "purpose": "",
+      "alt": "Warm rustic",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "style-rustic",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pair-keeps-structure.svg",
+      "subject": "Walls, windows and layout",
+      "purpose": "",
+      "alt": "Walls, windows and layout",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pair-keeps-structure",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pair-changes-style.svg",
+      "subject": "Colours, materials and furniture feel",
+      "purpose": "",
+      "alt": "Colours, materials and furniture feel",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pair-changes-style",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pair-shows-original.svg",
+      "subject": "Original photo",
+      "purpose": "",
+      "alt": "Original photo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pair-shows-original",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/homedesignal.svg",
+      "subject": "Homedesignal Com",
+      "purpose": "",
+      "alt": "Homedesignal Com",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "homedesignal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/home-design-ai.svg",
+      "subject": "Home Design AI",
+      "purpose": "",
+      "alt": "Home Design AI",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "home-design-ai",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/interior-ai.svg",
+      "subject": "Interior AI",
+      "purpose": "",
+      "alt": "Interior AI",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "interior-ai",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/homedesignsai.svg",
+      "subject": "HomeDesignsAI",
+      "purpose": "",
+      "alt": "HomeDesignsAI",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "homedesignsai",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{\n  --background:#241A12;\n  --surface:#332619;\n  --surface-alt:#3E2F20;\n  --text:#F1E8DC;\n  --text-dim:#C9BBA8;\n  --accent:#E3A857;\n  --on-accent:#241A12;\n  --line:#4A3A29;\n  --error:#E07B5A;\n  --radius:14px;\n  --radius-control:8px;\n}\nhtml{background:var(--background);color:var(--text);}\nbody{font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.65;}\nh1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}\na{color:var(--accent);}\n::selection{background:var(--accent);color:var(--on-accent);}\n\n \n.ss-primary{min-height:48px;padding:0 24px;border-radius:var(--radius-control);\n  background:var(--accent);color:var(--on-accent);font-weight:600;border:none;cursor:pointer;\n  transition:background-color .15s ease;}\n.ss-primary:hover{background:#D1973F;}\n.ss-primary:active{background:#B9852F;}\n.ss-primary:focus-visible{outline:2px solid #F1E8DC;outline-offset:2px;}\n.ss-primary[aria-disabled=\"true\"]{background:#8A6A3C;cursor:not-allowed;}\n.ss-primary[aria-disabled=\"true\"]:hover{background:#8A6A3C;}\n\n \n.ss-secondary{min-height:48px;padding:0 24px;border-radius:var(--radius-control);\n  background:transparent;color:var(--text);border:1.5px solid var(--text-dim);cursor:pointer;\n  transition:color .15s ease,border-color .15s ease,background-color .15s ease;}\n.ss-secondary:hover{color:var(--accent);border-color:var(--accent);}\n.ss-secondary:active{background:var(--surface-alt);}\n.ss-secondary:focus-visible{outline:2px solid #F1E8DC;outline-offset:2px;}\n.ss-secondary[aria-disabled=\"true\"]{color:#8A7A66;border-color:#8A7A66;cursor:not-allowed;}\n\n \n.ss-quiet{color:var(--accent);text-decoration:underline;text-underline-offset:3px;\n  min-height:24px;display:inline-block;}\n.ss-quiet:hover{text-decoration-thickness:2px;}\n.ss-quiet:focus-visible{outline:2px solid #F1E8DC;outline-offset:2px;}\n\n \n.ss-drop{min-height:120px;border:2px dashed var(--text-dim);border-radius:calc(var(--radius) - 6px);\n  background:var(--surface-alt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;\n  transition:border-color .15s ease,background-color .15s ease;}\n.ss-drop.is-dragover{border-style:solid;border-color:var(--accent);background:#4A3A29;}\n.ss-drop:focus-visible{outline:2px solid #F1E8DC;outline-offset:2px;}\n\n \n.ss-input{min-height:48px;padding:0 14px;border-radius:var(--radius-control);\n  background:var(--surface-alt);color:var(--text);font:inherit;\n  border:1.5px solid var(--text-dim);transition:border-color .15s ease;}\n.ss-input:hover{border-color:#E0D4C2;}\n.ss-input:focus-visible{outline:none;border-color:var(--accent);}\n.ss-input[aria-invalid=\"true\"]{border-color:var(--error);}\n\n \n.ss-select{min-height:48px;padding:0 40px 0 14px;border-radius:var(--radius-control);\n  background:var(--surface-alt);color:var(--text);font:inherit;appearance:none;\n  border:1.5px solid var(--text-dim);transition:border-color .15s ease;}\n.ss-select:hover{border-color:#E0D4C2;}\n.ss-select:focus-visible{outline:none;border-color:var(--accent);}\n.ss-select-wrap{position:relative;display:inline-flex;}\n.ss-select-wrap::after{content:\"\";position:absolute;right:16px;top:50%;width:8px;height:8px;\n  border-right:2px solid var(--text-dim);border-bottom:2px solid var(--text-dim);\n  transform:translateY(-70%) rotate(45deg);pointer-events:none;}\n\n \n.ss-slider{appearance:none;width:100%;height:6px;border-radius:3px;background:var(--line);}\n.ss-slider::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;\n  background:var(--accent);border:2px solid var(--background);cursor:pointer;}\n.ss-slider:focus-visible{outline:2px solid #F1E8DC;outline-offset:2px;}\n\n \n.ss-tool{background:var(--surface);border-radius:var(--radius);}\n.ss-tool-part{background:var(--surface-alt);border-radius:calc(var(--radius) - 6px);}\n\n \n.wipe{position:relative;overflow:hidden;border-radius:calc(var(--radius) - 6px);}\n.wipe-handle{width:44px;height:44px;}\n\n \nfigure img{border-radius:12px;filter:saturate(.85) brightness(.92);}\nfigcaption{color:var(--text-dim);font-size:14px;}\n\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "hd-room-redesign",
-    "hd-exterior-redesign",
-    "hd-musthave-matcher"
+    "executableCapabilityIds": [
+      "hd-room-redesign",
+      "hd-exterior-redesign",
+      "hd-musthave-matcher"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"],
   "ogImage": "/images/account-saved-corner.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Use the tool",
-    "links": [
-      {
-        "label": "AI Home Design",
-        "href": "/"
-      },
-      {
-        "label": "Redesign a Room",
-        "href": "/redesign-room/"
-      },
-      {
-        "label": "Exterior Design",
-        "href": "/exterior-design/"
-      },
-      {
-        "label": "Design Styles",
-        "href": "/styles/"
-      },
-      {
-        "label": "Before & After",
-        "href": "/before-after/"
-      }
-    ]
-  },
-  {
-    "title": "Compare & pricing",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Comparison",
-        "href": "/compare/home-design-ai/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Use the tool",
+      "links": [
+        {
+          "label": "AI Home Design",
+          "href": "/"
+        },
+        {
+          "label": "Redesign a Room",
+          "href": "/redesign-room/"
+        },
+        {
+          "label": "Exterior Design",
+          "href": "/exterior-design/"
+        },
+        {
+          "label": "Design Styles",
+          "href": "/styles/"
+        },
+        {
+          "label": "Before & After",
+          "href": "/before-after/"
+        }
+      ]
+    },
+    {
+      "title": "Compare & pricing",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Comparison",
+          "href": "/compare/home-design-ai/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Homedesignal Com is an independent site and is not affiliated with Home Design AI, HomeDesignsAI or AI HomeDesign. Renders are visual ideas, not construction plans. Photos uploaded for a paid cloud render are deleted within 24 hours.",
+  "qualityData": {
+    "cloudUploads": true,
+    "retentionDays": 1
   }
-],
-  "footerNote": "Homedesignal Com is an independent site and is not affiliated with Home Design AI, HomeDesignsAI or AI HomeDesign. Renders are visual ideas, not construction plans. Photos uploaded for a paid cloud render are deleted within 24 hours."
 }
