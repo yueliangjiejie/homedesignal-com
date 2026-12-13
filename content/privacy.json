@@ -1,67 +1,60 @@
 {
-  "title": "Privacy Policy — Homedesignal Com",
-  "description": "Privacy Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy | Homedesignal Com",
+  "description": "How Homedesignal Com handles your photos: the free AI room design tool runs on your device and your photo is never uploaded. Cloud renders are stated plainly.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Homedesignal Com. Practices change only after this page is updated.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) — used to do the job the visitor asked for, kept only for the request and not kept after it unless the visitor saves it; it is processed by the visitor's own browser, or by the OpenAI API for the paid tools that run on a server. Account email — given at sign-in, used for sign-in, purchases and the receipts and notices that go with them, kept while the account is open and deleted on request; processed by the site's sign-in provider. Payment details — used to take payment; held by the payment provider, never by this site."
+      "id": "what-this-covers",
+      "title": "What this policy covers",
+      "body": "Homedesignal Com is an independent site that redesigns photos of rooms and house exteriors with AI. This policy explains what happens to the photo you send and the files you download, in plain words."
     },
     {
       "id": "free-lane",
-      "title": "Free previews stay on your device",
-      "body": "The free preview runs in your browser on your own device. The photo you open in it is processed there and is never uploaded to us: we never see it, store it, or train anything on it."
+      "title": "Free renders stay on your device",
+      "body": "The free AI room design tool and the free exterior redesign both run in your browser. Your photo is processed on your own device and is never uploaded to us or anyone else. Free results carry no watermark, and we have no copy of them."
+    },
+    {
+      "id": "cloud-lane",
+      "title": "Paid cloud renders",
+      "body": "When you buy a paid plan, you can also render with a stronger cloud model. That lane needs a server, so it works differently: the photo you submit is sent to our server, forwarded to the model provider to produce your render, and is not used to train any model. Once your render is finished and delivered, we keep the submitted photo only as long as needed to operate the service and to debug errors you report."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and payment",
+      "body": "You can use the free tool without signing in and without giving us a name or email. If you buy a plan, our payment processor handles the transaction; we receive the billing details needed to keep your purchase working, such as your email address and subscription status. We do not receive or store your card number."
+    },
+    {
+      "id": "analytics-cookies",
+      "title": "Cookies and analytics",
+      "body": "We use a small number of cookies to keep the site working and to count page visits. Details of each cookie and how to refuse them are on our [Cookie Policy](/cookies/)."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices and requests",
+      "body": "You can ask us what we hold about you, ask for a copy, or ask us to delete it. Write to us through the form on the [contact page](/contact/) and tell us which email you paid with, if you did. We answer every deletion request."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If this policy changes, the new version appears on this page with a new date. If a change affects how your photos are handled, we say so clearly at the point it happens instead of only here."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file follows the cloud switch beside the upload control.",
-      "items": [
-        {
-          "title": "On by default",
-          "body": "The switch beside the upload control is on by default: while it is on, a file is kept for at most 1 day, used only to test and improve this tool's quality, and shared with no one else."
-        },
-        {
-          "title": "Deleted automatically",
-          "body": "While the switch is on, the file is deleted after at most 1 day, and the deletion is checked; with the switch off, the file is deleted as soon as the job finishes."
-        },
-        {
-          "title": "On-device uploads nothing",
-          "body": "Processing that runs on your device uploads no file."
-        },
-        {
-          "title": "Only an anonymous summary is recorded",
-          "body": "The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-        }
-      ]
-    },
-    {
-      "id": "cloud-lane",
-      "title": "Cloud renders send your photo to our server",
-      "body": "A cloud render is different work: your photo is sent to our server so a stronger cloud model can produce the high-resolution redesign you asked for. We use your photo to produce that render and to operate the service; we do not sell your photos or your personal data."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Purchases are handled by our payment processor. We receive the purchase record needed to give you the plan you bought and to support you; we never see your full card details."
-    },
-    {
-      "id": "contact-and-rights",
-      "title": "Your choices",
-      "body": "You can ask us what data we hold about you, ask for a correction, or ask for deletion of your account and purchase records. Write through the [contact form](/contact/) and say which email address the purchase was made with, so we can find the records. Questions about this policy go to the same form."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 1 day, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-12-12",
+    "url": "https://homedesignal.com/privacy/",
     "publisher": {
       "@type": "Organization",
-      "name": "Homedesignal Com"
+      "name": "Homedesignal Com",
+      "url": "https://homedesignal.com/"
     }
   }
 }

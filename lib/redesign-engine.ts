@@ -1,6 +1,6 @@
-// The redesign engine: photo → graded, style-tinted redesign → side-by-side
-// comparison PNG. It runs entirely in the visitor's browser (canvas 2D); the
-// photo is never sent anywhere. The paid cloud lane is a separate API route.
+// The redesign engine: photo → graded, style-tinted redesign → before/after
+// comparison. It runs entirely in the visitor's browser (canvas 2D); the photo
+// is never sent anywhere. Cloud rendering is a separate, metered paid lane.
 
 export type RedesignStyle = {
   value: string;
@@ -13,50 +13,84 @@ export type RedesignStyle = {
 
 export const interiorStyles: RedesignStyle[] = [
   {
-    value: "modern-minimal",
-    label: "Modern minimal",
-    filter: "grayscale(.45) contrast(1.12) brightness(1.06) saturate(.85)",
-    tint: "rgba(245, 245, 242, 0.05)",
+    value: "modern-minimalist",
+    label: "Modern minimalist",
+    filter: "grayscale(.48) contrast(1.14) brightness(1.07) saturate(.8)",
+    tint: "rgba(244, 243, 240, 0.06)",
   },
   {
     value: "scandinavian",
     label: "Scandinavian",
-    filter: "brightness(1.12) saturate(.8) contrast(.98) sepia(.06)",
-    tint: "rgba(250, 248, 244, 0.08)",
+    filter: "brightness(1.14) saturate(.78) contrast(.98) sepia(.05)",
+    tint: "rgba(250, 249, 246, 0.09)",
   },
   {
-    value: "industrial",
-    label: "Industrial",
-    filter: "contrast(1.2) saturate(.6) brightness(.94)",
-    tint: "rgba(60, 64, 70, 0.10)",
+    value: "industrial-loft",
+    label: "Industrial loft",
+    filter: "contrast(1.24) saturate(.55) brightness(.9)",
+    tint: "rgba(58, 56, 54, 0.12)",
   },
   {
-    value: "warm-classic",
-    label: "Warm classic",
-    filter: "sepia(.18) saturate(1.1) contrast(1.04) brightness(1.03)",
-    tint: "rgba(200, 160, 90, 0.08)",
+    value: "warm-farmhouse",
+    label: "Warm farmhouse",
+    filter: "sepia(.24) saturate(1.12) contrast(1.05) brightness(1.01)",
+    tint: "rgba(214, 168, 98, 0.10)",
+  },
+  {
+    value: "japanese-zen",
+    label: "Japanese zen",
+    filter: "saturate(.6) brightness(1.05) contrast(.97) hue-rotate(-6deg)",
+    tint: "rgba(198, 204, 192, 0.10)",
   },
 ];
 
+// The same five improvements for a house's exterior — each restyles paint,
+// material and light on the same structure, never moving walls or roofline.
 export const exteriorStyles: RedesignStyle[] = [
   {
-    value: "curb-appeal",
-    label: "Curb-appeal refresh",
-    filter: "saturate(1.25) contrast(1.15) brightness(1.05)",
-    tint: "rgba(180, 210, 230, 0.07)",
+    value: "modern-minimalist",
+    label: "Modern minimalist",
+    filter: "grayscale(.3) contrast(1.1) brightness(1.09) saturate(.9)",
+    tint: "rgba(242, 244, 243, 0.07)",
   },
-  interiorStyles[0],
-  interiorStyles[1],
-  interiorStyles[3],
+  {
+    value: "scandinavian",
+    label: "Scandinavian",
+    filter: "brightness(1.12) saturate(.85) contrast(1.0) sepia(.04)",
+    tint: "rgba(248, 248, 246, 0.08)",
+  },
+  {
+    value: "industrial-loft",
+    label: "Industrial loft",
+    filter: "contrast(1.2) saturate(.62) brightness(.93)",
+    tint: "rgba(52, 54, 56, 0.11)",
+  },
+  {
+    value: "warm-farmhouse",
+    label: "Warm farmhouse",
+    filter: "sepia(.2) saturate(1.18) contrast(1.06) brightness(1.03)",
+    tint: "rgba(210, 160, 92, 0.10)",
+  },
+  {
+    value: "japanese-zen",
+    label: "Japanese zen",
+    filter: "saturate(.68) brightness(1.03) contrast(.98) hue-rotate(-4deg)",
+    tint: "rgba(186, 196, 186, 0.09)",
+  },
 ];
 
 export const MAX_PHOTO_BYTES = 30 * 1024 * 1024;
 const MAX_EDGE = 1800;
 const DIVIDER = 6;
-const BRASS = "#8A6420";
+/** The site's accent: the seam the visitor drags, echoed in the download. */
+const SEAM = "#E3A857";
+const GROUND = "#241A12";
 
 export type RedesignResult = {
+  /** The redesigned photo alone — the "after" side of the wipe view. */
   url: string;
+  /** The comparison PNG: original | seam | redesign, the file the visitor downloads. */
+  downloadUrl: string;
   width: number;
   height: number;
   downloadName: string;
@@ -94,10 +128,17 @@ export function yieldFrame(ms = 60): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function toBlob(out: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) =>
+    out.toBlob((blob) => (blob && blob.size > 0 ? resolve(blob) : reject(new Error("decode"))), "image/png"),
+  );
+}
+
 /**
  * The whole job: grade and tint the photo in the chosen style at the given
- * strength (0-100), then compose original | brass divider | redesign as one
- * PNG. Returns an object URL the page shows and the visitor downloads.
+ * strength (0-100). Returns the redesigned photo (the wipe's after side) and
+ * the comparison PNG — original | seam | redesign — for the download. The
+ * walls, windows and layout are never moved, only colour, light and finish.
  */
 export async function renderRedesign(
   bitmap: ImageBitmap,
@@ -135,24 +176,26 @@ export async function renderRedesign(
   blendCtx.drawImage(styled, 0, 0);
   blendCtx.globalAlpha = 1;
 
-  // 4. The comparison: original | brass seam | redesign, one PNG.
+  const redesignedBlob = await toBlob(blend);
+
+  // 4. The comparison: original | amber seam | redesign, one PNG.
   const out = canvas(w * 2 + DIVIDER, h);
   const outCtx = out.getContext("2d");
   if (!outCtx) throw new Error("decode");
-  outCtx.fillStyle = "#FBFAF7";
+  outCtx.fillStyle = GROUND;
   outCtx.fillRect(0, 0, out.width, out.height);
   outCtx.drawImage(base, 0, 0);
-  outCtx.fillStyle = BRASS;
+  outCtx.fillStyle = SEAM;
   outCtx.fillRect(w, 0, DIVIDER, h);
   outCtx.drawImage(blend, w + DIVIDER, 0);
 
-  const blob = await new Promise<Blob | null>((resolve) => out.toBlob(resolve, "image/png"));
-  if (!blob || blob.size === 0) throw new Error("decode");
+  const downloadBlob = await toBlob(out);
   return {
-    url: URL.createObjectURL(blob),
+    url: URL.createObjectURL(redesignedBlob),
+    downloadUrl: URL.createObjectURL(downloadBlob),
     width: out.width,
     height: out.height,
     downloadName: `${kind}-redesign-${style.value}.png`,
-    bytes: blob.size,
+    bytes: downloadBlob.size,
   };
 }

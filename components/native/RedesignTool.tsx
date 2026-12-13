@@ -1,272 +1,368 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  loadPhoto,
+  renderRedesign,
+  yieldFrame,
+  type RedesignResult,
+  type RedesignStyle,
+} from "@/lib/redesign-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { loadPhoto, renderRedesign, yieldFrame, type RedesignResult, type RedesignStyle } from "@/lib/redesign-engine";
-import { OfferCard, offerIsShowable } from "@/components/Paywall";
+import { OfferCard } from "@/components/Paywall";
 import type { PaywallOffer } from "@/components/Paywall";
-import { track } from "@/lib/shipsite-events";
 
-/**
- * The redesign tool: one photo in, one style, one strength, one comparison
- * out — all in the browser. The loop (choose → restyle → compare → download
- * → start over) stays inside this one card on every width.
- */
-
-type Phase = "empty" | "ready" | "working" | "done";
+export type ToolKind = "interior" | "exterior";
 
 export type RedesignToolProps = {
-  toolId: "interior" | "exterior";
-  styles: RedesignStyle[];
+  /** interior = hd-room-redesign (rooms), exterior = hd-exterior-redesign (houses). */
+  kind: ToolKind;
+  styles: readonly RedesignStyle[];
   strings: UiStrings;
   offer: PaywallOffer | null;
-  /** The anchor id the nav's action and the page's closing line scroll to. */
-  toolAnchorId?: string;
 };
 
-export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId = "tool" }: RedesignToolProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [phase, setPhase] = useState<Phase>("empty");
+type ToolError = { code: string; text: string };
+
+/** The example photos ship with the site: a real bedroom, a real house. */
+const EXAMPLE: Record<ToolKind, { src: string; name: string }> = {
+  interior: { src: "/images/room-variant-bedroom.png", name: "example-bedroom.png" },
+  exterior: { src: "/images/exterior-house.png", name: "example-house.png" },
+};
+
+const DEFAULT_STYLE: Record<ToolKind, string> = {
+  interior: "scandinavian",
+  exterior: "modern-minimalist",
+};
+
+export function RedesignTool({ kind, styles, strings: t, offer }: RedesignToolProps) {
+  const prefix = kind === "exterior" ? "ex" : "hd";
+  const sourceId = `${prefix}source`;
+  const fileId = `${prefix}file`;
+  const styleId = `${prefix}style`;
+  const intId = `${prefix}int`;
+
+  const [source, setSource] = useState<"own" | "example">("example");
   const [file, setFile] = useState<File | null>(null);
-  const [thumb, setThumb] = useState<string | null>(null);
-  const [style, setStyle] = useState(styles[0]?.value ?? "");
-  const [strength, setStrength] = useState(50);
-  const [progress, setProgress] = useState(0);
+  const [thumbUrl, setThumbUrl] = useState<string | null>(null);
+  const [styleValue, setStyleValue] = useState<string>(() =>
+    styles.some((s) => s.value === DEFAULT_STYLE[kind]) ? DEFAULT_STYLE[kind] : styles[0].value,
+  );
+  const [strengthText, setStrengthText] = useState("60");
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(8);
   const [stage, setStage] = useState("");
-  const [error, setError] = useState("");
-  const [result, setResult] = useState<RedesignResult | null>(null);
-  const [originalUrl, setOriginalUrl] = useState<string | null>(null);
-  const [seam, setSeam] = useState(50);
-  const [dragOver, setDragOver] = useState(false);
+  const [error, setError] = useState<ToolError | null>(null);
   const [prompt, setPrompt] = useState("");
+  const [result, setResult] = useState<RedesignResult | null>(null);
+  const [inputUrl, setInputUrl] = useState<string | null>(null);
+  const [seam, setSeam] = useState(50);
 
-  const photoLabel = toolId === "exterior" ? t.photoLabelExterior : t.photoLabel;
-  const activeStyle = useMemo(() => styles.find((s) => s.value === style) ?? styles[0], [style, styles]);
-  const busy = phase === "working";
+  const fileRef = useRef<HTMLInputElement>(null);
+  const exampleRef = useRef<File | null>(null);
+  const urlsRef = useRef<string[]>([]);
+  const resultRef = useRef<HTMLDivElement>(null);
 
-  // A style preset link (/redesign-room/?style=<preset>) opens the tool with
-  // that style already picked, so one click lands the visitor on their style.
+  const activeStyle: RedesignStyle = styles.find((s) => s.value === styleValue) ?? styles[0];
+  const ready = source === "example" || file !== null;
+
+  // The styles pages deep-link with ?style=<value>.
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("style");
-    if (wanted && styles.some((s) => s.value === wanted)) setStyle(wanted);
+    if (wanted && styles.some((s) => s.value === wanted)) setStyleValue(wanted);
   }, [styles]);
 
-  const accept = useCallback(
-    (picked: File | undefined) => {
-      if (!picked) return;
-      setError("");
-      setPrompt("");
-      setFile(picked);
-      setThumb(URL.createObjectURL(picked));
-      setPhase("ready");
+  useEffect(
+    () => () => {
+      urlsRef.current.forEach((u) => URL.revokeObjectURL(u));
+      urlsRef.current = [];
     },
     [],
   );
 
-  const startOver = useCallback(() => {
-    if (result) URL.revokeObjectURL(result.url);
-    if (thumb) URL.revokeObjectURL(thumb);
-    setFile(null);
-    setThumb(null);
-    setResult(null);
-    setOriginalUrl(null);
-    setError("");
+  const keepUrl = useCallback((url: string) => {
+    urlsRef.current.push(url);
+    return url;
+  }, []);
+
+  function pickFile(next: File | null) {
+    if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+    setFile(next);
+    setThumbUrl(next ? URL.createObjectURL(next) : null);
     setPrompt("");
-    setProgress(0);
-    setPhase("empty");
-    inputRef.current?.focus();
-  }, [result, thumb]);
+    setError(null);
+  }
+
+  function mapError(err: unknown): ToolError {
+    const code = err instanceof Error ? err.message : "";
+    if (code === "too-large") return { code: "too-large", text: t.errorTooLarge };
+    if (code === "decode") return { code: "decode", text: t.errorDecode };
+    if (code === "example") return { code: "example", text: t.errorExample };
+    return { code: "render", text: t.errorRender };
+  }
 
   const run = useCallback(async () => {
     if (busy) return;
-    if (!file) {
-      // The tool answers a run without its input with guidance, not a failure:
-      // this is the response the tool spec's no-photo case expects as output.
-      setPrompt(toolId === "exterior" ? t.photoMissingExterior : t.photoMissing);
-      inputRef.current?.focus();
+    if (!ready) {
+      // The press still answers: it points at the control the tool waits for.
+      setPrompt(kind === "exterior" ? t.photoMissingExterior : t.photoMissing);
+      setError(null);
+      if (source === "own") fileRef.current?.focus();
       return;
     }
+    setBusy(true);
+    setError(null);
     setPrompt("");
-    setError("");
-    setPhase("working");
-    // The tool's own run steps, reported at the moment they happen (owner-accounts.md):
-    // this is a site-native frame, so the kit's ToolFrame watcher never sees it — the
-    // site reports task_start / task_complete / task_error itself via the kit's track().
-    track("task_start", { tool: toolId });
-    setProgress(12);
-    setStage(t.stageRead);
-    await yieldFrame();
-    let bitmap: ImageBitmap;
     try {
-      bitmap = await loadPhoto(file);
-    } catch (e) {
-      setError(e instanceof Error && e.message === "too-large" ? t.errorTooLarge : t.errorDecode);
-      setPhase(file ? "ready" : "empty");
-      track("task_error", { tool: toolId, error: e instanceof Error && e.message === "too-large" ? "too-large" : "decode" });
-      return;
-    }
-    setOriginalUrl(URL.createObjectURL(file));
-    setStage(formatMessage(t.stageStyle, { style: activeStyle?.label ?? "" }));
-    setProgress(45);
-    await yieldFrame();
-    setStage(t.stageCompare);
-    setProgress(78);
-    let out: RedesignResult;
-    try {
-      out = await renderRedesign(bitmap, activeStyle, strength, toolId === "exterior" ? "house" : "room");
-    } catch {
-      setError(t.errorDecode);
-      setPhase("ready");
-      track("task_error", { tool: toolId, error: "render" });
-      return;
-    }
-    bitmap.close();
-    setProgress(100);
-    setStage(t.stageDone);
-    setResult(out);
-    setSeam(50);
-    setPhase("done");
-    track("task_complete", { tool: toolId });
-  }, [busy, file, toolId, t, activeStyle, strength]);
+      setStage(t.stageRead);
+      setProgress(10);
+      let input: File;
+      if (source === "example") {
+        if (!exampleRef.current) {
+          const res = await fetch(EXAMPLE[kind].src);
+          if (!res.ok) throw new Error("example");
+          const blob = await res.blob();
+          exampleRef.current = new File([blob], EXAMPLE[kind].name, {
+            type: blob.type || "image/png",
+          });
+        }
+        input = exampleRef.current;
+      } else {
+        input = file as File;
+      }
+      const bitmap = await loadPhoto(input);
+      setInputUrl(keepUrl(URL.createObjectURL(input)));
 
-  const shownError = error ? (
-    <p className="status is-error" role="alert">{error}</p>
-  ) : null;
+      const strength = Math.min(100, Math.max(10, Math.round(Number(strengthText) || 60)));
+      setStage(formatMessage(t.stageStyle, { style: activeStyle.label }));
+      setProgress(42);
+      await yieldFrame(220);
+
+      const out = await renderRedesign(bitmap, activeStyle, strength, kind === "exterior" ? "house" : "room");
+
+      setStage(t.stageCompare);
+      setProgress(84);
+      await yieldFrame(200);
+      setStage(t.stageDone);
+      setProgress(100);
+      await yieldFrame(120);
+
+      setResult(out);
+      setSeam(50);
+    } catch (err) {
+      setError(mapError(err));
+    } finally {
+      setBusy(false);
+      if (resultRef.current && typeof window !== "undefined" && window.innerWidth < 1024) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        resultRef.current.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
+    }
+  }, [busy, ready, source, file, kind, strengthText, activeStyle, t, keepUrl]);
+
+  function startOver() {
+    setResult(null);
+    setInputUrl(null);
+    setError(null);
+    setPrompt("");
+    setSeam(50);
+    setProgress(8);
+    setStage("");
+  }
+
+  const state = busy ? "working" : error ? "error" : result ? "result" : "idle";
+  const strength = Math.min(100, Math.max(10, Math.round(Number(strengthText) || 60)));
 
   return (
     <div
-      className="tool"
-      id={toolAnchorId}
-      role="region"
-      aria-label={photoLabel}
-      data-capability={toolId === "exterior" ? "exterior-redesign" : "interior-redesign"}
-      data-operation={toolId === "exterior" ? "redesign-exterior-photo" : "redesign-interior-photo"}
-      data-state={busy ? "working" : phase === "done" ? "success" : error ? "error" : prompt ? "success" : phase}
+      className={"tool" + (busy ? " working" : "") + (result ? " has-result" : "")}
+      data-capability={kind === "exterior" ? "hd-exterior-redesign" : "hd-room-redesign"}
+      data-operation="tool-spec"
+      data-state={state}
+      data-task-reason={error ? error.code : undefined}
     >
       <div className="bay">
-        <span className="bay-num" aria-hidden="true">1</span>
-        {/* The label is the upload box: a visible edge with the Choose file
-            control inside it, so the visitor sees a control, not a caption. */}
-        <label htmlFor="photo-input" className="dropzone">
-          <span className="dz-title">{photoLabel}</span>
-          <button type="button" className="btn-file" onClick={() => inputRef.current?.click()}>
-            {file ? t.choosePhotoAgain : t.choosePhoto}
-          </button>
-          <span className="dz-hint">{t.dropHere}</span>
-          {file && thumb ? (
-            <span className="file-chip">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="thumb" src={thumb} alt="" />
-              <span className="fname">{file.name}</span>
-            </span>
-          ) : (
-            <span className="dz-hint">{t.photoHint}</span>
-          )}
-        </label>
-        <input
-          ref={inputRef}
-          id="photo-input"
-          type="file"
-          data-tool-input="photo"
-          accept="image/jpeg,image/png,image/webp"
-          hidden
-          onChange={(e) => accept(e.target.files?.[0])}
-        />
+        <label htmlFor={sourceId}>{t.sourceLabel}</label>
+        <select
+          id={sourceId}
+          data-tool-input={sourceId}
+          value={source}
+          onChange={(e) => {
+            setSource(e.target.value === "own" ? "own" : "example");
+            setPrompt("");
+            setError(null);
+          }}
+        >
+          <option value="own">{t.sourceOwn}</option>
+          <option value="example">{kind === "exterior" ? t.sourceExampleExterior : t.sourceExample}</option>
+        </select>
+        {source === "example" ? (
+          <p className="example-chip">{kind === "exterior" ? t.exampleChipExterior : t.exampleChip}</p>
+        ) : null}
       </div>
 
-      <div className="bay row2">
-        <div>
-          <span className="bay-num" aria-hidden="true">2</span>
-          <label htmlFor="style-input">{toolId === "exterior" ? t.styleLabelExterior : t.styleLabel}</label>
-          <select id="style-input" data-tool-input="style" value={style} onChange={(e) => setStyle(e.target.value)}>
+      {source === "own" ? (
+        <div className={"bay" + (file ? " has-file" : "")}>
+          <label className="bay-label" htmlFor={fileId}>
+            {kind === "exterior" ? t.photoLabelExterior : t.photoLabel}
+          </label>
+          <label
+            className="dropzone"
+            htmlFor={fileId}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.add("drag");
+            }}
+            onDragLeave={(e) => e.currentTarget.classList.remove("drag")}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.currentTarget.classList.remove("drag");
+              pickFile(e.dataTransfer.files?.[0] ?? null);
+            }}
+          >
+            <span className="btn-file">{file ? t.choosePhotoAgain : t.choosePhoto}</span>
+            {file ? (
+              <span className="file-chip">
+                {thumbUrl ? <img src={thumbUrl} alt="" /> : null}
+                <span>{file.name}</span>
+              </span>
+            ) : (
+              <span className="dz-hint">{t.photoHint}</span>
+            )}
+          </label>
+          <input
+            ref={fileRef}
+            id={fileId}
+            data-tool-input={fileId}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
+            className="visually-hidden"
+          />
+        </div>
+      ) : null}
+
+      <div className={"row2" + (kind === "exterior" ? " one" : "")}>
+        <div className="field">
+          <label htmlFor={styleId}>{kind === "exterior" ? t.styleLabelExterior : t.styleLabel}</label>
+          <select
+            id={styleId}
+            data-tool-input={styleId}
+            value={activeStyle.value}
+            onChange={(e) => setStyleValue(e.target.value)}
+          >
             {styles.map((s) => (
-              <option key={s.value} value={s.value}>{s.label}</option>
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
             ))}
           </select>
         </div>
-        <div>
-          <span className="bay-num" aria-hidden="true">3</span>
-          <label htmlFor="strength-input">{t.strengthLabel}</label>
-          <div className="slider">
-            <input
-              id="strength-input"
-              data-tool-input="strength"
-              type="range"
-              min={10}
-              max={100}
-              step={5}
-              value={strength}
-              onChange={(e) => setStrength(Number(e.target.value))}
-            />
-            <output htmlFor="strength-input">{strength}%</output>
+        {kind === "interior" ? (
+          <div className="field">
+            <label htmlFor={intId}>{t.changeLabel}</label>
+            <div className="num-wrap">
+              <input
+                className="input"
+                id={intId}
+                data-tool-input={intId}
+                type="number"
+                min={10}
+                max={100}
+                step={5}
+                value={strengthText}
+                onChange={(e) => setStrengthText(e.target.value)}
+              />
+              <output aria-hidden="true">{strength}%</output>
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
 
       <div className="capability-actions">
         <button
           type="button"
-          className="primary"
-          data-tool-primary
-          data-jtbd-action="run"
+          className={"primary" + (busy ? " progressing" : ready ? "" : " not-ready")}
+          aria-disabled={ready || busy ? undefined : true}
           aria-busy={busy || undefined}
+          data-jtbd-action="run"
           onClick={run}
         >
-          {busy ? t.working : phase === "empty" ? t.startWaiting : t.start}
+          {busy ? t.working : ready ? t.start : t.startWaiting}
         </button>
+        {prompt && !error ? (
+          <p className="status" role="status">
+            {prompt}
+          </p>
+        ) : null}
+        {error ? (
+          <p className="status is-error" role="alert">
+            {error.text}
+          </p>
+        ) : null}
       </div>
 
-      {busy ? (
-        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
-          <div className="stage">{stage}</div>
-          <div className="bar"><i style={{ width: `${progress}%` }} /></div>
+      <div className="progress" role="status">
+        <p className="stage">{stage}</p>
+        <div
+          className="bar"
+          role="progressbar"
+          aria-label={t.working}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+        >
+          <i style={{ width: `${progress}%` }} />
         </div>
-      ) : null}
+      </div>
 
-      {prompt ? (
-        <p className="status" role="status" data-tool-output>{prompt}</p>
-      ) : null}
-
-      {shownError}
-
-      {result && originalUrl ? (
-        <div className="result-bay has-result">
-          <figure className="compare" data-tool-output={JSON.stringify({ comparison: "side-by-side PNG", downloadName: result.downloadName })}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={originalUrl} alt={t.compareBefore} />
+      {result && inputUrl ? (
+        <div className="result-bay" ref={resultRef}>
+          <figure className="compare">
+            <img src={inputUrl} alt={kind === "exterior" ? "The original house photo" : "The original room photo"} />
             <div className="compare-after" style={{ width: `${seam}%` }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={result.url} style={{ width: `${10000 / seam}%` }} alt={t.compareAfter} />
+              <img src={result.url} alt="" style={{ width: `${(10000 / Math.max(seam, 1)).toFixed(4)}%` }} />
             </div>
             <div className="seam" style={{ left: `${seam}%` }} aria-hidden="true" />
             <figcaption className="visually-hidden">{t.compareLabel}</figcaption>
-            {/* The tool's machine-readable result, as output text for the
-                acceptance contract: fields comparison + downloadName. */}
-            <span className="visually-hidden" aria-hidden="true">
-              {JSON.stringify({ comparison: "side-by-side PNG", downloadName: result.downloadName })}
-            </span>
           </figure>
           <div className="compare-controls">
             <span className="compare-tag">{t.compareBefore}</span>
             <input
-              type="range"
               className="seam-range"
-              min={10}
-              max={90}
+              type="range"
+              min={0}
+              max={100}
               value={seam}
               aria-label={t.compareHandle}
-              aria-valuetext={`${seam}%`}
+              aria-valuetext={`${seam}% redesigned`}
               onChange={(e) => setSeam(Number(e.target.value))}
             />
             <span className="compare-tag">{t.compareAfter}</span>
           </div>
+          <p
+            className="result-note"
+            data-tool-output={JSON.stringify({
+              comparison: "before-after wipe PNG",
+              downloadName: result.downloadName,
+              style: activeStyle.value,
+              strength,
+            })}
+          >
+            {formatMessage(kind === "exterior" ? t.resultNoteExterior : t.resultNote, {
+              style: activeStyle.label,
+              value: strength,
+            })}
+          </p>
           <div className="result-actions">
-            <a className="btn-dl" href={result.url} download={result.downloadName}>
+            <a className="btn-dl" href={result.downloadUrl} download={result.downloadName}>
               {formatMessage(t.downloadName, { name: result.downloadName })}
             </a>
-            <button type="button" className="quiet-link" onClick={startOver}>{t.startOver}</button>
+            <button type="button" className="quiet-link" onClick={startOver}>
+              {t.startOver}
+            </button>
           </div>
-          {offerIsShowable(offer) ? (
+          {offer ? (
             <OfferCard
               moment="result"
               offer={offer}
@@ -278,7 +374,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
         </div>
       ) : null}
 
-      <p className="status" role="status">
+      <p className="privacy-line">
         {t.privacyLine} {t.privacyLineDetail}
       </p>
     </div>

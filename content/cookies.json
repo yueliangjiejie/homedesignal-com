@@ -1,61 +1,54 @@
 {
-  "title": "Cookie Policy — Homedesignal Com",
-  "description": "Cookie Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Notice",
-  "heroText": "This page states the cookie policy for Homedesignal Com. Practices change only after this page is updated.",
+  "title": "Cookie Policy | Homedesignal Com",
+  "description": "Which cookies Homedesignal Com sets, what each one does, and how to refuse the ones that are not needed for the site to work.",
+  "h1": "Cookie Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they are set, and you will be able to block them in your browser settings at any time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and brand names belong to their respective owners and are used for identification only."
-    },
-    {
-      "id": "cookies-we-use",
-      "title": "The cookies this site sets",
-      "body": "Two kinds. Nothing here follows you to other websites, and nothing is used to build an advertising profile.",
+      "id": "what-we-set",
+      "title": "Cookies we set",
+      "body": "Homedesignal Com sets as few cookies as the site needs. The free AI room design tool needs none of them to run: it works in your browser with no sign-in, so browsing, using the tools and downloading renders are all possible with cookies refused.",
       "items": [
         {
-          "title": "Strictly necessary",
-          "body": "A short-lived session cookie set only after you sign in or buy, so the site remembers you between pages. Without an account you never receive it."
+          "title": "Essential cookies",
+          "body": "Keep your session working when you sign in or buy a plan, and keep checkout secure. The site cannot take payments without them."
         },
         {
-          "title": "Preference",
-          "body": "A small entry that remembers choices you made, such as a design style you picked last time, so you do not have to choose it again."
-        }
-      ]
-    },
-    {
-      "id": "your-control",
-      "title": "How to control cookies",
-      "body": "Every browser lets you view, block and delete cookies in its settings, and clearing them never breaks the free tool. For the rest of how your data is handled, see the [privacy policy](/privacy/) and the [terms of service](/terms/).",
-      "items": [
+          "title": "Preference cookies",
+          "body": "Remember small choices such as the last design style you picked, so you do not choose it again from scratch."
+        },
         {
-          "title": "Delete everything",
-          "body": "Clearing site data in your browser removes every cookie this site set. You simply sign in again next time you need your account."
+          "title": "Analytics cookies",
+          "body": "Count page visits and which features get used, so we know what to fix. They hold no name or email."
         }
       ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do cookies store my photos?",
-      "answer": "No. Photos you upload for a free redesign never leave your device, and cookie storage is never used for image data. Saved cloud results live in your account, not in a cookie."
     },
     {
-      "question": "Do you use advertising or tracking cookies?",
-      "answer": "No. This site sets no advertising, analytics or cross-site tracking cookies. The only cookies are the session and preference cookies described above."
+      "id": "refusing",
+      "title": "How to refuse cookies",
+      "body": "Your browser controls cookies. You can block or delete them in the browser's privacy settings, and you can clear existing ones at any time. If you refuse essential cookies, buying a plan will not work; everything else on the site keeps working."
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "Our payment processor sets its own cookies during checkout to process your payment securely. We do not use advertising cookies and do not sell data about you to advertisers."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If something about cookies on this site is unclear, write to us through the form on the [contact page](/contact/) and we will answer in plain words."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-12"
+    "url": "https://homedesignal.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com",
+      "url": "https://homedesignal.com/"
+    }
   }
 }

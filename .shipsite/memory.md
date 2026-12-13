@@ -17,9 +17,13 @@ _(none yet)_
 - 2026-12-12 · Maker chose build: The working copy starts this time and the whole failed check clears: every one of the 34 items in .shipsite/plan/build-fixes/README.md is fixed in its named fil — why: The last build never ran: the working copy could not start because the platform returned HTTP 500 serving this version's source (run_8ef996aa-cb8, both the site-engineer and the repair agent hit the same first run_command error). That is a (from run_8ef996aa-cb8)
 
 ## Open issues
-_(none yet)_
+- 2026-12-13 · render_draft 在 run_998a8c9f-155 设计阶段连续两个回合报 owner_browser_unavailable:cloud_browser_held；首页首屏草稿已完成、self_check_draft 复检 clear，交付时渲染缺失按平台口径记为 advisory。 — why: 平台浏览器额度/开关由 Shipsite 掌控，非草稿缺陷；下一设计回合开场先 render_draft（空 edits）确认首屏出图。 (from run_9832b33b-eff)
+- 2026-12-13 · 设计阶段 render_draft 本期不可用（owner_browser_unavailable:cloud_browser_held，平台浏览器额度/开关问题，非草稿缺陷）；首页首屏草稿已完成并通过 self_check_draft（仅 advisory 已修），留待浏览器恢复后渲染确认。 — why: run 设计回合两次报 owner_browser_unavailable:cloud_browser_held；草稿已存于 check_design/读草稿通道，下一回合先渲染再改。 (from run_9832b33b-eff)
 
 ## Lessons
+- 2026-12-13 · The home page's h1 must contain the primary keyword "homedesignal.com" once — keep it as "Homedesignal.com AI Home Design: Redesign a Room from a Photo"; a cleaner brand-free h1 fails the factory_qa_copy floor (h1_missin — why: Turn 5: replacing it with the plan's short h1 flipped the build check to h1_missing_keyword:/; restored and it cleared. The floor outranks the shorter headline. (from run_04e4e431-779)
+- 2026-12-13 · 本站首屏草稿：示例房间默认选中，ready 态主按钮必须是铜色实心可用态，不得画成灰降对比的未就绪态；工具网格列写 minmax(min(320px,100%),…) 防 390px 溢出。 — why: drawn-draft 复审发现 ready 态误画未就绪、minmax(320px) 有溢出风险；已修并通过 self_check_draft，勿回退。 (from run_9832b33b-eff)
+- 2026-12-13 · 首屏草稿预检（self_check_draft）常报的溢出来源是固定 flex-basis（如 420px）：一律写成 flex:1 1 min(<px>,100%) + overflow-wrap:anywhere，一次过检；本站 / 的首屏草稿已如此修复。 — why: Homedesignal run 第三轮 self_check 报 390px 溢出，改 min() 后 clear；省一轮往返。 (from run_998a8c9f-155-design)
 - 2026-12-12 · Analytics: the loader is components/site/AnalyticsTags.tsx, production build only, every id/src read from siteConfig.analyticsTags — never hard-code an id; new vendor hosts must be allowed in the CSP manifest dist/__ship — why: QA's data lines check that the code reads analyticsTags and that only production loads tags; a hard-coded id or a missing CSP host would fail those or block the scripts. (from run_6b4af9e8-1f9)
 - 2026-12-12 · 契约 variant_defaults 里每个按钮族（primary/secondary/quiet）必须明写 hover、pressed、focus-visible、not-ready 四态；只写形态不写状态会被 render 实测点名。 — why: render_draft 首次渲染报 ss-redo 缺 hover/pressed；补齐 variant_defaults.secondary 全状态后检查通过。 (from run_b4c881e4-6a5-design)
 - 2026-12-12 · check_design 传 changes 只会合并进存档，不会整份重写：先前一轮里用 changes 更新 first_screen_brief 时顺手把 typeScale 写回 "2.4" 字符串，触发 advice 超品味区间；修 ratio 时只传要改的字段，别整段重带。 — why: Homedesignal run_t2 复查发现 t1.15 的 changes 意外回退了 typeScale，多花一轮才改回 1.35。 (from run_b4c881e4-6a5-design)
