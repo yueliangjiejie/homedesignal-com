@@ -238,41 +238,61 @@ async function handleCloudRender(request, env, session) {
   }
   const ent = await entitlementFor(env, session.userId);
   if (ent.creditsRemaining <= 0) return json({ error: "quota_exhausted" }, 429);
-  if (!env.OPENAI_API_KEY) {
-    return json({ error: "openai_not_connected", detail: "owner has not added OPENAI_API_KEY yet" }, 503);
+  if (!env.REPLICATE_API_TOKEN) {
+    return json({ error: "api_key_missing", detail: "owner has not added REPLICATE_API_TOKEN yet" }, 503);
   }
   const look = STYLE_PROMPTS[style] ?? style.replace(/-/g, " ");
-  const form = new FormData();
-  form.append(
-    "model",
-    "gpt-image-1",
-  );
-  form.append(
-    "prompt",
-    `Redesign this ${capability} photo in a ${look} style at ${Math.round(strength)}% strength. Keep the walls, structure and layout of the space unchanged; restyle finishes, furniture and materials only. Photorealistic.`,
-  );
-  form.append("image", new Blob([Uint8Array.from(atob(photo_base64), (c) => c.charCodeAt(0))], { type: mime_type }), "photo.png");
-  form.append("n", "1");
-  form.append("size", "1024x1024");
+  const prompt = `Redesign this ${capability} photo in a ${look} style at ${Math.round(strength)}% strength. Keep the walls, structure and layout of the space unchanged; restyle finishes, furniture and materials only. Photorealistic.`;
   let data;
   try {
-    const res = await fetch("https://api.openai.com/v1/images/edits", {
+    const res = await fetch("https://api.replicate.com/v1/models/black-forest-labs/flux-kontext-pro/predictions", {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
-      body: form,
+      headers: {
+        Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
+        "Content-Type": "application/json",
+        Prefer: "wait",
+      },
+      body: JSON.stringify({
+        input: {
+          prompt,
+          input_image: `data:${mime_type};base64,${photo_base64}`,
+          output_format: "png",
+        },
+      }),
     });
     if (!res.ok) {
       const detail = await res.text();
-      console.error(`openai_render_failed:${res.status}:${detail.slice(0, 300)}`);
+      console.error(`replicate_render_failed:${res.status}:${detail.slice(0, 300)}`);
       return json({ error: "render_failed" }, 502);
     }
     data = await res.json();
   } catch (err) {
-    console.error(`openai_render_error:${err}`);
+    console.error(`replicate_render_error:${err}`);
     return json({ error: "render_failed" }, 502);
   }
-  const b64 = data?.data?.[0]?.b64_json;
-  if (!b64) return json({ error: "render_failed" }, 502);
+  const output = data?.output;
+  const resultUrl = Array.isArray(output) ? output[0] : output;
+  if (typeof resultUrl !== "string" || !resultUrl) return json({ error: "render_failed" }, 502);
+  // Fetch the finished render and inline it, so the response keeps the same
+  // comparison data-URI shape as before (download and saved renders rely on it).
+  let b64;
+  try {
+    const img = await fetch(resultUrl);
+    if (!img.ok) {
+      console.error(`replicate_render_fetch_failed:${img.status}`);
+      return json({ error: "render_failed" }, 502);
+    }
+    const buf = await img.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    b64 = btoa(bin);
+  } catch (err) {
+    console.error(`replicate_render_fetch_error:${err}`);
+    return json({ error: "render_failed" }, 502);
+  }
   await env.DB
     .prepare(
       "INSERT INTO usage_counters (user_id, period_start, used, updated_at) VALUES (?, ?, 1, ?) " +

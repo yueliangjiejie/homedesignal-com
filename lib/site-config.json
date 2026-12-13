@@ -1794,6 +1794,8 @@
   "footerNote": "Homedesignal Com is an independent site run by its owner and is not affiliated with any design software brand. Redesigns are visual previews, not construction plans or professional design advice.",
   "analyticsTags": {
     "ga4": "G-11M7KV0N1K",
+    "clarity": "zsfumgasqp",
+    "cloudflare": "3f40e0d05f5b41f7826fb069a588c713",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "homedesignal.com"

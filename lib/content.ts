@@ -155,14 +155,34 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+function sanitizeSentences(value: string): string {
+  const normalized = value.trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
+    .trim();
+}
+
+function sanitizeProse(value: string): string {
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  if (!normalized) return "";
+  // Blank-line blocks and "- " bullet lines are structural copy, not prose:
+  // sentence-joining must keep them, or a six-item prohibited-content list
+  // collapses into one run-on line and renders as a single <li>.
+  return normalized
+    .split(/\n\n+/)
+    .map((block) => {
+      const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+      if (lines.length > 1 && lines.every((line) => line.startsWith("- "))) {
+        return lines.map((line) => sanitizeSentences(line)).join("\n");
+      }
+      return sanitizeSentences(lines.join(" "));
+    })
+    .filter(Boolean)
+    .join("\n\n")
     .trim();
 }
 

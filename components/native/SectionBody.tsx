@@ -11,21 +11,47 @@ type TableBlock = { caption?: string; columns?: string[]; rows?: { cells: string
 type CopySection = { id: string; title?: string; body?: string; items?: Item[]; steps?: Step[]; table?: TableBlock };
 type Faq = { question: string; answer: string };
 
-/** Copy may carry plain markdown links ([text](href)); render them as real anchors. */
+/** Copy may carry plain markdown links ([text](href)) and bold (**text**); render them as real anchors and strong text. */
 export function renderCopy(s: string | undefined): ReactNode | undefined {
   if (!s) return undefined;
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   let k = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > last) parts.push(s.slice(last, m.index));
-    parts.push(<a key={k++} href={m[2]}>{m[1]}</a>);
+    parts.push(
+      m[1] !== undefined
+        ? <strong key={k++}>{m[1]}</strong>
+        : <a key={k++} href={m[3]}>{m[2]}</a>,
+    );
     last = m.index + m[0].length;
   }
   if (last < s.length) parts.push(s.slice(last));
   return parts.length > 0 ? <>{parts}</> : s;
+}
+
+/**
+ * A section body may carry paragraphs separated by blank lines, and a list of
+ * "- " bullet lines; render those as real paragraphs and a real list instead
+ * of one run-on paragraph with literal markup.
+ */
+export function renderCopyBody(s: string | undefined): ReactNode | undefined {
+  if (!s) return undefined;
+  const blocks = s.split(/\n\n+/);
+  let k = 0;
+  return blocks.map((block) => {
+    const lines = block.split("\n").filter((line) => line.trim().length > 0);
+    if (lines.length > 0 && lines.every((line) => line.trim().startsWith("- "))) {
+      return (
+        <ul key={k++}>
+          {lines.map((line, i) => <li key={i}>{renderCopy(line.trim().slice(2))}</li>)}
+        </ul>
+      );
+    }
+    return <p key={k++}>{renderCopy(block.trim())}</p>;
+  });
 }
 
 const words = (s?: string): ReactNode => (s ? renderCopy(s) : undefined);
@@ -57,7 +83,7 @@ export function PageSections({
     const table = s.table;
     return (
       <Section key={s.id} id={s.id} title={words(s.title)} band={s.id === "closing"} aside={asides?.[s.id]}>
-        {s.id === "tool" && toolNode ? toolNode : s.body ? <p>{renderCopy(s.body)}</p> : null}
+        {s.id === "tool" && toolNode ? toolNode : s.body ? renderCopyBody(s.body) : null}
         {points ? <Points items={points} /> : null}
         {media?.[s.id] ?? null}
         {s.steps?.length ? (
