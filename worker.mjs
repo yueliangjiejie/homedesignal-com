@@ -19,7 +19,7 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi, qualityRetentionDays, sweepQualityUploads } from "./backend/api.mjs";
+import { handleApi } from "./backend/api.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -113,13 +113,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  // Privacy, "Your Files": kept uploads are deleted automatically after the
-  // retention window (backend/quality-sweep.mjs), hourly, and the sweep logs
-  // the checked and deleted counts.
-  async scheduled(controller, env, ctx) {
-    ctx.waitUntil(sweepQualityUploads(env, qualityRetentionDays()));
-  },
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own API (backend/api.mjs, per the approved backend contract):
@@ -127,7 +121,7 @@ export default {
     // contact. Answered before the assets layer, which knows no /api route.
     const apiPath = new URL(request.url).pathname;
     if (apiPath === "/api" || apiPath.startsWith("/api/")) {
-      const apiResponse = await handleApi(request, env, ctx);
+      const apiResponse = await handleApi(request, env);
       apiResponse.headers.set("X-Content-Type-Options", "nosniff");
       return apiResponse;
     }

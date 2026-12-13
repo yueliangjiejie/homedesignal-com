@@ -480,14 +480,6 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
   .site-footer .cols { gap: 32px; }
 }
 
-/* Phone header row: the account control and the menu button stay on the row,
-   so below 600px the brand reads as its mark only (its aria-label keeps the
-   name; the nav lives in the drawer). Fixes the account button escaping the
-   right edge at 390px. */
-@media (max-width: 600px) {
-  .site-header .brand span { display: none; }
-}
-
 /* The upload label is the dropzone itself: its title keeps the step-label
    weight without the plain-label block styles. */
 .dropzone .dz-title {
@@ -541,10 +533,3 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
   }
   .pay-flow li strong { display: block; }
 }
-
-/* Cloud lane: the quality-keep switch sits beside the upload control; the
-   not-connected statement renders next to the run button (privacy, Your Files). */
-.quality-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;line-height:1.5;color:#C9BBA8;}
-.quality-row input[type="checkbox"]{width:24px;height:24px;accent-color:#E3A857;flex:none;margin:0;cursor:pointer;}
-.quality-row label{cursor:pointer;}
-.quality-note,.cloud-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:#C9BBA8;}

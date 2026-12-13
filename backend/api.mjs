@@ -3,62 +3,6 @@
 // contract (.shipsite/plan/backend-contract.md). Every route answers JSON (a
 // redirect where the contract says so); nothing answers 501 or 502.
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
-import siteConfig from "../lib/site-config.json";
-
-// The quality switch (privacy, "Your Files"): a cloud job's input is kept for
-// quality testing only while the visitor's switch is on and the site keeps
-// uploads (site-config qualityData), at most RETENTION_DAYS days, in the
-// site's own BENCH bucket under bench/cloud/<UTC date>/<16 hex>/photo.<ext>
-// with keep.json beside it. Shipsite sets the expiry rule on that bucket and
-// checks the deletion itself (owner-accounts.md): this Worker never sweeps
-// bench/cloud/ or reads it back. Turning cloudUploads off in site-config
-// zeroes the retention: nothing is kept at all.
-const RETENTION_DAYS = siteConfig?.qualityData?.cloudUploads === false ? 0 : siteConfig?.qualityData?.retentionDays ?? 0;
-const qualityExt = (mime) => (mime === "image/jpeg" ? "jpg" : mime === "image/webp" ? "webp" : "png");
-
-// Copy one input into BENCH for the owner's quality work, after the job's
-// result or failure. bytes is the file's ArrayBuffer, read once upstream so
-// the stream is not consumed twice.
-async function keepInputForQuality(env, { bytes, mime, job }) {
-  if (!env.BENCH || RETENTION_DAYS <= 0) return;
-  try {
-    const hex = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
-    const key = `bench/cloud/${new Date().toISOString().slice(0, 10)}/${hex}/photo.${qualityExt(mime)}`;
-    await env.BENCH.put(key, bytes, { httpMetadata: { contentType: mime } });
-    await env.BENCH.put(
-      `${key.slice(0, key.lastIndexOf("/"))}/keep.json`,
-      JSON.stringify({ keep: true, inputs: [{ role: "photo", key }], job }),
-    );
-  } catch (err) {
-    console.error(`quality_keep_failed:${err}`);
-  }
-}
-
-// The paid renders' own objects (backend-contract.md, PHOTOS): the uploaded
-// original and the render result, gone within 24h together with the renders
-// rows. This is the contract's lifecycle job; the Worker's hourly cron runs
-// it. It never touches bench/ — that expiry is Shipsite's.
-export async function cleanupRenders(env) {
-  if (!env.PHOTOS || !env.DB) return 0;
-  let deleted = 0;
-  let cursor;
-  for (;;) {
-    const page = await env.PHOTOS.list({ cursor });
-    for (const object of page.objects ?? []) {
-      if (new Date(object.uploaded).getTime() < Date.now() - 86400000) {
-        await env.PHOTOS.delete(object.key);
-        deleted += 1;
-      }
-    }
-    if (!page.truncated) break;
-    cursor = page.cursor;
-  }
-  await env.DB
-    .prepare("DELETE FROM renders WHERE created_at < ?")
-    .bind(new Date(Date.now() - 86400000).toISOString())
-    .run();
-  return deleted;
-}
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -262,14 +206,15 @@ async function handleAuth(request, env, url) {
 // ---- POST /api/render/cloud ----------------------------------------------
 
 const STYLE_PROMPTS = {
-  "modern-minimalist": "modern minimalist",
+  "modern-minimal": "modern minimal",
   scandinavian: "Scandinavian",
-  "industrial-loft": "industrial loft",
-  "warm-farmhouse": "warm farmhouse",
-  "japanese-zen": "Japanese zen",
+  industrial: "industrial loft",
+  japandi: "japandi",
+  "coastal-soft": "soft coastal",
+  "warm-contemporary": "warm contemporary",
 };
 
-async function handleCloudRender(request, env, session, ctx) {
+async function handleCloudRender(request, env, session) {
   if (!session) {
     if (wantsHtml(request)) return redirect(`/api/auth/google/start?return=${encodeURIComponent(request.url)}`);
     return json({ error: "auth_required" }, 401);
@@ -281,8 +226,6 @@ async function handleCloudRender(request, env, session, ctx) {
     return json({ error: "invalid_photo" }, 400);
   }
   const { photo_base64, mime_type, capability, style, strength } = body ?? {};
-  // The switch beside the upload control rides with the upload; on by default.
-  const keep = body?.keep !== false;
   if (
     typeof photo_base64 !== "string" ||
     photo_base64.length < 64 ||
@@ -321,22 +264,15 @@ async function handleCloudRender(request, env, session, ctx) {
     if (!res.ok) {
       const detail = await res.text();
       console.error(`openai_render_failed:${res.status}:${detail.slice(0, 300)}`);
-      await keepForQuality(env, photo_base64, mime_type, { capability, style, strength: Math.round(strength), keep });
       return json({ error: "render_failed" }, 502);
     }
     data = await res.json();
   } catch (err) {
     console.error(`openai_render_error:${err}`);
-    await keepForQuality(env, photo_base64, mime_type, { capability, style, strength: Math.round(strength), keep });
     return json({ error: "render_failed" }, 502);
   }
   const b64 = data?.data?.[0]?.b64_json;
-  if (!b64) {
-    await keepForQuality(env, photo_base64, mime_type, { capability, style, strength: Math.round(strength), keep });
-    return json({ error: "render_failed" }, 502);
-  }
-  // The job has its result: keep the input only if the switch said so.
-  await keepForQuality(env, photo_base64, mime_type, { capability, style, strength: Math.round(strength), keep });
+  if (!b64) return json({ error: "render_failed" }, 502);
   await env.DB
     .prepare(
       "INSERT INTO usage_counters (user_id, period_start, used, updated_at) VALUES (?, ?, 1, ?) " +
@@ -691,13 +627,7 @@ async function handleAccount(request, env, session) {
   )
     .bind(session.userId)
     .all();
-  return json({
-    tier: ent.tier,
-    creditsRemaining: ent.creditsRemaining,
-    renders: results,
-    // be-3: the page states the cloud lane is not connected while no key is set.
-    cloudReady: Boolean(env.OPENAI_API_KEY),
-  });
+  return json({ tier: ent.tier, creditsRemaining: ent.creditsRemaining, renders: results });
 }
 
 // ---- measurement events (POST /api/_site/events, owner-accounts.md) --------
@@ -759,7 +689,7 @@ async function handleEvents(request, env) {
 
 // ---- dispatch -------------------------------------------------------------
 
-export async function handleApi(request, env, ctx) {
+export async function handleApi(request, env) {
   const url = new URL(request.url);
   const method = request.method.toUpperCase();
   try {
@@ -793,7 +723,7 @@ export async function handleApi(request, env, ctx) {
     const session = await getSession(request, env);
     if (url.pathname === "/api/render/cloud") {
       if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
-      return await handleCloudRender(request, env, session, ctx);
+      return await handleCloudRender(request, env, session);
     }
     if (url.pathname === "/api/account") {
       return await handleAccount(request, env, session);
