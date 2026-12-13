@@ -2,6 +2,7 @@ import { PageSections, renderCopy } from "./SectionBody";
 import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { exteriorStyles } from "@/lib/redesign-engine";
+import { entryOffer } from "@/lib/entry-offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -21,7 +22,7 @@ export function ExteriorDesignPage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">Redesign your house exterior now.</a>}
-          toolNode={<RedesignTool toolId="exterior" styles={exteriorStyles} strings={t} offer={null} />}
+          toolNode={<RedesignTool kind="exterior" styles={exteriorStyles} strings={t} offer={entryOffer} />}
         />
       </main>
       <SiteFooter />

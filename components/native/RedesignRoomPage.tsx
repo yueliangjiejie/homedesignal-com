@@ -2,6 +2,7 @@ import { PageSections, renderCopy } from "./SectionBody";
 import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { interiorStyles } from "@/lib/redesign-engine";
+import { entryOffer } from "@/lib/entry-offer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -21,7 +22,7 @@ export function RedesignRoomPage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">Redesign a room now.</a>}
-          toolNode={<RedesignTool toolId="interior" styles={interiorStyles} strings={t} offer={null} />}
+          toolNode={<RedesignTool kind="interior" styles={interiorStyles} strings={t} offer={entryOffer} />}
         />
       </main>
       <SiteFooter />
