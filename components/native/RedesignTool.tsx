@@ -271,7 +271,7 @@ export function RedesignTool({ toolId, styles, strings: t, offer, toolAnchorId =
               moment="result"
               offer={offer}
               title={t.offerTitle}
-              bullets={[t.offerBulletPack, t.offerBulletPro]}
+              bullets={[t.offerBulletPro, t.offerBulletPack]}
               workaround={t.offerWorkaround}
             />
           ) : null}

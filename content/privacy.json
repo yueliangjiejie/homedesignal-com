@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy | Homedesignal Com",
-  "description": "Free previews never leave your device. Cloud renders send the photo to the render server. Payments run through Stripe.",
+  "description": "Free previews never leave your device. Cloud renders send the photo to the render server. Payments run through Waffo.",
   "h1": "Privacy Policy",
   "heroText": "The two parts of this site handle your photo differently, and this page says exactly how. Last updated 13 December 2026.",
   "ctas": [
@@ -33,7 +33,7 @@
         },
         {
           "title": "Payments",
-          "body": "Checkout and subscription details are handled by Stripe under its own privacy terms. The site sees your receipt data, never your full card number."
+          "body": "Checkout and subscription details are handled by Waffo under its own privacy terms. The site sees your receipt data, never your full card number."
         }
       ]
     },

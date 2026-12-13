@@ -245,7 +245,7 @@
     "path": "/privacy/",
     "contentKey": "privacy",
     "title": "Privacy Policy | Homedesignal Com",
-    "description": "Free previews never leave your device. Cloud renders send the photo to the render server. Payments run through Stripe.",
+    "description": "Free previews never leave your device. Cloud renders send the photo to the render server. Payments run through Waffo.",
     "index": true,
     "canonical": "/privacy/",
     "navLabel": "Privacy",

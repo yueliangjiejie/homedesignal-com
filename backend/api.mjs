@@ -44,10 +44,12 @@ async function getSession(request, env) {
 // ---- entitlement (tier + cloud credits), the one source QA reconciles -----
 
 const TIERS = {
-  free: { tier: "free", creditsPerPeriod: 0, period: null },
-  pro: { tier: "pro", creditsPerPeriod: 640, period: "month", kind: "subscription" },
-  "pro-annual": { tier: "pro-annual", creditsPerPeriod: 640, period: "month", kind: "subscription" },
-  pack: { tier: "pack", creditsPerPeriod: 160, period: "pack", kind: "one_off" },
+  free: { tier: "free", creditsPerPeriod: 0, period: null, kind: "free", resolution: "1k", commercial: false, priority: false },
+  pro: { tier: "pro", creditsPerPeriod: 150, period: "month", kind: "subscription", resolution: "1k", commercial: false, priority: false },
+  "pro-annual": { tier: "pro-annual", creditsPerPeriod: 150, period: "month", kind: "subscription", resolution: "1k", commercial: false, priority: false },
+  studio: { tier: "studio", creditsPerPeriod: 400, period: "month", kind: "subscription", resolution: "2k", commercial: true, priority: true },
+  "studio-annual": { tier: "studio-annual", creditsPerPeriod: 400, period: "month", kind: "subscription", resolution: "2k", commercial: true, priority: true },
+  "renders-100": { tier: "renders-100", creditsPerPeriod: 100, period: "pack", kind: "one_off", resolution: "1k", commercial: false, priority: false },
 };
 
 const monthKey = (d = new Date()) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -74,6 +76,9 @@ export async function entitlementFor(env, userId) {
     creditsPerPeriod: allowance,
     period: meta.period,
     kind: meta.kind,
+    resolution: meta.resolution,
+    commercial: meta.commercial,
+    priority: meta.priority,
     userId,
     periodKey,
     creditsRemaining: Math.max(0, allowance - used),
@@ -217,7 +222,7 @@ const STYLE_PROMPTS = {
 async function handleCloudRender(request, env, session) {
   if (!session) {
     if (wantsHtml(request)) return redirect(`/api/auth/google/start?return=${encodeURIComponent(request.url)}`);
-    return json({ error: "auth_required" }, 401);
+    return json({ error: "not_signed_in", detail: "Sign in to run cloud renders." }, 401);
   }
   let body;
   try {
@@ -236,43 +241,21 @@ async function handleCloudRender(request, env, session) {
   ) {
     return json({ error: "invalid_photo" }, 400);
   }
+  // The photo rides in as base64; a visitor's photo is never larger than the
+  // 30 MB the upload control allows, so anything over that is refused.
+  if (photo_base64.length > 41_000_000) {
+    return json({ error: "file_too_large", detail: "The photo is over the 30 MB limit." }, 413);
+  }
+  if (!env.REPLICATE_API_TOKEN) {
+    return json({ error: "replicate_not_connected", detail: "Cloud rendering is not connected yet." }, 503);
+  }
   const ent = await entitlementFor(env, session.userId);
-  if (ent.creditsRemaining <= 0) return json({ error: "quota_exhausted" }, 429);
-  if (!env.OPENAI_API_KEY) {
-    return json({ error: "openai_not_connected", detail: "owner has not added OPENAI_API_KEY yet" }, 503);
+  if (ent.creditsRemaining <= 0) {
+    return json({ error: "no_renders_remaining", detail: "Your plan has no cloud renders left." }, 402);
   }
   const look = STYLE_PROMPTS[style] ?? style.replace(/-/g, " ");
-  const form = new FormData();
-  form.append(
-    "model",
-    "gpt-image-1",
-  );
-  form.append(
-    "prompt",
-    `Redesign this ${capability} photo in a ${look} style at ${Math.round(strength)}% strength. Keep the walls, structure and layout of the space unchanged; restyle finishes, furniture and materials only. Photorealistic.`,
-  );
-  form.append("image", new Blob([Uint8Array.from(atob(photo_base64), (c) => c.charCodeAt(0))], { type: mime_type }), "photo.png");
-  form.append("n", "1");
-  form.append("size", "1024x1024");
-  let data;
-  try {
-    const res = await fetch("https://api.openai.com/v1/images/edits", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
-      body: form,
-    });
-    if (!res.ok) {
-      const detail = await res.text();
-      console.error(`openai_render_failed:${res.status}:${detail.slice(0, 300)}`);
-      return json({ error: "render_failed" }, 502);
-    }
-    data = await res.json();
-  } catch (err) {
-    console.error(`openai_render_error:${err}`);
-    return json({ error: "render_failed" }, 502);
-  }
-  const b64 = data?.data?.[0]?.b64_json;
-  if (!b64) return json({ error: "render_failed" }, 502);
+  // Meter first, render second (the backend contract). A render that fails is
+  // refunded below, so a visitor never loses a render to an error.
   await env.DB
     .prepare(
       "INSERT INTO usage_counters (user_id, period_start, used, updated_at) VALUES (?, ?, 1, ?) " +
@@ -280,10 +263,68 @@ async function handleCloudRender(request, env, session) {
     )
     .bind(session.userId, ent.periodKey, new Date().toISOString())
     .run();
+  const refund = async () => {
+    await env.DB
+      .prepare("UPDATE usage_counters SET used = MAX(used - 1, 0), updated_at = ? WHERE user_id = ? AND period_start = ?")
+      .bind(new Date().toISOString(), session.userId, ent.periodKey)
+      .run();
+  };
+  const prompt = `Redesign this ${capability} photo in a ${look} style at ${Math.round(strength)}% strength. Keep the walls, structure and layout of the space unchanged; restyle finishes, furniture and materials only. Photorealistic.`;
+  let pred;
+  try {
+    const res = await fetch("https://api.replicate.com/v1/models/black-forest-labs/flux-kontext-pro/predictions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
+        "Content-Type": "application/json",
+        Prefer: "wait",
+      },
+      body: JSON.stringify({
+        input: {
+          prompt,
+          input_image: `data:${mime_type};base64,${photo_base64}`,
+          output_format: "jpg",
+          output_quality: 90,
+        },
+      }),
+    });
+    if (!res.ok) {
+      const detail = await res.text();
+      console.error(`replicate_render_failed:${res.status}:${detail.slice(0, 300)}`);
+      await refund();
+      return json({ error: "render_failed", detail: "The render server refused this photo." }, 502);
+    }
+    pred = await res.json();
+  } catch (err) {
+    console.error(`replicate_render_error:${err}`);
+    await refund();
+    return json({ error: "render_failed", detail: "The render server could not be reached." }, 502);
+  }
+  // Prefer: wait usually returns the finished prediction; otherwise poll for
+  // up to ~80 seconds, then answer honestly and refund the render.
+  for (let i = 0; pred?.status && !["succeeded", "failed", "canceled"].includes(pred.status) && i < 40; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      const poll = await fetch(`https://api.replicate.com/v1/predictions/${pred.id}`, {
+        headers: { Authorization: `Bearer ${env.REPLICATE_API_TOKEN}` },
+      });
+      if (poll.ok) pred = await poll.json();
+    } catch (err) {
+      console.error(`replicate_poll_error:${err}`);
+      break;
+    }
+  }
+  const imageUrl = Array.isArray(pred?.output) ? pred.output[0] : typeof pred?.output === "string" ? pred.output : null;
+  if (!pred?.id || pred?.status !== "succeeded" || !imageUrl) {
+    await refund();
+    return json({ error: "render_failed", detail: "The render did not finish." }, 502);
+  }
   return json({
-    comparison: `data:image/png;base64,${b64}`,
-    downloadName: `homedesignal-${style}.png`,
-    creditsRemaining: ent.creditsRemaining - 1,
+    render_id: pred.id,
+    status: "succeeded",
+    image_url: imageUrl,
+    renders_remaining: ent.creditsRemaining - 1,
+    downloadName: `homedesignal-${style}.jpg`,
   });
 }
 
@@ -417,9 +458,24 @@ async function handlePay(request, env, url, method, session) {
         cloud_renders_per_period: ent.creditsPerPeriod,
         local_preview: "unlimited",
         local_watermark: false,
+        max_output_resolution: ent.resolution,
+        commercial_use: ent.commercial,
+        priority: ent.priority,
       },
       plans: Object.fromEntries(
-        Object.entries(TIERS).map(([id, t]) => [id, { limits: { cloud_renders_per_period: t.creditsPerPeriod, local_preview: "unlimited" } }]),
+        Object.entries(TIERS).map(([id, t]) => [
+          id,
+          {
+            limits: {
+              cloud_renders_per_period: t.creditsPerPeriod,
+              local_preview: "unlimited",
+              local_watermark: false,
+              max_output_resolution: t.resolution,
+              commercial_use: t.commercial,
+              priority: t.priority,
+            },
+          },
+        ]),
       ),
     });
   }
@@ -517,8 +573,8 @@ async function handlePay(request, env, url, method, session) {
     const d = typeof event.data === "object" && event.data !== null ? event.data : {};
     const metaObj = typeof d.orderMetadata === "object" && d.orderMetadata !== null ? d.orderMetadata : {};
     const providerOrderId = String(d.orderId ?? "");
-    const tier = String(metaObj.shipsite_tier_id ?? "pack");
-    const meta = TIERS[tier] ?? TIERS.pack;
+    const tier = String(metaObj.shipsite_tier_id ?? "renders-100");
+    const meta = TIERS[tier] ?? TIERS["renders-100"];
     const userId = String(metaObj.shipsite_user ?? d.merchantProvidedBuyerIdentity ?? d.buyerEmail ?? "");
     const lower = eventType.toLowerCase();
     const status = lower.includes("refund")

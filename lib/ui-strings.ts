@@ -65,8 +65,8 @@ const primary = {
   privacyLine: "Runs on your device. The photo never leaves your browser.",
   privacyLineDetail: "Cloud rendering is a separate, paid lane.",
   offerTitle: "Liked the preview? Get cloud renders for the real thing.",
-  offerBulletPack: "160 cloud renders for $6.99 — one purchase, never expire",
-  offerBulletPro: "Or Pro at $13/month: 640 cloud renders every month",
+  offerBulletPack: "Or the render pack: 100 renders for $24 once — they never expire",
+  offerBulletPro: "Photo-real cloud renders, ready in about 10–20 seconds a photo",
   offerWorkaround: "The free on-device preview keeps working — no account and no time limit.",
 
   // Pricing page
@@ -77,7 +77,7 @@ const primary = {
   planCtaFree: "Try the free preview",
   planCtaProMonthly: "Get Pro — $13/month",
   planCtaProYearly: "Get Pro yearly — $130/year",
-  planCtaPack: "Get the credit pack — $6.99 once",
+  planCtaPack: "Get the render pack — $24 once",
   billingPortal: "Manage or cancel your plan",
   tableCheckedNote: "Prices and limits checked",
   pricingNote: "The free preview needs no account — [try it now](/redesign-room/).",

@@ -15,15 +15,15 @@
       "primary": true,
       "action": "checkout",
       "product": "pro",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Get Pro yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
+      "product": "pro-annual",
+      "provider": "waffo"
     },
     {
       "label": "Get Studio",
@@ -31,15 +31,15 @@
       "primary": false,
       "action": "checkout",
       "product": "studio",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Get Studio yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "product": "studio-annual",
+      "provider": "waffo"
     },
     {
       "label": "Buy 100 Renders – $24",
@@ -47,14 +47,14 @@
       "primary": false,
       "action": "checkout",
       "product": "renders-100",
-      "provider": "stripe"
+      "provider": "waffo"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every paid plan buys cloud renders, the photo-real step. Prices in USD, checkout through Stripe.",
+      "body": "Every paid plan buys cloud renders, the photo-real step. Prices in USD, checkout through Waffo.",
       "items": [
         {
           "title": "Free – $0",
@@ -70,11 +70,11 @@
         },
         {
           "title": "Studio – $25 a month",
-          "body": "400 cloud renders a month."
+          "body": "400 cloud renders a month at 2K, with a commercial licence and priority."
         },
         {
           "title": "Studio yearly – $250 a year",
-          "body": "400 cloud renders a month, billed $250 yearly."
+          "body": "400 cloud renders a month at 2K, commercial licence and priority, billed $250 yearly."
         },
         {
           "title": "100 Renders – $24 once",

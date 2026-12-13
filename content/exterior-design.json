@@ -57,7 +57,7 @@
     {
       "id": "free-or-cloud",
       "title": "Free preview or cloud render",
-      "body": "On the free preview, nothing leaves your device: the photo is never uploaded and there is nothing to sign up for. A paid cloud render is different — it sends your photo to the site's server and runs on a stronger cloud model; that difference in output quality is what the plans charge for. See [pricing](/pricing/) for what a plan includes, or check [before and after examples](/before-after/) first."
+      "body": "The free preview runs in your browser: the photo is never uploaded — free previews never leave your device. A cloud render is different: cloud renders send the photo to the render server. That stronger cloud model is the quality the paid plans sell. See [pricing](/pricing/) for what a plan includes, or check [before and after examples](/before-after/) first."
     },
     {
       "id": "take-a-good-photo",

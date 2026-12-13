@@ -33,7 +33,7 @@ export type PlansStrings = {
   tableCheckedNote: string;
 };
 
-/** "$13 a month. 640 cloud renders…" → ["$13 a month.", "640 cloud renders…"] */
+/** "$13 a month. 150 cloud renders…" → ["$13 a month.", "150 cloud renders…"] */
 function splitBody(body: string): [string, string] {
   const i = body.indexOf(". ");
   return i === -1 ? [body, ""] : [body.slice(0, i + 1), body.slice(i + 2)];

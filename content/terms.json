@@ -35,7 +35,7 @@
     {
       "id": "plans-and-billing",
       "title": "Plans and billing",
-      "body": "Paid plans bill through Stripe at the prices and render counts shown on the pricing page. Subscriptions renew each period until cancelled; cancelling takes effect at the end of the paid period. Refunds follow the [refund policy](/refund/)."
+      "body": "Paid plans bill through Waffo at the prices and render counts shown on the pricing page. Subscriptions renew each period until cancelled; cancelling takes effect at the end of the paid period. Refunds follow the [refund policy](/refund/)."
     },
     {
       "id": "independence",
