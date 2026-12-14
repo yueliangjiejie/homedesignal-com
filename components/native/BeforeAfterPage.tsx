@@ -3,6 +3,7 @@ import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { interiorStyles } from "@/lib/redesign-engine";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { DerivedPicture } from "@/components/site/DerivedPicture";
 import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 
@@ -20,8 +21,7 @@ const figure = (
   height: number,
 ): ReactNode => (
   <figure className="media-figure">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={src} alt={alt} loading="lazy" width={width} height={height} />
+    <DerivedPicture src={src} alt={alt} width={width} height={height} sizes="(max-width: 700px) 92vw, 680px" />
     <figcaption>{caption}</figcaption>
   </figure>
 );

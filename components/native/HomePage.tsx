@@ -3,6 +3,7 @@ import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { interiorStyles } from "@/lib/redesign-engine";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { DerivedPicture } from "@/components/site/DerivedPicture";
 import type { NativeRouteProps } from "./registry";
 
 /** The comp's hero figure: one room drawn twice, split by the brass seam the
@@ -46,10 +47,10 @@ function SplitRoomFigure() {
 function StylesFigure() {
   return (
     <figure className="media-figure">
-      <img
+      <DerivedPicture
         src="/images/styles-scandi-room.png"
         alt="A living room in the Scandinavian style: white painted brick wall, pale wood floor, grey fabric sofa and a monstera in even daylight"
-        loading="lazy"
+        sizes="(max-width: 700px) 92vw, 680px"
       />
       <figcaption>The Scandinavian preset on a living-room photo: brighter exposure, softened colour, a calm pale cast.</figcaption>
     </figure>
@@ -58,10 +59,10 @@ function StylesFigure() {
 function WhoItsForFigure() {
   return (
     <figure className="media-figure">
-      <img
+      <DerivedPicture
         src="/images/who-its-for-photo.png"
         alt="A woman unpacking moving boxes in a home she has just moved into"
-        loading="lazy"
+        sizes="(max-width: 700px) 92vw, 680px"
       />
       <figcaption>Moving day: the moment to see your own room in a new mood before spending on paint or furniture.</figcaption>
     </figure>
