@@ -41,6 +41,47 @@ function SplitRoomFigure() {
   );
 }
 
+/** The exterior section's figure: one facade drawn twice, split by the same
+ *  brass seam — bare plaster and empty entry on the left, the same house with
+ *  a painted front door, trim and planting on the right. Drawn in code, so it
+ *  shows the promise without a stock photograph. */
+function ExteriorFigure() {
+  return (
+    <figure className="media-figure">
+      <svg
+        viewBox="0 0 640 300"
+        role="img"
+        aria-label="One house facade drawn twice side by side, split by a brass divider: bare grey plaster with a plain doorway on the left, the same house with a slate-blue front door, painted trim and window boxes on the right"
+      >
+        <rect x="0" y="0" width="640" height="300" fill="#FBFAF7" />
+        {/* left: the facade as photographed, bare */}
+        <rect x="16" y="24" width="288" height="252" fill="#EDE9E0" />
+        <rect x="16" y="24" width="288" height="34" fill="#DDD8CC" />
+        <rect x="52" y="92" width="70" height="92" fill="#F7F5F0" stroke="#C9C2B2" strokeWidth="3" />
+        <line x1="87" y1="92" x2="87" y2="184" stroke="#C9C2B2" strokeWidth="3" />
+        <rect x="176" y="104" width="72" height="172" fill="#D9D4C7" stroke="#C9C2B2" strokeWidth="3" />
+        <circle cx="240" cy="192" r="4" fill="#B4AC99" />
+        <rect x="16" y="252" width="288" height="24" fill="#D3CEC1" />
+        {/* right: the redesign, painted */}
+        <rect x="336" y="24" width="288" height="252" fill="#EDE5D4" />
+        <rect x="336" y="24" width="288" height="34" fill="#274A5B" />
+        <rect x="372" y="92" width="70" height="92" fill="#F6EFE2" stroke="#274A5B" strokeWidth="3" />
+        <line x1="407" y1="92" x2="407" y2="184" stroke="#274A5B" strokeWidth="3" />
+        <rect x="372" y="164" width="70" height="10" fill="#8A6420" />
+        <rect x="496" y="104" width="72" height="172" fill="#274A5B" stroke="#1D3644" strokeWidth="3" />
+        <rect x="512" y="150" width="40" height="46" fill="#F6EFE2" opacity="0.85" />
+        <circle cx="560" cy="192" r="4" fill="#C9A97A" />
+        <rect x="336" y="252" width="288" height="24" fill="#C9A97A" />
+        <ellipse cx="472" cy="272" rx="26" ry="9" fill="#2E5D4F" />
+        <ellipse cx="530" cy="272" rx="20" ry="8" fill="#2E5D4F" />
+        {/* the brass seam */}
+        <rect x="316" y="8" width="8" height="284" rx="4" fill="#8A6420" />
+      </svg>
+      <figcaption>The same facade before and after: paint on the door and trim, the roofline kept, one render out.</figcaption>
+    </figure>
+  );
+}
+
 /** Below the tool: one raster per section, each proving one sentence of the
  *  copy — the styles' own result, the visitor's real moment, the photo that
  *  grades well. Lazy-loaded; they sit below the fold. */
@@ -120,7 +161,7 @@ export function HomePage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">{t.navCta}</a>}
-          media={{ styles: <StylesFigure /> }}
+          media={{ styles: <StylesFigure />, exterior: <ExteriorFigure /> }}
           asides={{ "who-its-for": <WhoItsForFigure /> }}
         />
       </main>

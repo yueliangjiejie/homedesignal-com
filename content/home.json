@@ -1,5 +1,5 @@
 {
-  "title": "AI Home Design – Redesign Your Room From a Photo | Homedesignal Com",
+  "title": "AI Home Design: Redesign a Room From a Photo | Homedesignal",
   "description": "Free AI home design: upload a room photo, pick a style, and get a redesign that keeps its walls and windows. Runs on your device, no sign-up, no watermark.",
   "h1": "AI Home Design – Redesign Your Room From a Photo",
   "display": "A redesign that knows which walls to keep.",
@@ -350,8 +350,16 @@
     },
     {
       "body": "The free result is made entirely in your browser: the photo is read, restyled and saved on your own device, and it is never sent to a server. Only a paid cloud render sends your photo anywhere, and then only to the site's own storage to make your render. The [privacy policy](/privacy/) has the full detail.",
-      "id": "privacy",
-      "title": "Where your photo goes"
+  "table": {
+    "caption": "Where your photo goes, by what you run",
+    "columns": ["What you run", "Where the photo goes", "What the site keeps"],
+    "rows": [
+      { "cells": ["A free redesign", "Processed in your browser — the photo never leaves your device", "Nothing"] },
+      { "cells": ["A paid cloud render", "Sent only to the site's own storage, to make your render", "Your photo and the render, for your download"] }
+    ]
+  },
+  "id": "privacy",
+  "title": "Where your photo goes"
     },
     {
       "id": "start",
