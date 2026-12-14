@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "messages",
       "title": "What to write about",
       "body": "Tell us what you were doing and what you expected, and we can act on the message instead of guessing.",
       "items": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "id": "what-we-cannot-help",
+      "id": "limits",
       "title": "What we cannot help with",
       "body": "We cannot give interior-design or construction advice for your home, and we cannot redesign a photo of a person or a space you do not have the right to use. We also cannot take payment details over messages: purchases happen only through the checkout on the site."
     }
