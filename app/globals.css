@@ -126,6 +126,14 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 /* ---- first screen ---- */
 .table-note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+/* Copy tables: the wrap is the site's own scroll frame — a wide table keeps
+   its natural column widths and scrolls inside the frame instead of being
+   squeezed to one or two characters a line on a phone (QA: text-squeezed at
+   390px on the compare table of /). display: table restores the real table
+   formatting context the frame's fallback block hack takes away. */
+.table-wrap { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.table-wrap > table { display: table; min-inline-size: max-content; }
 /* One content edge: reading sections keep the container's left edge instead of
    Layout's centred 80ch column, which broke the page's shared alignment line. */
 .ss-section[data-reading] > .ss-container { margin-inline: 0; }
@@ -253,6 +261,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
     content: attr(data-th); display: block;
     font-weight: 700; font-size: 14px; margin-bottom: 2px;
   }
+  /* the caption stacks with its rows: a table-caption has no width to hang on
+     once the table itself is a block box (QA: text-squeezed at 390px on /pricing). */
+  .plans .price-table caption { display: block; width: 100%; }
 }
 
 /* evidence figures below the tool */
