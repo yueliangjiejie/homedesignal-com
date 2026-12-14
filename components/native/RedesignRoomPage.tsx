@@ -16,14 +16,21 @@ function BoundaryAside(): ReactNode {
     ["0", "stored copies — gone when the tab closes"],
   ];
   return (
-    <dl>
-      {facts.map(([term, value]) => (
-        <div key={term}>
-          <dt>{term}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="boundary-facts">
+      <dl>
+        {facts.map(([term, value]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        <strong>A worked example:</strong> drop in a living-room photo, pick a style, wait for the
+        redraw — the whole pass runs in this tab&rsquo;s memory. Close the tab and the result is
+        gone; there is no copy on a server to find it in, because none was ever made.
+      </p>
+    </div>
   );
 }
 
