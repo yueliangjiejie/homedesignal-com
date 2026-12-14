@@ -49,9 +49,24 @@
       "body": "Purchases are handled by our payment processor. We receive the purchase record needed to give you the plan you bought and to support you; we never see your full card details."
     },
     {
-      "id": "contact-and-rights",
+      "id": "processors",
+      "title": "Service providers",
+      "body": "This site runs on Cloudflare. The free redesign runs entirely in your browser, so no provider sees it. A paid cloud render is processed with the OpenAI API on the site's server. Sign-in is provided by Google, payments are taken by our hosted payment processor, and messages sent through the contact form are stored in this site's own database. Each provider receives only the data it needs for its part of the service."
+    },
+    {
+      "id": "retention",
+      "title": "How long we keep things",
+      "body": "Nothing from the free path is ever stored: it never leaves your device. A photo uploaded with the cloud switch on is deleted within 1 day, and only an anonymous summary of the job (its size, format and outcome) is kept. Your account email is kept while your account is open and deleted on request. Purchase records are kept as billing history. Contact-form messages are kept so your question can be read and answered."
+    },
+    {
+      "id": "rights-contact",
       "title": "Your choices",
       "body": "You can ask us what data we hold about you, ask for a correction, or ask for deletion of your account and purchase records. Write through the [contact form](/contact/) and say which email address the purchase was made with, so we can find the records. Questions about this policy go to the same form."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and brand names belong to their respective owners and are used for identification only."
     }
   ],
   "schema": {

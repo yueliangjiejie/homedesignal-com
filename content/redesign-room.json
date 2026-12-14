@@ -68,12 +68,12 @@
       ]
     },
     {
-      "id": "privacy",
+      "id": "on-your-device",
       "title": "Where Your Photo Goes",
       "body": "The free result is made on your own device, and the photo you upload stays there: it is never sent to a server. Only a paid cloud render sends your photo to the site's own storage, and it is used to make your render. If you would rather keep every photo on your device, the free path needs nothing from you. Read the [privacy policy](/privacy/) for the full detail."
     },
     {
-      "id": "closing",
+      "id": "start",
       "title": "Try It on Your Own Room",
       "body": "The tool at the top of this page is ready; no account is needed for the free result. Want proof it works before you upload? See real [AI room design before and after](/before-after/) outputs, made from ordinary photos. Weighing other tools first? Read the [home-design.ai alternatives comparison](/compare/home-design-ai/).",
       "steps": [

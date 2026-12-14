@@ -75,6 +75,10 @@ export function HomePage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
   const display = (content as unknown as { display?: string }).display;
   const heroPoints = (content as unknown as { heroPoints?: readonly string[] }).heroPoints;
+  const dateModified = (content as unknown as { schema?: { dateModified?: string } }).schema?.dateModified;
+  const updated = dateModified
+    ? new Date(`${dateModified}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+    : undefined;
   const h1Split = content.h1.includes(" | ")
     ? [content.h1.slice(0, content.h1.indexOf(" | ")), content.h1.slice(content.h1.indexOf(" | ") + 3)]
     : [content.h1, ""];
@@ -95,6 +99,11 @@ export function HomePage({ content }: NativeRouteProps) {
           <div className="hero-lead">
             <div>
               <p className="lede">{renderCopy(content.heroText)}</p>
+              {updated ? (
+                <p className="table-note">
+                  Last updated: <time dateTime={dateModified}>{updated}</time>
+                </p>
+              ) : null}
               {heroPoints?.length ? (
                 <ul className="hero-points">
                   {heroPoints.map((p, i) => (

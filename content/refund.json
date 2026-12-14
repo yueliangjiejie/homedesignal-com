@@ -42,7 +42,7 @@
       }
     },
     {
-      "id": "when-we-refund",
+      "id": "refund",
       "title": "When you get a refund",
       "body": "A refund follows the promise, not a mood. If a cloud render failed, never completed, or came back unusable through no fault of the photo you gave it, the cloud renders it used go back to your allowance, and a purchase that never worked at all is refunded.",
       "items": [
@@ -70,6 +70,11 @@
           "body": "Every request is read by the person who runs the site, and refunds are handled through the payment provider you paid with."
         }
       ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and brand names belong to their respective owners and are used for identification only."
     }
   ],
   "faq": [

@@ -41,14 +41,14 @@ const media: Readonly<Record<string, ReactNode>> = {
       {figure(
         "/images/before-after/living-room-strength-60.png",
         "Before and after: the same living room photo, medium redesign strength 60 of 100",
-        "Real tool output — medium: strength 60 of 100, same photo and style.",
+        "A step for reading any pair: trace one piece of furniture across the seam — at the middle settings its footprint stays put while its material and shape change.",
         3616,
         1203,
       )}
       {figure(
         "/images/before-after/living-room-strength-85.png",
         "Before and after: the same living room photo, bold redesign strength 85 of 100",
-        "Real tool output — bold: strength 85 of 100, same photo and style.",
+        "A limit to plan with: the higher the setting, the more the redesign commits to one direction — pick the run that matches the changes you would actually pay for, and set the same strength in the tool below.",
         3616,
         1203,
       )}
