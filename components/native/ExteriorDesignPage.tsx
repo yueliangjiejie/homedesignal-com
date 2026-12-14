@@ -9,13 +9,22 @@ import type { NativeRouteProps } from "./registry";
  *  Same loop as the room tool, house-grade styles and framing. */
 export function ExteriorDesignPage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
+  const dateModified = (content as unknown as { schema?: { dateModified?: string } }).schema?.dateModified;
+  const updated = dateModified
+    ? new Date(`${dateModified}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+    : undefined;
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main">
         <section className="page-head wrap">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
+          {updated ? (
+            <p className="table-note">
+              Last updated: <time dateTime={dateModified}>{updated}</time>
+            </p>
+          ) : null}
         </section>
         <PageSections
           sections={content.sections}

@@ -45,6 +45,9 @@
       "body": "The free redesign is computed entirely in the browser you are using: your photo is decoded, graded and composed on your own device, and nothing is uploaded — no server, no queue, no stored copy.\n\nThe [privacy policy](/privacy/) states the boundary in full: what the tool reads from your photo, what it never sends anywhere, and what happens to the result when you close the tab."
     },
     {
+      "anchors": [
+        "how-it-works"
+      ],
       "id": "details",
       "title": "The Hard Details: Files and the Strength Slider",
       "body": "Before you upload, here is exactly what the tool takes and what it does with your settings, checked against the running tool:",
@@ -61,6 +64,9 @@
       }
     },
     {
+      "anchors": [
+        "start"
+      ],
       "id": "closing",
       "title": "Back to the Tool",
       "body": "That is everything this page settles: the tool at the top is the same one, and the free result never uploads your photo. Scroll up, add a room photo, pick a style, and redesign your room from a photo in seconds — or see [AI room design before and after](/before-after/) results first, or how the tool compares with [Home-Design.ai](/compare/home-design-ai/)."

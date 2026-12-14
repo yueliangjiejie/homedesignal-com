@@ -16,6 +16,10 @@
   ],
   "sections": [
     {
+      "anchors": [
+        "kitchen",
+        "bedroom"
+      ],
       "id": "pairs",
       "title": "Before and After: One Bedroom Pair, One Kitchen Pair",
       "body": "Every pair on this page was made the same way: a real photo went into the site's own redesign tool, a strength and a style were set, and the after came back with the structure exactly where it started. Read each pair by tracing the fixed features first — windows, walls, cabinet runs, the bed's position — then judge what changed on the finish layer only. Two rooms, two different jobs: the kitchen tests whether a mostly built-in room survives a restyle, and the bedroom tests whether a mood change stays honest.",
@@ -58,6 +62,9 @@
       ]
     },
     {
+      "anchors": [
+        "living-room"
+      ],
       "id": "strength",
       "title": "How the Strength Slider Changes the Same Room",
       "body": "The living room is where strength levels matter most, because \"a new look\" can mean anything from new cushions to a complete style swap. Below, one real living room photo was run through the tool three times at increasing strength — same room, same windows, same layout in every frame; only the strength setting moved.",
@@ -77,6 +84,9 @@
       ]
     },
     {
+      "anchors": [
+        "what-real-redesign-changes"
+      ],
       "id": "misconceptions",
       "title": "Common Misconceptions: AI Doesn't Tear Down Walls or Move Windows",
       "body": "The most common thing people expect from an AI room design tool is renovation — a wall moved, a doorway invented, the floor plan rearranged. That is exactly what this tool refuses to do, and the refusal is the point: an output that redraws your structure is a fantasy picture of someone else's house, useless for deciding what to do with yours. Where the boundary sits:",

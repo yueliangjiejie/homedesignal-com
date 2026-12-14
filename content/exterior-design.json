@@ -68,11 +68,17 @@
       ]
     },
     {
+      "anchors": [
+        "on-your-device"
+      ],
       "id": "pricing-note",
       "title": "Free Renders and Cloud Renders",
       "body": "The free result is made on your own device, so it costs nothing and your photo never leaves it. When you want a sharper, more realistic render of the same photo, the paid plan renders it in the cloud; those renders are sold on the [pricing page](/pricing/) and are never part of the free path. Before and after pairs from both paths download without a watermark, which is what most visitors use them for."
     },
     {
+      "anchors": [
+        "start"
+      ],
       "id": "closing",
       "title": "See Your House in a New Look",
       "body": "The tool at the top of this page is ready; the free result needs no account. See what the same pipeline does on real photos first in [AI room design before and after](/before-after/). Weighing other tools first? Read the [home-design.ai alternatives comparison](/compare/home-design-ai/).",
@@ -112,6 +118,7 @@
   ],
   "schema": {
     "@context": "https://schema.org",
+    "dateModified": "2026-12-14",
     "@graph": [
       {
         "@type": "SoftwareApplication",

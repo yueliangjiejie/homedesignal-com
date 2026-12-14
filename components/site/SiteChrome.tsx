@@ -62,6 +62,7 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
   };
   return (
     <>
+      <a className="skip-link" href="#main">Skip to main content</a>
       {/* The owner's analytics tags: one loader per page, mounted on the shared chrome. */}
       <AnalyticsTags />
       <Header

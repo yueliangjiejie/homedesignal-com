@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 type Item = { title?: string; body?: string };
 type Step = { title?: string; body?: string };
 type TableBlock = { caption?: string; columns?: string[]; rows?: { cells: string[] }[]; lastCheckedAt?: string };
-type CopySection = { id: string; title?: string; body?: string; items?: Item[]; steps?: Step[]; table?: TableBlock };
+type CopySection = { id: string; anchors?: readonly string[]; title?: string; body?: string; items?: Item[]; steps?: Step[]; table?: TableBlock };
 type Faq = { question: string; answer: string };
 
 /** Copy may carry plain markdown links ([text](href)) and bold (**text**); render them as real anchors and strong text. */
@@ -37,11 +37,11 @@ export function renderCopy(s: string | undefined): ReactNode | undefined {
  * "- " bullet lines; render those as real paragraphs and a real list instead
  * of one run-on paragraph with literal markup.
  */
-export function renderCopyBody(s: string | undefined): ReactNode | undefined {
+export function renderCopyBody(s: string | undefined, anchors?: readonly string[]): ReactNode | undefined {
   if (!s) return undefined;
   const blocks = s.split(/\n\n+/);
   let k = 0;
-  return blocks.map((block) => {
+  return blocks.map((block, bi) => {
     const lines = block.split("\n").filter((line) => line.trim().length > 0);
     if (lines.length > 0 && lines.every((line) => line.trim().startsWith("- "))) {
       return (
@@ -50,7 +50,14 @@ export function renderCopyBody(s: string | undefined): ReactNode | undefined {
         </ul>
       );
     }
-    return <p key={k++}>{renderCopy(block.trim())}</p>;
+    return (
+      <p key={k++}>
+        {bi === 0 && anchors?.length
+          ? anchors.map((a) => <span key={a} id={a} className="ss-anchor" aria-hidden="true" />)
+          : null}
+        {renderCopy(block.trim())}
+      </p>
+    );
   });
 }
 
@@ -83,7 +90,7 @@ export function PageSections({
     const table = s.table;
     return (
       <Section key={s.id} id={s.id} title={words(s.title)} band={s.id === "closing"} aside={asides?.[s.id]}>
-        {s.id === "tool" && toolNode ? toolNode : s.body ? renderCopyBody(s.body) : null}
+        {s.id === "tool" && toolNode ? toolNode : s.body ? renderCopyBody(s.body, s.anchors) : null}
         {points ? <Points items={points} /> : null}
         {media?.[s.id] ?? null}
         {s.steps?.length ? (

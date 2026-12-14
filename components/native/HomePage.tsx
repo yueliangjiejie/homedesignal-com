@@ -86,7 +86,7 @@ export function HomePage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main">
         <section className="first wrap">
           <div className="hero-head">
             <h1>
@@ -120,8 +120,7 @@ export function HomePage({ content }: NativeRouteProps) {
           sections={content.sections}
           faq={content.faq}
           closingAction={<a href="#tool">{t.navCta}</a>}
-          media={{ styles: <StylesFigure /> }}
-          asides={{ "who-its-for": <WhoItsForFigure /> }}
+          media={{ styles: <StylesFigure />, "who-its-for": <WhoItsForFigure /> }}
         />
       </main>
       <SiteFooter />

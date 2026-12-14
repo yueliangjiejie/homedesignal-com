@@ -66,24 +66,38 @@
         "credit": "Max Vakhtbovych via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/decor-in-bedroom-8092163/"
       },
-      "items": [
-        {
-          "title": "Living room",
-          "body": "A living room redesign usually swaps sofas, rugs, shelving and wall colour. Large pieces like fireplaces and windows stay exactly where they are, which keeps the result believable against your own floor plan."
-        },
-        {
-          "title": "Kitchen",
-          "body": "Kitchens come back with new cabinet fronts, counter materials and lighting. The sink, window and appliance positions follow your photo, so the render is a finish and style study, not a refit plan."
-        },
-        {
-          "title": "Bedroom",
-          "body": "Bedrooms change most through textiles, headboards, colour and lamps. Because the bed and wardrobe keep their real positions, you can judge whether a warmer or a calmer palette suits the room you actually have."
-        },
-        {
-          "title": "Bathroom and small rooms",
-          "body": "Tiled surfaces and paint dominate small rooms, and small rooms are where a wrong colour choice costs the most. Trying two or three styles on one photo costs nothing but a minute."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Room",
+          "What to try on it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Living room",
+              "A living room redesign usually swaps sofas, rugs, shelving and wall colour. Large pieces like fireplaces and windows stay exactly where they are, which keeps the result believable against your own floor plan."
+            ]
+          },
+          {
+            "cells": [
+              "Kitchen",
+              "Kitchens come back with new cabinet fronts, counter materials and lighting. The sink, window and appliance positions follow your photo, so the render is a finish and style study, not a refit plan."
+            ]
+          },
+          {
+            "cells": [
+              "Bedroom",
+              "Bedrooms change most through textiles, headboards, colour and lamps. Because the bed and wardrobe keep their real positions, you can judge whether a warmer or a calmer palette suits the room you actually have."
+            ]
+          },
+          {
+            "cells": [
+              "Bathroom and small rooms",
+              "Tiled surfaces and paint dominate small rooms, and small rooms are where a wrong colour choice costs the most. Trying two or three styles on one photo costs nothing but a minute."
+            ]
+          }
+        ]
+      }
     },
     {
       "body": "Each style changes what the room feels like — light, colour and contrast — not where its walls and windows sit. Each run applies one style, so a result always tells you which style made it. The presets that ship with the tool are:",
@@ -322,20 +336,32 @@
         "credit": "cottonbro studio via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/woman-in-white-v-neck-t-shirt-sitting-on-gray-sofa-4554351/"
       },
-      "items": [
-        {
-          "title": "Owners mid-renovation",
-          "body": "Test a finish or a colour on your own walls before you order materials. A style that looked perfect in a showroom photo can look heavy in your actual light."
-        },
-        {
-          "title": "Renters",
-          "body": "Try looks you cannot build: new furniture arrangements, palettes, rug sizes. Nothing changes in the real room, so the only cost of a wild idea is one run."
-        },
-        {
-          "title": "Agents with a few listings",
-          "body": "Refresh dated listing photos or show an exterior improvement to a seller. The structure stays truthful, so the render stays honest about the house being sold."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Who",
+          "What they try"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Owners mid-renovation",
+              "Test a finish or a colour on your own walls before you order materials. A style that looked perfect in a showroom photo can look heavy in your actual light."
+            ]
+          },
+          {
+            "cells": [
+              "Renters",
+              "Try looks you cannot build: new furniture arrangements, palettes, rug sizes. Nothing changes in the real room, so the only cost of a wild idea is one run."
+            ]
+          },
+          {
+            "cells": [
+              "Agents with a few listings",
+              "Refresh dated listing photos or show an exterior improvement to a seller. The structure stays truthful, so the render stays honest about the house being sold."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "using-results",

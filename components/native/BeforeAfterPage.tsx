@@ -93,7 +93,7 @@ export function BeforeAfterPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} />
-      <main>
+      <main id="main">
         <section className="page-head wrap">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
