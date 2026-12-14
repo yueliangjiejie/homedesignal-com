@@ -86,11 +86,11 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .ss-anchor { scroll-margin-top: 200px; }
 
 /* One spacing token between same-level sections (the kit's own rule drops the
-   second section's top padding). The closing band kept its top padding on top
-   of the previous section's bottom padding — 156px above it against the 72px
-   token everywhere else — so the band takes the previous section's padding and
-   adds none of its own. */
-.ss-section + .ss-section.ss-band { padding-block-start: 0; }
+   second section's top padding between two plain sections). A band kept its top
+   padding on top of the previous section's bottom padding — 156px against the
+   72px token — so the pair takes the band's own padding and the previous
+   section adds none of its own. */
+.ss-section:has(+ .ss-section.ss-band) { padding-block-end: 0; }
 
 /* ---- container ---- */
 /* Same geometry as the layout kit's feature container (app/frame.css): the box
