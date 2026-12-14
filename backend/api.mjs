@@ -144,6 +144,7 @@ async function handleAuth(request, env, url) {
       headers: {
         Location: location,
         "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
         "Set-Cookie": `shipsite_oauth_state=${state}; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax`,
       },
     });
