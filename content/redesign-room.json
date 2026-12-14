@@ -2,17 +2,12 @@
   "title": "AI Room Design – Redesign Your Room From a Photo | Homedesignal Com",
   "description": "Upload a photo of your room and redesign your room in a new style with AI. Free on your device, walls and windows stay put, download without a watermark.",
   "h1": "AI Room Redesign – New Styles for Your Own Room Photo",
-  "heroText": "Redesign your room from a photo: pick one of four styles, set the strength, and the AI room design result is drawn in your browser — walls and windows in place, download watermark-free.",
+  "heroText": "Redesign your room from a photo with AI: pick a style, set the strength, download watermark-free.",
   "ctas": [
     {
       "label": "Redesign your room",
       "href": "/redesign-room/",
       "primary": true
-    },
-    {
-      "label": "See plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
@@ -24,30 +19,30 @@
     {
       "id": "styles",
       "title": "Styles You Can Pick",
-      "body": "Each style is a graded direction for your photo: it changes how the room reads, not where its walls and windows sit. What each one is actually for:",
+      "body": "Four styles ship with the tool, and each run applies the one you picked. What each one is for:",
       "items": [
         {
           "title": "Modern minimal",
-          "body": "For a busy room you want to feel calmer: cool, even light and a quiet palette pull attention off clutter and onto the space itself. The first try for small living rooms and rentals you are listing."
+          "body": "For a busy room you want to feel calmer. The grade levels the lighting across the frame and pares the palette back to plain surfaces, so clutter stops being the first thing the eye lands on. The first try for small living rooms and rentals you are listing."
         },
         {
           "title": "Scandinavian",
-          "body": "For a room darker than you want: brighter exposure and a warm pale cast preview what the space would look like with more daylight. The classic test for north-facing bedrooms."
+          "body": "For a room darker than you want to live in. The grade raises the brightness and tips the highlights warm — a preview of how the space would read with more daylight in it. The classic test for north-facing bedrooms."
         },
         {
           "title": "Industrial",
-          "body": "For a room you want to feel bolder: deeper contrast and desaturated colour give a loft-like read. Useful before you commit to dark furniture or a feature wall."
+          "body": "For a room you want to feel bolder. The grade darkens the whole frame, hardens shadow against highlight and mutes the colours toward concrete, steel and aged leather. Useful before you commit to dark furniture or a feature wall."
         },
         {
           "title": "Warm classic",
-          "body": "For rooms with wood in them: a warm, colour-rich grade makes floors, panelling and timber furniture read richer. A good check for parquet and older apartments."
+          "body": "For rooms with wood in them. The grade leans amber and deepens the tones already in the photo, so floors, panelling and timber furniture read warmer and heavier. A good check for parquet and older apartments."
         }
       ]
     },
     {
       "id": "on-your-device",
       "title": "The Boundary: Your Photo Never Leaves the Browser",
-      "body": "The free redesign is computed entirely in the browser you are using: your photo is decoded, graded and composed on your own device, and nothing is uploaded — no server, no queue, no stored copy. The one exception is deliberate: a paid cloud render, which you choose yourself, is the only path that sends your photo anywhere, and it sends it only to the site's own storage to make your sharper render. The free path never touches it. The [privacy policy](/privacy/) states the boundary in full."
+      "body": "The free redesign is computed entirely in the browser you are using: your photo is decoded, graded and composed on your own device, and nothing is uploaded — no server, no queue, no stored copy.\n\nThe [privacy policy](/privacy/) states the boundary in full: what the tool reads from your photo, what it never sends anywhere, and what happens to the result when you close the tab."
     },
     {
       "id": "details",
@@ -82,7 +77,7 @@
     },
     {
       "question": "Does the download have a watermark?",
-      "answer": "No. Both the free on-device result and the paid cloud render download without a watermark, so you can use the image for your own plans, mood boards or a contractor brief. The free download is one PNG named room-redesign-scandinavian.png and so on."
+      "answer": "No. The result downloads without a watermark, so you can use the image for your own plans, mood boards or a contractor brief. The download is one PNG named room-redesign-scandinavian.png and so on."
     },
     {
       "question": "What does the strength slider do?",
@@ -132,7 +127,7 @@
             "name": "Does the download have a watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Both the free on-device result and the paid cloud render download without a watermark."
+              "text": "No. The free on-device result downloads without a watermark."
             }
           },
           {

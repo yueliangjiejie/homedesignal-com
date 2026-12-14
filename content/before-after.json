@@ -16,27 +16,50 @@
   ],
   "sections": [
     {
-      "id": "what-real-redesign-changes",
-      "title": "What a Real AI Room Design Changes — and What It Must Not",
-      "body": "Every pair on this page is judged against one standard: a real redesign keeps the room's structure intact and changes only what decoration can change. If an output moves a window, invents a doorway or rearranges the floor plan, it is a fantasy picture of someone else's house — useless for deciding what to do with yours. That is the standard the tool itself is built around, and the one to hold the pairs below to.",
+      "id": "pairs",
+      "title": "Before and After: One Bedroom Pair, One Kitchen Pair",
+      "body": "Every pair on this page was made the same way: a real photo went into the site's own redesign tool, a strength and a style were set, and the after came back with the structure exactly where it started. Read each pair by tracing the fixed features first — windows, walls, cabinet runs, the bed's position — then judge what changed on the finish layer only. Two rooms, two different jobs: the kitchen tests whether a mostly built-in room survives a restyle, and the bedroom tests whether a mood change stays honest.",
       "items": [
         {
-          "title": "What stays fixed",
-          "body": "Walls, windows, doors, the room's proportions and the position of fixed features. In an honest output you can put the before and the after side by side and trace every structural line from one to the other."
+          "title": "The kitchen pair: layout locked, finishes updated",
+          "body": "A kitchen is mostly built-in structure, so it is the hardest test of the keep-the-structure promise. In this pair the layout is untouched — cabinets in the same positions, the window over the sink where it always was — while the finish layer changes: door styles, counter surface, colour scheme. That difference is a refacing project, not a gut remodel, and seeing it on an intact layout tells you which one your kitchen actually needs."
         },
         {
-          "title": "What changes",
-          "body": "Finishes, wall and furniture color, furniture style, textiles, lighting and mood — the things a decorator, or a weekend of painting and shopping, could actually change in your room."
-        },
-        {
-          "title": "How to read each pair",
-          "body": "Look first at the windows and walls in both frames. Once you confirm the structure matches, whatever style difference you see is what the tool did — and would do on your photo."
+          "title": "The bedroom pair: light and mood, footprint untouched",
+          "body": "Bedrooms live on light and mood, so this pair stays there: softer tones, warmer light, layered textiles — with the footprint and the window exactly as photographed. Nothing was added to or removed from the floor plan. For renters who cannot touch the structure anyway, this pair is the honest ceiling of the change: everything paint, lamps and textiles can do."
         }
       ]
     },
     {
-      "id": "living-room",
-      "title": "Living Room: One Photo, Three Strength Levels",
+      "id": "shoot-list",
+      "title": "How to Shoot the Before Photo: This Page's Own Checklist",
+      "body": "Every pair above started as an ordinary phone photo, and your result will match these examples only as far as your before photo lets the tool see the room. This page's own checklist, in the order that matters:",
+      "items": [
+        {
+          "title": "Stand square to the room",
+          "body": "Shoot straight-on from one end, not from a corner diagonal — a straight view is what makes the before and the after comparable frame for frame."
+        },
+        {
+          "title": "Let even daylight carry the room",
+          "body": "Shoot in daytime and turn the lights on. The restyle reads the room's light, so a dark or mixed-lit photo gives the style less to work with."
+        },
+        {
+          "title": "Get the whole room in frame",
+          "body": "Walls, window and floor should all be visible. What the frame cuts off, the redesign cannot show you a decision about."
+        },
+        {
+          "title": "Keep fixed features readable",
+          "body": "Windows, doors and built-ins are what you trace between the frames — shoot them clearly, and every pair on this page proves its honesty to you the same way."
+        },
+        {
+          "title": "One room per photo",
+          "body": "The tool redesigns a single room; an open-plan shot spanning two rooms splits the result across both."
+        }
+      ]
+    },
+    {
+      "id": "strength",
+      "title": "How the Strength Slider Changes the Same Room",
       "body": "The living room is where strength levels matter most, because \"a new look\" can mean anything from new cushions to a complete style swap. Below, one real living room photo was run through the tool three times at increasing strength — same room, same windows, same layout in every frame; only the strength setting moved.",
       "items": [
         {
@@ -54,32 +77,21 @@
       ]
     },
     {
-      "id": "kitchen",
-      "title": "Kitchen: Layout Locked, Finishes Updated",
-      "body": "Kitchens are the hardest test of the keep-the-structure promise, because a kitchen is mostly built-in structure: cabinet runs, counters, window positions. This pair shows one kitchen redesigned with the layout untouched — cabinets in the same positions, the window over the sink where it always was — while the finishes, countertop material and palette are updated.",
+      "id": "misconceptions",
+      "title": "Common Misconceptions: AI Doesn't Tear Down Walls or Move Windows",
+      "body": "The most common thing people expect from an AI room design tool is renovation — a wall moved, a doorway invented, the floor plan rearranged. That is exactly what this tool refuses to do, and the refusal is the point: an output that redraws your structure is a fantasy picture of someone else's house, useless for deciding what to do with yours. Where the boundary sits:",
       "items": [
         {
-          "title": "What to verify against the original",
-          "body": "Trace the cabinet runs and the window edges from the before photo to the after. They hold. What changed is the finish layer: door styles, counter surface, color scheme — the parts of a kitchen a refacing project changes, not a gut remodel."
+          "title": "Misconception: it can open up the floor plan",
+          "body": "Reality: it changes what a decorator — or a weekend of painting and shopping — could change: finishes, colour, furniture style, textiles, lighting and mood. Walls, windows, doors and proportions are fixed features it keeps in place, so every structural line traces from the before photo to the after."
         },
         {
-          "title": "Why that matters before a quote",
-          "body": "The difference between a refacing budget and a full-remodel budget is the biggest money question in any kitchen. Seeing finishes swapped on your intact layout is what tells you which one you actually need."
-        }
-      ]
-    },
-    {
-      "id": "bedroom",
-      "title": "Bedroom: Light and Mood, Footprint Untouched",
-      "body": "Bedrooms live or die on light and mood, so this pair is focused there: softer tones, gentler lighting, layered textiles — with the room's footprint and its window exactly as photographed. Nothing was added to or removed from the floor plan; the change is atmospheric.",
-      "items": [
-        {
-          "title": "Same walls, calmer room",
-          "body": "The bed stays where it is and the window stays where it is; what shifts is how the room feels at rest — calmer colors, warmer light, softer layers on the bed."
+          "title": "Misconception: a moved window means a smarter model",
+          "body": "Reality: it means a run to rerun. Occasional drift is a property of image generation, and it shows up most where the strength is set boldest. Treat a drifted frame like a bad print — rerun, and let the strength slider hold the result close to your photo."
         },
         {
-          "title": "The useful level for renters",
-          "body": "If you rent and can't touch the footprint anyway, a mood-level redesign like this shows what paint, lamps and textiles can do — the changes you are actually allowed to make."
+          "title": "Misconception: a pair is only as honest as its caption",
+          "body": "Reality: you can verify it yourself. Put the frames side by side, trace the windows and walls, and confirm the structure matches before you read the style difference — the same check the live tool below lets you make on your own photo."
         }
       ]
     },
@@ -96,16 +108,20 @@
     },
     {
       "id": "run-your-own",
-      "title": "Run Your Own Before and After",
-      "body": "Every pair above came out of the same upload flow you can use right here: upload a photo of your room, pick a style and a strength, and get your own before and after from the pipeline that produced these. The tool sits directly below — upload, choose, see the result. For interior photos the same tool lives at the [room redesign tool](/redesign-room/); for house exteriors, use the [exterior design tool](/exterior-design/).",
+      "title": "Upload a Photo and Try It Right Now",
+      "body": "Everything above came out of this site's browser-based room redesign, and the same tool sits directly below: you upload a photo, pick a style, set the strength slider, and the original and the redesigned room appear side by side behind a seam you can drag — with a download that carries no watermark. Nothing is sent to a server; your photo never leaves your browser. For interior photos the same tool lives at the [room redesign tool](/redesign-room/); for house exteriors, use the [exterior design tool](/exterior-design/).",
       "items": [
         {
-          "title": "What the free preview includes",
-          "body": "Your own photo, real outputs, downloads with no watermark and no artificial expiry. The free tier is the same tool, not a teaser."
+          "title": "Upload a photo",
+          "body": "One clear photo of a single room, straight from your phone — the checklist above is how the pairs on this page were shot."
         },
         {
-          "title": "What the paid tier adds",
-          "body": "Credit packs buy more redesigns, more styles and higher resolution — useful when you want many variants of a listing or a whole-house set. The free preview is never watermarked or cut short to push you there."
+          "title": "Pick a style and set the strength slider",
+          "body": "The style sets the direction; the slider sets how far the style takes the room, from a surface tidy to a full style change."
+        },
+        {
+          "title": "Compare side by side, download without a watermark",
+          "body": "The original and the redesigned room sit side by side behind a seam you can drag, and the download is yours to use — no watermark, nothing stored."
         }
       ]
     }
@@ -113,11 +129,11 @@
   "faq": [
     {
       "question": "What if a redesign moves a window or a wall anyway?",
-      "answer": "Generation is probabilistic, so structure can drift on individual outputs, most often at the boldest strength. If an output drifts, rerun at a lower strength — the strength slider exists to keep the result close to your photo."
+      "answer": "Individual outputs can drift — generation is probabilistic, and the misconceptions section above covers when that is most likely. The fix is built into the tool: drop the strength a step and rerun, which pulls the result back toward the photo you uploaded."
     },
     {
       "question": "What kind of photo gives results closest to these pairs?",
-      "answer": "An ordinary, straight-on phone photo of the room, taken in decent daylight, with the whole room in frame. The pairs on this page started as exactly that kind of photo — no staging, no professional photography."
+      "answer": "An ordinary, straight-on phone photo of the room, taken in decent daylight, with the whole room in frame. The pairs on this page started as exactly that kind of photo — no staging, no professional photography; the checklist above spells out the whole routine."
     }
   ]
 }

@@ -29,7 +29,7 @@ const figure = (
 const media: Readonly<Record<string, ReactNode>> = {
   // "one real living room photo was run through the tool three times":
   // the same room photo, the same style, three strengths of the live engine.
-  "living-room": (
+  strength: (
     <>
       {figure(
         "/images/before-after/living-room-strength-30.png",
@@ -54,7 +54,9 @@ const media: Readonly<Record<string, ReactNode>> = {
       )}
     </>
   ),
-  kitchen: figure(
+  pairs: (
+    <>
+      {figure(
     // Source photo: Naomi Hébert, "Kitchen (Unsplash).jpg", pre-2017-06-05
     // Unsplash upload via Wikimedia Commons, CC0 1.0 (verified on the
     // Commons file page); the after frame is this site's own engine output.
@@ -63,13 +65,15 @@ const media: Readonly<Record<string, ReactNode>> = {
     "Real tool output — strength 60 of 100, warm classic, layout untouched.",
     2566,
     850,
-  ),
-  bedroom: figure(
+      )}
+      {figure(
     "/images/before-after/bedroom-before-after.png",
     "Before and after: one bedroom photo redesigned into softer, warmer tones",
     "Real tool output — strength 45 of 100, warm classic: softer tones, warmer light.",
     3616,
     1205,
+      )}
+    </>
   ),
   exterior: figure(
     "/images/before-after/exterior-before-after.png",
