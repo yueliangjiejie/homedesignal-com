@@ -23,7 +23,7 @@
       "body": "One photo of a single room is all it needs. Choose a design style, get a redesigned image of the same room beside your original, and download it, watermark-free."
     },
     {
-      "body": "Upload one photo of a room, pick a style, and the tool returns a before-and-after of that same room, made in your browser in seconds. The free result needs no account and no sign-in, and it works best on a clear photo of a single room in even daylight — the [photo checklist](/redesign-room/#how-it-works) has the detail:",
+      "body": "Upload one photo of a room, pick a style, and the tool returns a before-and-after of that same room, made in your browser in seconds. The free result needs no account and no sign-in, and it works best on a clear photo of a single room in even daylight — the [file and strength details](/redesign-room/#details) have the hard limits:",
       "id": "how-it-works",
       "steps": [
         {
@@ -35,7 +35,7 @@
           "title": "Choose a style and strength"
         },
         {
-          "body": "Original and redesign sit side by side, split by a brass seam you can drag to check any detail. The download is one watermark-free PNG named room-redesign-<style>.png.",
+          "body": "Original and redesign sit side by side, split by a brass seam you can drag to check any detail. The download is one watermark-free PNG named room-redesign-scandinavian.png and so on.",
           "title": "Compare, then download"
         }
       ],
