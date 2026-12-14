@@ -5,6 +5,28 @@ import { interiorStyles } from "@/lib/redesign-engine";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
+import type { ReactNode } from "react";
+
+/** Key numbers for the privacy boundary, drawn from the section's own claim:
+ *  the redesign runs on the visitor's device, so nothing is uploaded or kept. */
+function BoundaryAside(): ReactNode {
+  const facts: [string, string][] = [
+    ["0", "uploads — nothing is sent to a server"],
+    ["100%", "of the work happens in your browser"],
+    ["0", "stored copies — gone when the tab closes"],
+  ];
+  return (
+    <dl>
+      {facts.map(([term, value]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** The room-redesign tool page: the tool first, then what this page alone
  *  decides — the styles' own angle, the privacy boundary, the hard file and
  *  strength limits — and the way back to the tool. */
@@ -32,6 +54,7 @@ export function RedesignRoomPage({ content }: NativeRouteProps) {
           faq={content.faq}
           closingAction={<a href="#tool">Redesign a room now.</a>}
           toolNode={<RedesignTool toolId="interior" styles={interiorStyles} strings={t} offer={null} />}
+          asides={{ "on-your-device": <BoundaryAside /> }}
         />
       </main>
       <SiteFooter />
