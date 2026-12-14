@@ -393,18 +393,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
-        {/* D06: the sign-in control navigates straight to Google's consent
-            page, so resolving accounts.google.com early (before any click)
-            keeps that hop light. No OAuth parameter lives here. */}
-        <link rel="preconnect" href="https://accounts.google.com" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://accounts.google.com" />
-        {/* W6-2: preload the font stylesheets so discovery does not wait for
-            HTML parse order — the single cheapest FOUT/CLS cut available
-            without self-hosting. display=swap already rides in each URL. */}
-        {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
-        {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        {/* No external origins in the markup: the site's font is
+            self-hosted (public/fonts, @font-face in app/globals.css) and
+            the sign-in control navigates to Google only on click, so no
+            link tag may point off-site (QA: no external dependencies). */}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />

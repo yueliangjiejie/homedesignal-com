@@ -1736,9 +1736,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/styles-scandi-room.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
