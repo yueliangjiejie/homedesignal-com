@@ -66,7 +66,7 @@ function packRow(item: PlanItem, perRenderLabel: string) {
   const credits = item.title.match(/\d+/)?.[0] ?? "";
   const per = price && credits ? `$${(Number(price.slice(1)) / Number(credits)).toFixed(2)}` : "";
   return {
-    tier: credits === "40" ? "renders-40" : "renders-100",
+    tier: credits === "40" ? "pack-40" : "pack-100",
     credits: credits ? `${credits} renders` : item.title,
     price,
     per: per ? `${per} ${perRenderLabel}` : "",
@@ -111,7 +111,7 @@ export function PlansBlock({
   strings: PlansStrings;
 }) {
   const [yearly, setYearly] = useState(false);
-  const [pack, setPack] = useState("renders-100");
+  const [pack, setPack] = useState("pack-100");
   const [free, starter, starterYearly, pro, proYearly, pack40, pack100] = items;
   if (!free || !starter || !starterYearly || !pro || !proYearly || !pack40 || !pack100) return null;
 
@@ -123,7 +123,7 @@ export function PlansBlock({
   const proY = priceLead(proYearly.body);
   const row40 = packRow(pack40, t.perRender);
   const row100 = packRow(pack100, t.perRender);
-  const selected = pack === "renders-40" ? row40 : row100;
+  const selected = pack === "pack-40" ? row40 : row100;
 
   return (
     <div className="plans">
@@ -160,7 +160,7 @@ export function PlansBlock({
           />
           <CheckoutLink
             className="plan-cta only-yearly"
-            plan="starter-yearly"
+            plan="starter-annual"
             label={t.planCtaStarterYearly}
           />
         </article>
@@ -171,39 +171,39 @@ export function PlansBlock({
           <p className="plan-price only-yearly">{proY.big}</p>
           <p className="plan-desc only-yearly">{proY.rest}</p>
           <CheckoutLink className="plan-cta only-monthly" plan="pro" label={t.planCtaProMonthly} />
-          <CheckoutLink className="plan-cta only-yearly" plan="pro-yearly" label={t.planCtaProYearly} />
+          <CheckoutLink className="plan-cta only-yearly" plan="pro-annual" label={t.planCtaProYearly} />
         </article>
         <article className="plan-card plan-card-packs">
           <h3>{t.packsTitle}</h3>
           <fieldset className="pack-rows">
             <legend className="plan-desc">{pack100.body.split(". ")[1] ?? "Cloud renders that never expire."}</legend>
             <label
-              className={pack === "renders-40" ? "pack-row is-selected" : "pack-row"}
+              className={pack === "pack-40" ? "pack-row is-selected" : "pack-row"}
               data-shipsite-plan-option=""
-              data-product="renders-40"
+              data-product="pack-40"
             >
               <input
                 type="radio"
                 name="pack-size"
-                value="renders-40"
-                checked={pack === "renders-40"}
-                onChange={() => setPack("renders-40")}
+                value="pack-40"
+                checked={pack === "pack-40"}
+                onChange={() => setPack("pack-40")}
               />
               <span className="pack-credits">{row40.credits}</span>
               <span className="pack-price">{row40.price}</span>
               <span className="pack-note">{row40.per}</span>
             </label>
             <label
-              className={pack === "renders-100" ? "pack-row is-selected" : "pack-row"}
+              className={pack === "pack-100" ? "pack-row is-selected" : "pack-row"}
               data-shipsite-plan-option=""
-              data-product="renders-100"
+              data-product="pack-100"
             >
               <input
                 type="radio"
                 name="pack-size"
-                value="renders-100"
-                checked={pack === "renders-100"}
-                onChange={() => setPack("renders-100")}
+                value="pack-100"
+                checked={pack === "pack-100"}
+                onChange={() => setPack("pack-100")}
               />
               <span className="pack-credits">{row100.credits}</span>
               <span className="pack-price">{row100.price}</span>
@@ -213,7 +213,7 @@ export function PlansBlock({
           <CheckoutLink
             className="plan-cta"
             plan={pack}
-            label={pack === "renders-40" ? t.planCtaPack40 : t.planCtaPack100}
+            label={pack === "pack-40" ? t.planCtaPack40 : t.planCtaPack100}
           />
         </article>
       </div>

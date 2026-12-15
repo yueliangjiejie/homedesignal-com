@@ -27,7 +27,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
     "data-product": product,
     "data-shipsite-cta": "",
     "data-shipsite-moment": "page",
-    "data-shipsite-offer": offer ?? product,
+    ...(offer ? { "data-shipsite-offer": offer, "data-offer": offer } : {}),
     rel: "nofollow",
   });
 
@@ -45,7 +45,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <a className="ss-secondary" {...ctaProps("pro")}>
               {ctas[1]?.label ?? "Get Pro"}
             </a>
-            <a className="ss-secondary" {...ctaProps("renders-100")}>
+            <a className="ss-secondary" {...ctaProps("pack-100")}>
               {ctas[2]?.label ?? "Buy 100 Renders"}
             </a>
           </div>
