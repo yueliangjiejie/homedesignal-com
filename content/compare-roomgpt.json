@@ -17,6 +17,24 @@
   ],
   "sections": [
     {
+      "id": "tool",
+      "title": "The same room, reproduced on both sides",
+      "steps": [
+        {
+          "title": "On RoomGPT",
+          "body": "Open [roomgpt.io](https://www.roomgpt.io/), sign in with Google, upload the photo, pick a theme — and spend the account's one free generation."
+        },
+        {
+          "title": "On this page",
+          "body": "Drop the same photo into the tool above, pick one of the six styles, set the strength slider from subtle to strong, and download the before-and-after PNG without a watermark — no account, nothing uploaded."
+        },
+        {
+          "title": "What to compare",
+          "body": "How far each result moves the room at its default strength, how long each pass takes, and what each side asks of you before the first result: an account here, only a photo there."
+        }
+      ]
+    },
+    {
       "id": "what-roomgpt-is",
       "title": "What RoomGPT is: an open-source demo",
       "body": "RoomGPT began as an open-source demo. Its [public repository](https://github.com/Nutlope/roomGPT) describes itself as the previous, open-source version of RoomGPT.io — small enough to clone and run — while the site itself grew into a paid product with accounts and payments.\n\nThe core loop that made it famous stays the same, and it is the reason sites like RoomGPT exist at all: you upload one room photo, a machine-learning model (ControlNet, hosted on Replicate) returns a redesigned variation of it, and you see your room in a different style in seconds."
@@ -115,24 +133,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "tool",
-      "title": "The same room, reproduced on both sides",
-      "steps": [
-        {
-          "title": "On RoomGPT",
-          "body": "Open [roomgpt.io](https://www.roomgpt.io/), sign in with Google, upload the photo, pick a theme — and spend the account's one free generation."
-        },
-        {
-          "title": "On this page",
-          "body": "Drop the same photo into the tool above, pick one of the six styles, set the strength slider from subtle to strong, and download the before-and-after PNG without a watermark — no account, nothing uploaded."
-        },
-        {
-          "title": "What to compare",
-          "body": "How far each result moves the room at its default strength, how long each pass takes, and what each side asks of you before the first result: an account here, only a photo there."
-        }
-      ]
     }
   ],
   "faq": [
