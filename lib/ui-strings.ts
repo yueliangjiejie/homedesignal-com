@@ -93,7 +93,7 @@ const primary = {
   billingLabel: "Billing period",
   billingMonthly: "Monthly",
   billingYearly: "Yearly",
-  billingSave: "Save 17% with yearly",
+  billingSave: "Save 17% vs the regular monthly price",
   planCtaFree: "Try the free preview",
   recommended: "Recommended",
   packsTitle: "One-time render packs",

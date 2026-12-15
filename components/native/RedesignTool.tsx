@@ -232,6 +232,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
           </label>
           <p className="well-hint">{t.photoHint}</p>
         </div>
+        </div>
 
         <Fields className="bench-fields">
           {locked ? null : (
@@ -290,6 +291,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
           </Field>
         </Fields>
 
+        <div className="bench-actions">
         <PrimaryAction
           className="bench-run"
           data-tool-action="primary"
@@ -310,6 +312,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
             {errorKey === "tooLarge" ? t.errorTooLarge : t.errorDecode}
           </p>
         ) : null}
+        </div>
 
         </div>
 

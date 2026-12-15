@@ -631,11 +631,28 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
    so choose, run, compare, adjust, download and start over share one
    1440x900 screen. Below that everything stacks, tool first. */
 @media (min-width: 1024px) {
+  /* One screen at 1440x900 before the run: the photo well keeps the left
+     column, the settings and the run action sit above the reveal in the
+     right one, so the whole choose → run loop ends inside the first
+     viewport on the tool and comparison pages alike. */
   .bench {
-    grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    grid-template-areas:
+      "controls fields"
+      "controls actions"
+      "controls stage";
     column-gap: 28px;
     align-items: start;
   }
+  .bench-controls { grid-area: controls; }
+  .bench-fields {
+    grid-area: fields;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+  .bench-fields .ss-field { grid-column: auto / span 1; }
+  .bench-actions { grid-area: actions; max-inline-size: 30rem; }
+  .bench-stage { grid-area: stage; }
   .compare-img { max-height: 400px; }
   /* Billing at a glance: the strip of steps under the plans' notes. */
   .pay-flow ol {
