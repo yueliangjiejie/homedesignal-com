@@ -105,7 +105,6 @@ const primary = {
   planCtaPack40: "Buy 40 renders — $9",
   planCtaPack100: "Buy 100 renders — $19",
   billingPortal: "Manage or cancel your plan",
-  tableCheckedNote: "Prices checked",
   tableCheckedNote: "Prices and limits checked",
   pricingNote: "The free preview needs no account — [try it now](/redesign-room/).",
 
