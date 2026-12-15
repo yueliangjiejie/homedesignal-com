@@ -5,8 +5,9 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
-import { CompareHomeDesignAiPage } from "./CompareHomeDesignAiPage";
+import { AiHomeDesignGeneratorPage } from "./AiHomeDesignGeneratorPage";
 import { BeforeAfterPage } from "./BeforeAfterPage";
+import { CompareHomeDesignAiPage } from "./CompareHomeDesignAiPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./LegalPage";
 import ExteriorDesignPage from "./ExteriorDesignPage";
@@ -29,6 +30,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/ai-home-design-generator/": AiHomeDesignGeneratorPage,
   "/before-after/": BeforeAfterPage,
   "/compare/home-design-ai/": CompareHomeDesignAiPage,
   "/compare/roomgpt/": CompareHomeDesignAiPage,

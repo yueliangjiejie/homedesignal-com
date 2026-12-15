@@ -1,35 +1,25 @@
 {
-  "title": "Cookie Policy – Homedesignal Com",
-  "description": "How Homedesignal Com uses cookies: the free room redesign runs on your device and sets none, and how to control cookies in your browser.",
+  "title": "Cookie Policy — Homedesignal Com",
+  "description": "Cookie Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page explains what cookies Homedesignal Com uses and how to control them in your browser. The short answer: the free tool itself sets none.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for Homedesignal Com. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What this site sets",
-      "body": "The free room redesign runs on your own device, so using it sets no cookies and sends nothing anywhere. When you buy a plan, our payment provider handles checkout under its own policies, and sign-in that comes with a purchase uses the session needed to keep you logged in."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "Every browser lets you block or delete cookies in its settings, usually under Privacy or Site Data. Blocking them does not affect the free tool. If a question remains after a purchase, write to us through the form on the contact page and include the email you used at checkout."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
-    }
+    "dateModified": "2026-12-15"
   }
 }

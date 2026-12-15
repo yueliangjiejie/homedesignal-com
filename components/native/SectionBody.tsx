@@ -3,12 +3,14 @@
 // table where the copy carries one, and the FAQ as one section of details.
 // The last "closing" section gets the band and one action back to the tool.
 import { Section, Points, type Point } from "@/components/Layout";
+import { DerivedPicture } from "@/components/site/DerivedPicture";
 import type { ReactNode } from "react";
 
 type Item = { title?: string; body?: string };
 type Step = { title?: string; body?: string };
 type TableBlock = { caption?: string; columns?: string[]; rows?: { cells: string[] }[]; lastCheckedAt?: string };
-type CopySection = { id: string; title?: string; body?: string; items?: Item[]; steps?: Step[]; table?: TableBlock };
+type SectionImage = { src: string; alt: string; credit?: string; sourceUrl?: string };
+type CopySection = { id: string; title?: string; body?: string; items?: Item[]; steps?: Step[]; table?: TableBlock; image?: SectionImage };
 type Faq = { question: string; answer: string };
 
 /** Copy may carry plain markdown links ([text](href)) and bold (**text**); render them as real anchors and strong text. */
@@ -56,6 +58,29 @@ export function renderCopyBody(s: string | undefined): ReactNode | undefined {
 
 const words = (s?: string): ReactNode => (s ? renderCopy(s) : undefined);
 
+/** A section's own approved photo, rendered as evidence: the picture under the
+ *  words it proves, with its credit line and a link to the source. */
+function ContentFigure({ image }: { image: SectionImage }) {
+  return (
+    <figure className="media-figure">
+      <DerivedPicture src={image.src} alt={image.alt} sizes="(max-width: 700px) 92vw, 680px" />
+      <figcaption>
+        {image.credit ? (
+          <>
+            {image.credit}
+            {image.sourceUrl ? (
+              <>
+                {" · "}
+                <a href={image.sourceUrl}>source</a>
+              </>
+            ) : null}
+          </>
+        ) : null}
+      </figcaption>
+    </figure>
+  );
+}
+
 export function PageSections({
   sections,
   faq,
@@ -85,7 +110,7 @@ export function PageSections({
       <Section key={s.id} id={s.id} title={words(s.title)} band={s.id === "closing"} aside={asides?.[s.id]}>
         {s.id === "tool" && toolNode ? toolNode : s.body ? renderCopyBody(s.body) : null}
         {points ? <Points items={points} /> : null}
-        {media?.[s.id] ?? null}
+        {media?.[s.id] ?? (s.image ? <ContentFigure image={s.image} /> : null)}
         {s.steps?.length ? (
           <Points
             ordered

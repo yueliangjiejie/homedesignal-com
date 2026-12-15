@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 /**
- * The pricing plans: three cards side by side — Free, Pro (the contract's
- * highlighted tier, carrying the billing toggle's monthly and yearly variants
- * — both stay in the HTML) and the credit pack. Selling is live: every paid
- * tier carries its own checkout link (/api/pay/checkout?plan=<tier id>,
- * rel="nofollow"), and the billing toggle only switches which set shows —
- * both the monthly and the yearly link stay in the page's HTML. The
- * comparison table follows the grid.
+ * The pricing plans, on the approved drawing: one screen, columns side by
+ * side — the free preview, the subscriptions (Starter recommended, Pro as
+ * the anchor, one monthly/yearly toggle switching both; both sets stay in
+ * the HTML) and the render packs as a credit ladder (labelled rows with
+ * their per-render price; one checkout link that buys the selected size).
+ * Starter opens on its $4 first-month intro with the regular $9.99 struck;
+ * struck prices are only prices the contract really charges.
  */
 
 export type PlanItem = { title: string; body: string };
@@ -25,18 +25,80 @@ export type PlansStrings = {
   billingMonthly: string;
   billingYearly: string;
   billingSave: string;
+  recommended: string;
+  packsTitle: string;
+  perRender: string;
   planCtaFree: string;
+  planCtaStarterMonthly: string;
+  planCtaStarterYearly: string;
   planCtaProMonthly: string;
   planCtaProYearly: string;
-  planCtaPack: string;
+  planCtaPack40: string;
+  planCtaPack100: string;
   billingPortal: string;
   tableCheckedNote: string;
 };
 
-/** "$13 a month. 640 cloud renders…" → ["$13 a month.", "640 cloud renders…"] */
-function splitBody(body: string): [string, string] {
-  const i = body.indexOf(". ");
-  return i === -1 ? [body, ""] : [body.slice(0, i + 1), body.slice(i + 2)];
+/** "$4 for your first month…" → big "$4", rest "for your first month…" */
+function priceLead(body: string): { big: string; rest: string } {
+  const m = body.match(/^\$[\d.]+(?:\s*\/mo)?/);
+  if (!m) return { big: "", rest: body };
+  return { big: m[0], rest: body.slice(m[0].length).replace(/^\s*/, "") };
+}
+
+/** The rest of an intro sentence, with the regular price after "then" struck. */
+function withStruck(rest: string): ReactNode {
+  const parts = rest.split(/(then \$[\d.]+\/mo)/);
+  return parts.map((part, i) =>
+    /^then \$[\d.]+\/mo$/.test(part) ? (
+      <span key={i}>
+        then <s className="plan-strike">{part.slice(5)}</s>
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+/** "$9 once. 40 cloud renders…" → price, credits and the per-render note. */
+function packRow(item: PlanItem, perRenderLabel: string) {
+  const price = item.body.match(/^\$[\d.]+/)?.[0] ?? "";
+  const credits = item.title.match(/\d+/)?.[0] ?? "";
+  const per = price && credits ? `$${(Number(price.slice(1)) / Number(credits)).toFixed(2)}` : "";
+  return {
+    tier: credits === "40" ? "renders-40" : "renders-100",
+    credits: credits ? `${credits} renders` : item.title,
+    price,
+    per: per ? `${per} ${perRenderLabel}` : "",
+    body: item.body,
+  };
+}
+
+function CheckoutLink({
+  plan,
+  offer,
+  label,
+  className,
+}: {
+  plan: string;
+  offer?: string;
+  label: string;
+  className: string;
+}) {
+  return (
+    <a
+      className={className}
+      href={`/api/pay/checkout?plan=${plan}${offer ? `&offer=${offer}` : ""}`}
+      data-shipsite-checkout=""
+      data-product={plan}
+      data-shipsite-cta=""
+      data-shipsite-moment="page"
+      data-shipsite-offer={offer ?? plan}
+      rel="nofollow"
+    >
+      {label}
+    </a>
+  );
 }
 
 export function PlansBlock({
@@ -49,12 +111,20 @@ export function PlansBlock({
   strings: PlansStrings;
 }) {
   const [yearly, setYearly] = useState(false);
-  const [free, pro, proYearly, pack] = items;
-  if (!free || !pro || !proYearly || !pack) return null;
-  const [freePrice, freeDesc] = splitBody(free.body);
-  const [proPrice, proDesc] = splitBody(pro.body);
-  const [yearlyPrice, yearlyDesc] = splitBody(proYearly.body);
-  const [packPrice, packDesc] = splitBody(pack.body);
+  const [pack, setPack] = useState("renders-100");
+  const [free, starter, starterYearly, pro, proYearly, pack40, pack100] = items;
+  if (!free || !starter || !starterYearly || !pro || !proYearly || !pack40 || !pack100) return null;
+
+  const freePrice = free.title.split("—").pop()?.trim() ?? "$0";
+  const freeTitle = free.title.split("—")[0]?.trim() ?? free.title;
+  const intro = priceLead(starter.body);
+  const starterY = priceLead(starterYearly.body);
+  const proPrice = priceLead(pro.body);
+  const proY = priceLead(proYearly.body);
+  const row40 = packRow(pack40, t.perRender);
+  const row100 = packRow(pack100, t.perRender);
+  const selected = pack === "renders-40" ? row40 : row100;
+
   return (
     <div className="plans">
       <div className="bill-toggle" role="group" aria-label={t.billingLabel}>
@@ -68,25 +138,83 @@ export function PlansBlock({
       </div>
       <div className="plans-grid" data-billing={yearly ? "yearly" : "monthly"}>
         <article className="plan-card">
-          <h3>{free.title}</h3>
+          <h3>{freeTitle}</h3>
           <p className="plan-price">{freePrice}</p>
-          <p className="plan-desc">{freeDesc}</p>
+          <p className="plan-desc">{free.body}</p>
           <a className="plan-cta plan-cta-ghost" href="/redesign-room/">{t.planCtaFree}</a>
         </article>
         <article className="plan-card plan-card-featured">
-          <h3>{pro.title}</h3>
-          <p className="plan-price only-monthly">{proPrice}</p>
-          <p className="plan-desc only-monthly">{proDesc}</p>
-          <p className="plan-price only-yearly">{yearlyPrice}</p>
-          <p className="plan-desc only-yearly">{yearlyDesc}</p>
-          <a className="plan-cta plan-cta-ghost only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro" data-shipsite-checkout data-product="pro" rel="nofollow">{t.planCtaProMonthly}</a>
-          <a className="plan-cta plan-cta-ghost only-yearly" href="/api/pay/checkout?plan=pro-annual" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro-annual" data-shipsite-checkout data-product="pro-annual" rel="nofollow">{t.planCtaProYearly}</a>
+          <p className="plan-badge">{t.recommended}</p>
+          <h3>{starter.title}</h3>
+          <p className="plan-price only-monthly">
+            {intro.big} <s className="plan-strike">$9.99</s>
+          </p>
+          <p className="plan-desc only-monthly">{withStruck(intro.rest)}</p>
+          <p className="plan-price only-yearly">{starterY.big}</p>
+          <p className="plan-desc only-yearly">{starterY.rest}</p>
+          <CheckoutLink
+            className="plan-cta only-monthly"
+            plan="starter"
+            offer="starter-intro"
+            label={t.planCtaStarterMonthly}
+          />
+          <CheckoutLink
+            className="plan-cta only-yearly"
+            plan="starter-yearly"
+            label={t.planCtaStarterYearly}
+          />
         </article>
         <article className="plan-card">
-          <h3>{pack.title}</h3>
-          <p className="plan-price">{packPrice}</p>
-          <p className="plan-desc">{packDesc}</p>
-          <a className="plan-cta plan-cta-ghost" href="/api/pay/checkout?plan=pack" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pack" data-shipsite-checkout data-product="pack" rel="nofollow">{t.planCtaPack}</a>
+          <h3>{pro.title}</h3>
+          <p className="plan-price only-monthly">{proPrice.big}</p>
+          <p className="plan-desc only-monthly">{proPrice.rest}</p>
+          <p className="plan-price only-yearly">{proY.big}</p>
+          <p className="plan-desc only-yearly">{proY.rest}</p>
+          <CheckoutLink className="plan-cta only-monthly" plan="pro" label={t.planCtaProMonthly} />
+          <CheckoutLink className="plan-cta only-yearly" plan="pro-yearly" label={t.planCtaProYearly} />
+        </article>
+        <article className="plan-card plan-card-packs">
+          <h3>{t.packsTitle}</h3>
+          <fieldset className="pack-rows">
+            <legend className="plan-desc">{pack100.body.split(". ")[1] ?? "Cloud renders that never expire."}</legend>
+            <label
+              className={pack === "renders-40" ? "pack-row is-selected" : "pack-row"}
+              data-shipsite-plan-option=""
+              data-product="renders-40"
+            >
+              <input
+                type="radio"
+                name="pack-size"
+                value="renders-40"
+                checked={pack === "renders-40"}
+                onChange={() => setPack("renders-40")}
+              />
+              <span className="pack-credits">{row40.credits}</span>
+              <span className="pack-price">{row40.price}</span>
+              <span className="pack-note">{row40.per}</span>
+            </label>
+            <label
+              className={pack === "renders-100" ? "pack-row is-selected" : "pack-row"}
+              data-shipsite-plan-option=""
+              data-product="renders-100"
+            >
+              <input
+                type="radio"
+                name="pack-size"
+                value="renders-100"
+                checked={pack === "renders-100"}
+                onChange={() => setPack("renders-100")}
+              />
+              <span className="pack-credits">{row100.credits}</span>
+              <span className="pack-price">{row100.price}</span>
+              <span className="pack-note">{row100.per}</span>
+            </label>
+          </fieldset>
+          <CheckoutLink
+            className="plan-cta"
+            plan={pack}
+            label={pack === "renders-40" ? t.planCtaPack40 : t.planCtaPack100}
+          />
         </article>
       </div>
       <p className="plans-manage">

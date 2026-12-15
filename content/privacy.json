@@ -29,6 +29,11 @@
       "id": "your-rights",
       "title": "Your choices and requests",
       "body": "You can ask what data is held about you, ask for it to be deleted, or withdraw consent at any time. Use the message form on the [contact page](/contact/) and say what you are asking for; deletion requests are carried out and confirmed. If a result or a statement on this site looks wrong, the same form reaches the owner."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "faq": [
