@@ -314,8 +314,6 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
         ) : null}
         </div>
 
-        </div>
-
         <div className="bench-stage">
         {busy ? (
           <div className="stage-working" role="status">
