@@ -286,6 +286,9 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
    column so their words and buttons keep their room. */
 @media (max-width: 700px) {
   .plans-grid { grid-template-columns: 1fr; }
+  /* One closing group, one width: stacked calls to action fill the column
+     alike instead of hugging their own labels at different widths. */
+  .ss-closing-action > a, .ss-closing-action > button { flex: 1 1 100%; }
   .plans .price-table thead {
     position: absolute; width: 1px; height: 1px; margin: -1px;
     padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -380,7 +383,7 @@ figure figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
   width: auto; min-inline-size: 0;
   min-height: 44px; padding: 8px 20px; font-size: 15px;
   background: var(--surface); color: var(--muted);
-  box-shadow: inset 0 0 0 1.5px var(--secondary);
+  border: 1.5px solid var(--secondary);
   opacity: 0.85;
 }
 .tool-note { margin: 0; font-size: 14.5px; color: var(--text); }
