@@ -1,0 +1,161 @@
+{
+ "collection": "design-styles",
+ "observedAt": "2026-12-15T04:46:01.586Z",
+ "recordCount": 14,
+ "records": [
+  {
+   "name": "Modern Minimal",
+   "fields": {
+    "materials": "Smooth, flat-front cabinetry and uncluttered counters — every surface either works or disappears into the wall",
+    "palette": "Whites and greys, with at most one accent color",
+    "lines": "Straight edges, everything square to the room, hardware hidden or absent",
+    "lighting": "Recessed or linear fixtures you barely notice — the light is even",
+    "identifying-features": "No clutter on surfaces, no visible handles, no pattern for its own sake",
+    "design-philosophy": "Treats empty space as part of the design",
+    "troubleshooting-note": "If the room feels busy, it is almost always the palette that broke"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Japandi",
+   "fields": {
+    "origin": "Japanese–Scandinavian blend",
+    "character": "The calm of Nordic lightness with the Japanese discipline of fewer, better objects",
+    "materials": "Pale warm wood, paper and linen textures, handmade ceramics — natural surfaces, imperfect on purpose",
+    "palette": "Warm neutrals: oatmeal, clay, soft black",
+    "lines": "Low-slung furniture with clean but softened edges; the eye travels across the room, not up it",
+    "lighting": "Warm and diffused — pools of light from lamps at seating height rather than one bright overhead",
+    "suits": "Small rooms and renters",
+    "in-room-effect": "Low furniture, visible warm wood, and a room that seems to exhale"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Scandinavian",
+   "fields": {
+    "origin": "Built for long dark winters, so its whole logic is to grab and multiply light",
+    "materials": "Light woods everywhere — pale floors, birch and ash furniture — kept natural rather than stained dark",
+    "palette": "White walls as the base, with one or two muted colors doing quiet work",
+    "textiles": "Cozy and functional: wool throws, simple cushions, a rug you actually walk on",
+    "lighting": "Layered lamps fighting the dark season — several warm light sources instead of one ceiling fixture",
+    "suits": "The most forgiving style for an ordinary room with ordinary windows",
+    "in-room-effect": "The room seems to hold onto daylight, brightness feeling warm rather than clinical"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Industrial Loft",
+   "fields": {
+    "character": "Makes a feature of structure other styles hide: brick exposed, pipes and ducts visible, metal doing decorative work",
+    "materials": "Exposed brick, raw concrete or worn wood, and black metal window frames and shelving",
+    "palette": "Browns, greys and blacks — the colors the materials already are, with almost nothing painted over them",
+    "lines": "Open structure: high ceilings left visible, ducts and pipes accepted as part of the room's geometry",
+    "lighting": "Metal pendants and bare-bulb fixtures — light fixtures you can name as objects, not recessed fittings",
+    "works-best-in": "Rooms that already have something honest to show — decent ceiling height, an old radiator, good light",
+    "in-room-effect": "Raw surfaces paired with black metal frames and substantial, simple furniture"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Farmhouse",
+   "fields": {
+    "leaning": "Rural and practical",
+    "audience": "Owners who want classic over trendy",
+    "materials": "Natural wood, stone, and shaker-style cabinetry",
+    "palette": "Warm creams, sage, deep reds and navy — colors with history",
+    "lines": "Substantial furniture, symmetric arrangements, detail at the edges: trim, hardware, a proper mantel",
+    "lighting": "Warm fixtures with presence — a statement pendant or table lamps with shades",
+    "room-test": "Does it look like it has been loved for years, not installed last month",
+    "character": "Rooms that read as warm, familiar and character-rich rather than styled for a photo"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Traditional",
+   "fields": {
+    "leaning": "Formal symmetry and detail",
+    "audience": "Owners who want classic over trendy",
+    "materials": "Natural wood, stone; moldings and panelled doors carry the character",
+    "palette": "Warm creams, sage, deep reds and navy — colors with history",
+    "lines": "Substantial furniture, symmetric arrangements, detail at the edges: trim, hardware, a proper mantel",
+    "lighting": "Warm fixtures with presence — a statement pendant or table lamps with shades",
+    "room-test": "Does it look like it has been loved for years, not installed last month",
+    "character": "Rooms that read as warm, familiar and character-rich rather than styled for a photo"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Coastal",
+   "fields": {
+    "character": "Chases the airy feel of a seaside house; built from texture and light rather than strict rules",
+    "materials-and-palette": "Light cottons and linen, whitewashed surfaces, whites and blues",
+    "in-room-effect": "Brightness and lightness — a room that feels like a window is always open somewhere",
+    "lines": "Loose and informal: seating pulled into conversations, nothing rigidly square to the walls",
+    "lighting": "Natural light is the main fixture — sheer coverings, mirrors bouncing daylight, warm lamps filling only the corners",
+    "ease": "Easy to start and easy to get half-right"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Bohemian",
+   "fields": {
+    "character": "Layers collected, lived-in pieces until the room feels like you; built from texture and light rather than strict rules",
+    "materials-and-palette": "Rattan, layered patterned textiles, plants, and warm earthy colors — collected over time, not bought as a set",
+    "in-room-effect": "Layered warmth",
+    "lines": "Loose and informal: seating pulled into conversations, nothing rigidly square to the walls",
+    "lighting": "Natural light is the main fixture — sheer coverings, mirrors bouncing daylight, warm lamps filling only the corners",
+    "ease": "Easy to start and easy to get half-right"
+   },
+   "sourceUrl": "https://homedesignal.com/styles/"
+  },
+  {
+   "name": "Warm classic",
+   "fields": {
+    "for": "Rooms with wood in them",
+    "effect": "The grade leans amber and deepens the tones already in the photo, so floors, panelling and timber furniture read warmer and heavier",
+    "use-case": "A good check for parquet and older apartments"
+   },
+   "sourceUrl": "https://homedesignal.com/redesign-room/"
+  },
+  {
+   "name": "Photo formats",
+   "fields": {
+    "the-limit": "JPG, PNG and WebP",
+    "what-it-means": "The three formats phones and cameras save; anything else is refused with a message"
+   },
+   "sourceUrl": "https://homedesignal.com/redesign-room/"
+  },
+  {
+   "name": "Maximum file size",
+   "fields": {
+    "the-limit": "30 MB per photo",
+    "what-it-means": "Bigger files are refused; a straight phone photo sits well under the limit"
+   },
+   "sourceUrl": "https://homedesignal.com/redesign-room/"
+  },
+  {
+   "name": "Longest edge",
+   "fields": {
+    "the-limit": "Scaled to 1800 px",
+    "what-it-means": "A very large photo is fitted to the workable size automatically; smaller photos are left alone"
+   },
+   "sourceUrl": "https://homedesignal.com/redesign-room/"
+  },
+  {
+   "name": "Strength slider",
+   "fields": {
+    "the-limit": "Runs 10–100, starts at 50",
+    "what-it-means": "Lower keeps more of your original light and colour; higher takes the style further"
+   },
+   "sourceUrl": "https://homedesignal.com/redesign-room/"
+  },
+  {
+   "name": "The download",
+   "fields": {
+    "the-limit": "One PNG file, room-redesign-scandinavian.png and so on, watermark-free",
+    "what-it-means": "Original and redesign in one image; the photo on your device is never changed"
+   },
+   "sourceUrl": "https://homedesignal.com/redesign-room/"
+  }
+ ]
+}

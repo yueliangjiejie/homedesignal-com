@@ -1,61 +1,35 @@
 {
-  "title": "Cookie Policy — Homedesignal Com",
-  "description": "Cookie Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Notice",
-  "heroText": "This page states the cookie policy for Homedesignal Com. Practices change only after this page is updated.",
-  "ctas": [],
-  "sections": [
+  "title": "Cookie Policy – Homedesignal Com",
+  "description": "How Homedesignal Com uses cookies: the free room redesign runs on your device and sets none, and how to control cookies in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "This page explains what cookies Homedesignal Com uses and how to control them in your browser. The short answer: the free tool itself sets none.",
+  "ctas": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they are set, and you will be able to block them in your browser settings at any time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and brand names belong to their respective owners and are used for identification only."
-    },
-    {
-      "id": "cookies-we-use",
-      "title": "The cookies this site sets",
-      "body": "Two kinds. Nothing here follows you to other websites, and nothing is used to build an advertising profile.",
-      "items": [
-        {
-          "title": "Strictly necessary",
-          "body": "A short-lived session cookie set only after you sign in or buy, so the site remembers you between pages. Without an account you never receive it."
-        },
-        {
-          "title": "Preference",
-          "body": "A small entry that remembers choices you made, such as a design style you picked last time, so you do not have to choose it again."
-        }
-      ]
-    },
-    {
-      "id": "your-control",
-      "title": "How to control cookies",
-      "body": "Every browser lets you view, block and delete cookies in its settings, and clearing them never breaks the free tool. For the rest of how your data is handled, see the [privacy policy](/privacy/) and the [terms of service](/terms/).",
-      "items": [
-        {
-          "title": "Delete everything",
-          "body": "Clearing site data in your browser removes every cookie this site set. You simply sign in again next time you need your account."
-        }
-      ]
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
     }
   ],
-  "faq": [
+  "sections": [
     {
-      "question": "Do cookies store my photos?",
-      "answer": "No. Photos you upload for a free redesign never leave your device, and cookie storage is never used for image data. Saved cloud results live in your account, not in a cookie."
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "The free room redesign runs on your own device, so using it sets no cookies and sends nothing anywhere. When you buy a plan, our payment provider handles checkout under its own policies, and sign-in that comes with a purchase uses the session needed to keep you logged in."
     },
     {
-      "question": "Do you use advertising or tracking cookies?",
-      "answer": "No. This site sets no advertising, analytics or cross-site tracking cookies. The only cookies are the session and preference cookies described above."
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies in its settings, usually under Privacy or Site Data. Blocking them does not affect the free tool. If a question remains after a purchase, write to us through the form on the contact page and include the email you used at checkout."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-12"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Homedesignal Com",
+      "url": "https://homedesignal.com/"
+    }
   }
 }
