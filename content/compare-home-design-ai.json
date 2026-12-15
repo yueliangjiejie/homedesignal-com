@@ -32,7 +32,7 @@
         }
       ],
       "table": {
-        "caption": "Homedesignal Com vs Home-Design.ai, as read on 15 December 2026",
+        "caption": "Homedesignal Com vs Home-Design.ai, feature by feature",
         "columns": [
           "Homedesignal Com",
           "Home-Design.ai"
@@ -136,8 +136,7 @@
             "observedAt": "2026-12-15",
             "sourceUrl": "https://home-design.ai/pricing"
           }
-        ],
-        "lastCheckedAt": "2026-12-15"
+        ]
       }
     },
     {

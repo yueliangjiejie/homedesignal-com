@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import { AiHomeDesignGeneratorPage } from "./AiHomeDesignGeneratorPage";
 import { BeforeAfterPage } from "./BeforeAfterPage";
 import { CompareHomeDesignAiPage } from "./CompareHomeDesignAiPage";
+import { CompareRoomGptPage } from "./CompareRoomGptPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./LegalPage";
 import ExteriorDesignPage from "./ExteriorDesignPage";
@@ -33,7 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/ai-home-design-generator/": AiHomeDesignGeneratorPage,
   "/before-after/": BeforeAfterPage,
   "/compare/home-design-ai/": CompareHomeDesignAiPage,
-  "/compare/roomgpt/": CompareHomeDesignAiPage,
+  "/compare/roomgpt/": CompareRoomGptPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/exterior-design/": ExteriorDesignPage,
