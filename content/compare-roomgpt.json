@@ -1,8 +1,8 @@
 {
-  "title": "Homedesignal Com vs RoomGPT: Free & Privacy Compared",
-  "description": "RoomGPT asks for a Google sign-in before any design. Homedesignal Com redesigns your room free on your own device, with a before and after view and no account.",
-  "h1": "Homedesignal Com vs RoomGPT: Which Fits Your Redesign",
-  "heroText": "RoomGPT asks you to sign in with Google and gives one free generation; on its own sign-in page it states exactly that. Homedesignal Com redesigns your room free, right in your browser: no account, no count, your photo never leaves your device. You get a before and after view of the same room and can try a scandinavian interior, a modern farmhouse or any other style as many times as you like. If you want a high-resolution cloud render later, the paid plans sell those separately.",
+  "title": "RoomGPT Alternatives: Free, No Sign-In, Compared with Homedesignal Com",
+  "description": "RoomGPT is the open-source demo behind roomgpt.io. See how it compares with a roomgpt alternative free of sign-ins and watermarks that runs in your own browser.",
+  "h1": "RoomGPT Alternative: Homedesignal Com vs RoomGPT",
+  "heroText": "RoomGPT started as an open-source demo: upload one room photo, get a redesigned room back. RoomGPT.io, the product, asks you to sign in with Google and renders in the cloud. This page checks it item by item against Homedesignal Com, a roomgpt alternative free to use that redraws your photo in your own browser — no sign-in, no count, no watermark on the download.",
   "ctas": [
     {
       "label": "Redesign my room free",
@@ -17,19 +17,68 @@
   ],
   "sections": [
     {
-      "id": "quick-comparison",
-      "title": "The short version",
-      "body": "Both tools turn a photo of your room into a redesigned version. The differences that decide it are sign-in, where the work runs, and what the free use gives you.",
+      "id": "what-roomgpt-is",
+      "title": "What RoomGPT is: an open-source demo",
+      "body": "RoomGPT began as an open-source project. The repository at github.com/Nutlope/roomGPT is MIT-licensed, counts about 10.7k stars, and describes itself as \"the previous and open source version of RoomGPT.io (a paid SaaS product)\". The demo's idea is the one the whole category now follows: upload a photo of your room, pick a theme, and ControlNet on Replicate draws a variation of the same room in the cloud.\n\nRoomGPT.io is the paid product built on that demo: its homepage promises \"Transform any room with just one photo\" and claims over four million users. Knowing the split answers most questions about sites like RoomGPT — the open-source code you can self-host, and the hosted service you sign in to, are two different things with two different sets of limits."
+    },
+    {
+      "id": "roomgpt-strengths",
+      "title": "Where RoomGPT does well",
+      "body": "An honest comparison starts with what the other side does well.",
+      "items": [
+        {
+          "title": "One photo is the whole interface",
+          "body": "The idea needs no explanation, which is why it spread: one room photo in, one redesigned room out. ControlNet keeps the room's structure, so the result stays recognisably your room."
+        },
+        {
+          "title": "The demo is genuinely open source",
+          "body": "The MIT licence means anyone can read the code and self-host the demo on their own Replicate account. Few tools in this category offer that."
+        },
+        {
+          "title": "It defined the category",
+          "body": "With a claimed four million users, RoomGPT set the expectations every roomgpt ai alternative is measured against — including this site's tool."
+        }
+      ]
+    },
+    {
+      "id": "roomgpt-limits",
+      "title": "Where it falls short on your own photo",
+      "body": "The same design choices that make RoomGPT simple put limits between you and your own photo.",
+      "items": [
+        {
+          "title": "A Google sign-in comes first",
+          "body": "Its own sign-in page requires creating an account with Google before you can design anything, so the first result is already tied to a sign-in."
+        },
+        {
+          "title": "Your photo leaves your device",
+          "body": "Generation runs on cloud GPUs, so a photo of your home is uploaded before any redesign happens."
+        },
+        {
+          "title": "Free use is one generation",
+          "body": "The sign-in page states one free generation after the Google account; its paid prices are not stated on that public page."
+        },
+        {
+          "title": "Themes, not a strength you control",
+          "body": "You pick a theme from a preset list. There is no slider for how strongly the redesign changes your room, and no on-device preview before you spend your free generation."
+        }
+      ]
+    },
+    {
+      "id": "roomgpt-vs-homedesignal",
+      "title": "Item by item: RoomGPT and Homedesignal Com",
+      "body": "The rows below check the two on what actually decides the choice. RoomGPT facts come from its own public pages as read on 15 December 2026; where its public pages state nothing, the row says so instead of guessing.",
       "table": {
-        "caption": "Homedesignal Com and RoomGPT side by side (checked 15 Dec 2026)",
+        "caption": "RoomGPT and Homedesignal Com, checked 15 Dec 2026",
         "columns": [
-          "Homedesignal Com",
-          "RoomGPT"
+          "What you check",
+          "RoomGPT",
+          "Homedesignal Com"
         ],
         "rows": [
           {
             "cells": [
               "Sign-in",
+              "Google account required before the first design",
               "None to start designing"
             ],
             "status": "working",
@@ -43,7 +92,8 @@
           {
             "cells": [
               "Free use",
-              "Redesign on your own device, no sign-in, no daily count"
+              "One free generation, then paid",
+              "Unlimited on-device redesigns, no account, no count"
             ],
             "status": "working",
             "recordKey": "cmp-roomgpt-free",
@@ -56,6 +106,7 @@
           {
             "cells": [
               "Where the free work runs",
+              "In the cloud on Replicate; the photo is uploaded",
               "In your browser, on your device; the photo is never uploaded"
             ],
             "status": "working",
@@ -64,11 +115,23 @@
               "ev_085"
             ],
             "observedAt": "2026-12-15",
+            "sourceUrl": "https://github.com/Nutlope/roomGPT"
+          },
+          {
+            "cells": [
+              "Control over the result",
+              "A preset theme list",
+              "A style shelf plus a strength slider, rerun as often as you like"
+            ],
+            "status": "working",
+            "recordKey": "cmp-roomgpt-control",
+            "observedAt": "2026-12-15",
             "sourceUrl": "https://www.roomgpt.io/dream"
           },
           {
             "cells": [
               "Watermarks on free results",
+              "Not stated on its public pages",
               "None on free results"
             ],
             "status": "unconfirmed",
@@ -78,7 +141,19 @@
           },
           {
             "cells": [
+              "Open-source code",
+              "Yes — MIT-licensed repository",
+              "No; the free redesign runs in your browser and the code is not published"
+            ],
+            "status": "working",
+            "recordKey": "cmp-roomgpt-open-source",
+            "observedAt": "2026-12-15",
+            "sourceUrl": "https://github.com/Nutlope/roomGPT"
+          },
+          {
+            "cells": [
               "Paid plans",
+              "Paid; prices are not stated on its public sign-in page",
               "Starter $9.99/month for 100 renders; one-time packs from $9"
             ],
             "status": "unconfirmed",
@@ -91,57 +166,54 @@
       }
     },
     {
-      "id": "privacy",
-      "title": "Privacy: the biggest difference",
-      "body": "If your room photo is of your own home, where it travels matters. This is where the two tools part ways most clearly.",
-      "items": [
+      "id": "same-room-reproduced",
+      "title": "The same room, reproduced on both sides, right now",
+      "body": "You do not have to take either description on faith. One photo of a room, run through both flows, settles it in a few minutes.",
+      "steps": [
         {
-          "title": "Homedesignal Com's free redesign",
-          "body": "Runs entirely on your device. The photo stays in your browser; nothing is uploaded, and no account is asked for before or after."
+          "title": "Pick one room photo",
+          "body": "The same kind of photo both tools take: a clear, straight-on shot of one room, JPG or PNG."
         },
         {
-          "title": "RoomGPT's flow",
-          "body": "Its sign-in page asks for a Google account before you can design anything, so your use is tied to a sign-in from the first click."
+          "title": "Run it through RoomGPT",
+          "body": "Open roomgpt.io, create the Google account it asks for, pick a theme from its list, and wait for the cloud render of your one free generation."
+        },
+        {
+          "title": "Run it through the free redesign here",
+          "body": "Open the tool, drop in the same photo, choose a style from the shelf and set the strength slider. The redraw happens on your device — no sign-in, no upload."
+        },
+        {
+          "title": "Compare the results",
+          "body": "The on-device preview gives you a before-and-after of the same room, the download carries no watermark, and you can rerun it with different styles as many times as you like — all free."
         }
       ]
     },
     {
-      "id": "results",
-      "title": "What you get from each result",
-      "body": "A free result here is a before and after image: your original photo beside the redesigned room, in one downloadable PNG named for the style you picked.",
-      "items": [
-        {
-          "title": "Styles",
-          "body": "Pick from every major interior look, from scandinavian interior to mid century modern, and set how strongly the redesign changes your room."
-        },
-        {
-          "title": "Cloud renders",
-          "body": "When a browser result is not enough, paid plans produce high-resolution renders from your photo. There is no free cloud render; that is what the plans are for."
-        }
-      ]
-    },
-    {
-      "id": "when-roomgpt-fits",
-      "title": "When RoomGPT is the better pick",
-      "body": "Honest answer: if you already sign in with Google everywhere and want exactly one quick look at a redesigned room, RoomGPT does that job and its one free generation is enough. If you want to compare styles freely before you commit, keep the photo on your own device, or buy renders only when you actually need them, the tool on this site is built for that. You can try both in minutes and keep whichever result you prefer."
+      "id": "closing",
+      "title": "Try the free redesign on your own photo",
+      "body": "Still comparing? The fastest check is your own room: one photo, one style, and a before-and-after you can download straight away."
     }
   ],
   "faq": [
+    {
+      "question": "What are sites like RoomGPT?",
+      "answer": "Tools that redesign a room from one photo. RoomGPT itself has two forms — the MIT-licensed open-source demo on GitHub and the paid roomgpt.io service — and other sites like RoomGPT include Home-Design.ai and the free on-device redesign on this site, which [has its own comparison page](/compare/home-design-ai/)."
+    },
+    {
+      "question": "Is there a roomgpt alternative free of sign-ins?",
+      "answer": "Yes. The browser redesign on this site needs no account: open the tool, choose a style, set the strength, and get a before-and-after without a sign-in, a generation count or a watermark, because the photo never leaves your device."
+    },
     {
       "question": "Does RoomGPT cost money?",
       "answer": "RoomGPT's own sign-in page states you get one generation for free after creating an account with Google. It does not state its paid prices on that public page, so this comparison does not quote them. This site sells renders instead: Starter at $9.99 a month for 100 renders, or one-time packs from $9 that never expire."
     },
     {
-      "question": "Is Homedesignal Com actually free to use?",
-      "answer": "Yes for the browser redesign: open the tool, choose a style, and get a before and after result without an account, a count or a watermark. The paid plans exist for cloud renders, which are sold, never given free."
-    },
-    {
       "question": "Which tool keeps my photo private?",
-      "answer": "Homedesignal Com's free redesign never uploads your photo; it runs in your browser. A paid cloud render does send your photo to our server to process, which the pricing page states plainly. RoomGPT's flow starts with a Google sign-in, per its own sign-in page."
+      "answer": "Homedesignal Com's free redesign never uploads your photo; it runs in your browser. A paid cloud render does send your photo to our server to process, which the pricing page states plainly. RoomGPT's flow starts with a Google sign-in and generates in the cloud, per its own sign-in page and repository."
     },
     {
       "question": "What styles can I try here?",
-      "answer": "Every style the tool supports, including scandinavian interior, japandi style, modern farmhouse and mid century modern. The styles page shows each one with an example so you can pick before you upload anything."
+      "answer": "Every style the tool supports, including scandinavian interior, japandi style, modern farmhouse and mid century modern, with a strength slider for how strongly the redesign changes the room. The styles page shows each one with an example so you can pick before you upload anything."
     }
   ],
   "schema": {
@@ -149,7 +221,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Homedesignal Com vs RoomGPT: Which Fits Your Redesign",
+        "headline": "RoomGPT Alternative: Homedesignal Com vs RoomGPT",
+        "description": "RoomGPT is the open-source demo behind roomgpt.io. See how it compares with a roomgpt alternative free of sign-ins and watermarks that runs in your own browser.",
         "author": {
           "@type": "Organization",
           "name": "Homedesignal Com"
@@ -162,8 +235,41 @@
         "datePublished": "2026-12-15"
       },
       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homedesignal.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "RoomGPT Alternative",
+            "item": "https://homedesignal.com/compare/roomgpt/"
+          }
+        ]
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are sites like RoomGPT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tools that redesign a room from one photo. RoomGPT itself has two forms — the MIT-licensed open-source demo on GitHub and the paid roomgpt.io service — and other sites like RoomGPT include Home-Design.ai and the free on-device redesign on this site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a roomgpt alternative free of sign-ins?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The browser redesign on this site needs no account: open the tool, choose a style, set the strength, and get a before-and-after without a sign-in, a generation count or a watermark, because the photo never leaves your device."
+            }
+          },
           {
             "@type": "Question",
             "name": "Does RoomGPT cost money?",
@@ -174,18 +280,10 @@
           },
           {
             "@type": "Question",
-            "name": "Is Homedesignal Com actually free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes for the browser redesign: open the tool, choose a style, and get a before and after result without an account, a count or a watermark. The paid plans exist for cloud renders, which are sold, never given free."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Which tool keeps my photo private?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Homedesignal Com's free redesign never uploads your photo; it runs in your browser. A paid cloud render does send your photo to our server to process. RoomGPT's flow starts with a Google sign-in, per its own sign-in page."
+              "text": "Homedesignal Com's free redesign never uploads your photo; it runs in your browser. A paid cloud render does send your photo to our server to process. RoomGPT's flow starts with a Google sign-in and generates in the cloud, per its own sign-in page and repository."
             }
           },
           {
@@ -193,7 +291,7 @@
             "name": "What styles can I try here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every style the tool supports, including scandinavian interior, japandi style, modern farmhouse and mid century modern. The styles page shows each one with an example."
+              "text": "Every style the tool supports, including scandinavian interior, japandi style, modern farmhouse and mid century modern, with a strength slider for how strongly the redesign changes the room. The styles page shows each one with an example."
             }
           }
         ]
