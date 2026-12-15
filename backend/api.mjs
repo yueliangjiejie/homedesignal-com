@@ -43,12 +43,31 @@ async function getSession(request, env) {
 
 // ---- entitlement (tier + cloud credits), the one source QA reconciles -----
 
+// The approved pricing contract's tiers, exactly as checkout sells them.
 const TIERS = {
-  free: { tier: "free", creditsPerPeriod: 0, period: null },
-  pro: { tier: "pro", creditsPerPeriod: 640, period: "month", kind: "subscription" },
-  "pro-annual": { tier: "pro-annual", creditsPerPeriod: 640, period: "month", kind: "subscription" },
-  pack: { tier: "pack", creditsPerPeriod: 160, period: "pack", kind: "one_off" },
+  free: { tier: "free", amount: null, creditsPerPeriod: 0, period: null },
+  starter: { tier: "starter", amount: "9.99", creditsPerPeriod: 100, period: "month", kind: "subscription" },
+  "starter-annual": { tier: "starter-annual", amount: "99.99", creditsPerPeriod: 100, period: "month", kind: "subscription" },
+  pro: { tier: "pro", amount: "19.99", creditsPerPeriod: 200, period: "month", kind: "subscription" },
+  "pro-annual": { tier: "pro-annual", amount: "199.99", creditsPerPeriod: 200, period: "month", kind: "subscription" },
+  "pack-40": { tier: "pack-40", amount: "9.00", creditsPerPeriod: 40, period: "pack", kind: "one_off" },
+  "pack-100": { tier: "pack-100", amount: "19.00", creditsPerPeriod: 100, period: "pack", kind: "one_off" },
 };
+
+// Tier ids earlier builds sold or wrote into orders: resolve to the contract
+// tier so old webhook rows and entitlements keep their allowance (P45/P47).
+const TIER_ALIASES = {
+  "starter-yearly": "starter-annual",
+  "pro-yearly": "pro-annual",
+  "renders-40": "pack-40",
+  "renders-100": "pack-100",
+  "starter-pack": "pack-40",
+  pack: "pack-40",
+  studio: "pro",
+  "studio-annual": "pro-annual",
+};
+
+const canonicalTier = (id) => (id && TIERS[id] ? id : TIER_ALIASES[id ?? ""] ?? null);
 
 const monthKey = (d = new Date()) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
 
@@ -59,7 +78,7 @@ export async function entitlementFor(env, userId) {
   )
     .bind(userId)
     .first();
-  const meta = order ? TIERS[order.tier_id] ?? TIERS.free : TIERS.free;
+  const meta = order ? TIERS[canonicalTier(order.tier_id) ?? ""] ?? TIERS.free : TIERS.free;
   const periodKey = order ? order.period_start === "pack" ? "pack" : monthKey() : null;
   let used = 0;
   if (periodKey) {
@@ -394,6 +413,20 @@ async function tierProducts(client, env) {
   return [...(res?.data?.onetimeProducts ?? []), ...(res?.data?.subscriptionProducts ?? [])];
 }
 
+// The page of this site a checkout returns the buyer to (owner contract:
+// never a separate success page). A value only when it is a same-origin path.
+function keptPath(value, siteOrigin) {
+  if (typeof value !== "string" || value.length > 512) return null;
+  if (!/^\/(?![\/\\])/.test(value) || /[\\\s -]|%5c/i.test(value) || /^\/%2f/i.test(value)) return null;
+  let u;
+  try {
+    u = new URL(value, siteOrigin);
+  } catch {
+    return null;
+  }
+  return u.origin === new URL(siteOrigin).origin ? u.pathname + u.search : null;
+}
+
 // A visitor who opens a payment URL by clicking gets a page or a redirect,
 // never a raw JSON error; the site's own fetch calls keep the JSON answer.
 function payUnavailable(request, err) {
@@ -447,17 +480,36 @@ async function handlePay(request, env, url, method, session) {
   if (path === "/api/pay/checkout") {
     const config = payConfig(env);
     if (!config.connected) return payUnavailable(request);
-    const plan = url.searchParams.get("plan");
-    if (!TIERS[plan]) return json({ error: "unknown_plan" }, 400);
+    const plan = canonicalTier(url.searchParams.get("plan"));
+    if (!plan) {
+      // A visitor opening a stale or mistyped payment URL by clicking gets a
+      // page, never a raw JSON error; the page's own fetch keeps the JSON.
+      if (wantsHtml(request)) return redirect("/pricing/?plan=unknown");
+      return json({ error: "unknown_plan" }, 400);
+    }
     if (!session) {
       // Buying needs sign-in: sign in first, then straight on to the same checkout.
       return redirect(`/api/auth/google/start?return=${encodeURIComponent(url.pathname + url.search)}`);
     }
     const client = waffoClient(env, config);
     try {
-      const product = (await tierProducts(client, env)).find((p) => parseMeta(p).shipsite_tier_id === plan);
+      // Contract price wins: the store has held stale products at other
+      // prices under the same tier tag, and those must never charge.
+      const candidates = (await tierProducts(client, env)).filter((p) => parseMeta(p).shipsite_tier_id === plan && p.status === "active");
+      const usdAmount = (p) =>
+        (p?.prices ?? []).find((pr) => (pr?.currency ?? "").toUpperCase() === "USD")?.priceInfo?.amount ?? "";
+      const product = candidates.find((p) => usdAmount(p) === TIERS[plan].amount) ?? candidates[0];
       if (!product) return payUnavailable(request, new Error(`waffo_checkout: no product for tier ${plan}`));
       const origin = new URL(request.url).origin;
+      // The page the buyer pressed buy on: the from parameter when the control
+      // sets one, else the same-origin Referer's path, else the home page.
+      const site = origin;
+      let referer = null;
+      try {
+        const r = new URL(request.headers.get("referer") ?? "");
+        if (r.origin === site) referer = r.pathname + r.search;
+      } catch {}
+      const back = keptPath(url.searchParams.get("from"), site) ?? keptPath(referer, site) ?? "/";
       const metadata = {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
         shipsite_tier_id: plan,
@@ -470,12 +522,18 @@ async function handlePay(request, env, url, method, session) {
       }
       // The SDK's authenticated checkout session: merges the fields of
       // CreateCheckoutSessionParams (currency required) with the buyer identity.
+      // One press, the named plan: the provider's hosted checkout with every
+      // method the owner's account has on; a live offer applies itself (the
+      // starter intro, first purchase only, via a restricted promotion code).
       const created = await client.checkout.authenticated.create({
         productId: product.id,
         currency: "USD",
         buyerIdentity: session.userId,
         buyerEmail: session.email,
-        successUrl: `${origin}/api/pay/return`,
+        ...(plan === "starter" && url.searchParams.get("offer") === "starter-intro"
+          ? { promotionCode: "STARTER-INTRO" }
+          : {}),
+        successUrl: `${origin}/api/pay/return?from=${encodeURIComponent(back)}`,
         metadata,
       });
       const checkoutUrl = created?.checkoutUrl ?? created?.checkout?.checkoutUrl;
@@ -497,7 +555,15 @@ async function handlePay(request, env, url, method, session) {
         .first();
       status = order?.status ?? "";
     }
-    if (wantsHtml(request)) return redirect(`/account/?payment=${encodeURIComponent(status || "processing")}`);
+    const paid = status === "paid" || status === "active" || status === "complete";
+    const canceled = status === "canceled" || status === "expired" || status === "failed";
+    if (wantsHtml(request)) {
+      // The buyer's browser lands here: send them back to where they came
+      // from with a plain result line — there is no /account/ route on this
+      // site, and a JSON error is not a page.
+      const back = keptPath(url.searchParams.get("from"), new URL(request.url).origin) ?? "/";
+      return redirect(`${back}${back.includes("?") ? "&" : "?"}checkout=${paid ? "success" : canceled ? "canceled" : "processing"}`);
+    }
     if (!orderId) return json({ error: "invalid_order" }, 400);
     return json({ status: status || "processing", orderId });
   }
@@ -538,8 +604,10 @@ async function handlePay(request, env, url, method, session) {
     const d = typeof event.data === "object" && event.data !== null ? event.data : {};
     const metaObj = typeof d.orderMetadata === "object" && d.orderMetadata !== null ? d.orderMetadata : {};
     const providerOrderId = String(d.orderId ?? "");
-    const tier = String(metaObj.shipsite_tier_id ?? "pack");
-    const meta = TIERS[tier] ?? TIERS.pack;
+    const tierRaw = String(metaObj.shipsite_tier_id ?? "");
+    // Older products may carry a legacy tier id: record the contract tier.
+    const tier = canonicalTier(tierRaw) ?? (tierRaw ? "" : "pack-40");
+    const meta = TIERS[tier] ?? TIERS["pack-40"];
     const userId = String(metaObj.shipsite_user ?? d.merchantProvidedBuyerIdentity ?? d.buyerEmail ?? "");
     const lower = eventType.toLowerCase();
     const status = lower.includes("refund")

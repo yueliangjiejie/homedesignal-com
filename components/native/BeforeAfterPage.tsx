@@ -1,7 +1,7 @@
 import { PageSections, renderCopy } from "./SectionBody";
 import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { interiorStyles } from "@/lib/redesign-engine";
+
 import { uiStringsFor } from "@/lib/ui-strings";
 import { DerivedPicture } from "@/components/site/DerivedPicture";
 import type { ReactNode } from "react";
@@ -84,7 +84,7 @@ const media: Readonly<Record<string, ReactNode>> = {
   ),
   // The copy promises the live tool here: "The tool sits directly below."
   "run-your-own": (
-    <RedesignTool toolId="interior" styles={interiorStyles} strings={uiStringsFor("en")} offer={null} />
+    <RedesignTool toolId="interior" strings={uiStringsFor("en")} offer={null} />
   ),
 };
 

@@ -1,139 +1,134 @@
 {
-  "title": "AI Room Design Before and After: Real Tool Outputs",
-  "description": "See real AI room design before and after pairs made by the same tool you can use: same photo, several strength levels, walls and windows kept in place.",
-  "h1": "AI Room Design Before and After: Real Outputs, Same Photo",
-  "heroText": "Before you trust any AI home design tool with your own room, you want proof it actually redecorates your room — not quietly generates a different house. Every before and after pair on this page is a real output of Homedesignal's own redesign tool: the before photo was uploaded, a strength and a style were picked, and the after came back with the walls, windows and layout exactly where they started. No stock mockups, no competitor screenshots — and the same pipeline runs on your own photo at the end of this page.",
+  "title": "Homedesignal Com — AI Room Design Before and After Examples",
+  "description": "See what an AI room design before and after pair really shows: which style changes what, what stays yours, and how to make your own free in the browser.",
+  "h1": "AI Room Design Before and After",
+  "heroText": "Every AI room design before and after pair works the same way: one photo of your room, a chosen style, and the same room redesigned beside the original — walls, windows and layout kept. The free preview runs in your browser with no sign-up. Start your own in the [room redesign tool](/redesign-room/) or the [AI generator](/ai-home-design-generator/), then come back here to judge the result.",
   "ctas": [
     {
-      "label": "Redesign your room",
+      "label": "Redesign my room",
       "href": "/redesign-room/",
       "primary": true
     },
     {
-      "label": "Exterior redesign",
-      "href": "/exterior-design/"
+      "label": "Browse every style",
+      "href": "/styles/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "pairs",
-      "title": "Before and After: One Bedroom Pair, One Kitchen Pair",
-      "body": "Every pair on this page was made the same way: a real photo went into the site's own redesign tool, a strength and a style were set, and the after came back with the structure exactly where it started. Read each pair by tracing the fixed features first — windows, walls, cabinet runs, the bed's position — then judge what changed on the finish layer only. Two rooms, two different jobs: the kitchen tests whether a mostly built-in room survives a restyle, and the bedroom tests whether a mood change stays honest.",
+      "id": "gallery",
+      "title": "What each style changes between the two sides",
+      "body": "A pair is one photo, twice: your original, and the same room restyled. Read down the list below and you can predict what a style will do to your own photo before you run it — which surfaces change, which furniture leaves, and what stays bolted to the building. The [full style list](/styles/) has every option the tool offers.",
       "items": [
         {
-          "title": "The kitchen pair: layout locked, finishes updated",
-          "body": "A kitchen is mostly built-in structure, so it is the hardest test of the keep-the-structure promise. In this pair the layout is untouched — cabinets in the same positions, the window over the sink where it always was — while the finish layer changes: door styles, counter surface, colour scheme. That difference is a refacing project, not a gut remodel, and seeing it on an intact layout tells you which one your kitchen actually needs."
+          "title": "Scandinavian",
+          "body": "Pale walls, light wood and quieter furniture. Your sofa keeps its place and the window stays; what changes is colour temperature, clutter and how heavy the room feels. Best when a room is short on daylight and long on dark, heavy pieces."
         },
         {
-          "title": "The bedroom pair: light and mood, footprint untouched",
-          "body": "Bedrooms live on light and mood, so this pair stays there: softer tones, warmer light, layered textiles — with the footprint and the window exactly as photographed. Nothing was added to or removed from the floor plan. For renters who cannot touch the structure anyway, this pair is the honest ceiling of the change: everything paint, lamps and textiles can do."
+          "title": "Modern farmhouse",
+          "body": "Board-and-batten texture, black metal accents and warmer tones. Not one wall moves — the room simply reads rural and cosy instead of plain. Try it if you like the idea of rustic comfort but your space reads flat and cold in photos."
+        },
+        {
+          "title": "Japandi",
+          "body": "Low furniture, warm neutrals and clear floor space. The redesign keeps your window and doorway and removes visual noise rather than rearranging anything. Strong choice for small rooms, because the style wins space by subtracting, not by adding."
+        },
+        {
+          "title": "Mid-century modern",
+          "body": "Tapered legs, richer wood and one statement piece. Walls, outlets and radiators stay put; the furniture around them changes era. Works well in post-war flats whose proportions already suit the period the style comes from."
+        },
+        {
+          "title": "Industrial",
+          "body": "Exposed-style brick, darker metals and open shelving. The redesign keeps the layout and plays up texture instead — worth a look in rooms with high ceilings or original brick that paint has hidden."
+        },
+        {
+          "title": "Contemporary",
+          "body": "Cool greys, flat-front cabinetry and larger art. Useful for testing whether a darker, cleaner room still feels like yours before you repaint anything. The most conservative of the set: fewer pieces change, so the pair is easier to act on."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/styles-scandi-room.png",
+        "alt": "A living room restyled with pale walls and light wood, the Scandinavian look described above",
+        "credit": "Stanislav Kondratiev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/interior-of-a-living-room-7836571/"
+      }
     },
     {
-      "id": "shoot-list",
-      "title": "How to Shoot the Before Photo: This Page's Own Checklist",
-      "body": "Every pair above started as an ordinary phone photo, and your result will match these examples only as far as your before photo lets the tool see the room. This page's own checklist, in the order that matters:",
-      "items": [
+      "id": "how-to-read-them",
+      "title": "How to read a pair honestly",
+      "body": "A convincing picture is not the same as a useful redesign. Five checks separate the two, and they take about a minute:",
+      "steps": [
         {
-          "title": "Stand square to the room",
-          "body": "Shoot straight-on from one end, not from a corner diagonal — a straight view is what makes the before and the after comparable frame for frame."
+          "title": "Check the fixed parts first",
+          "body": "Walls, windows and doors should sit exactly where they were. If a window has moved, the redesign stopped matching your room and the rest of the pair is decoration."
         },
         {
-          "title": "Let even daylight carry the room",
-          "body": "Shoot in daytime and turn the lights on. The restyle reads the room's light, so a dark or mixed-lit photo gives the style less to work with."
+          "title": "Compare the light",
+          "body": "Shadows should fall the same way in both halves. When the light goes soft and sourceless on the right, the image has drifted away from your photo."
         },
         {
-          "title": "Get the whole room in frame",
-          "body": "Walls, window and floor should all be visible. What the frame cuts off, the redesign cannot show you a decision about."
+          "title": "Judge furniture scale",
+          "body": "The new sofa should fit the same floor area. If it crowds a walkway or blocks a radiator, that style costs you space you actually use."
         },
         {
-          "title": "Keep fixed features readable",
-          "body": "Windows, doors and built-ins are what you trace between the frames — shoot them clearly, and every pair on this page proves its honesty to you the same way."
+          "title": "Look at the edges",
+          "body": "Lamp shades, chair legs and frames need clean outlines. Fuzzy or melting edges are the tell of a result that guessed rather than followed your room."
         },
         {
-          "title": "One room per photo",
-          "body": "The tool redesigns a single room; an open-plan shot spanning two rooms splits the result across both."
-        }
-      ]
-    },
-    {
-      "id": "strength",
-      "title": "How the Strength Slider Changes the Same Room",
-      "body": "The living room is where strength levels matter most, because \"a new look\" can mean anything from new cushions to a complete style swap. Below, one real living room photo was run through the tool three times at increasing strength — same room, same windows, same layout in every frame; only the strength setting moved.",
-      "items": [
-        {
-          "title": "Subtle — textiles and wall color",
-          "body": "The lowest strength keeps the furniture as it is and works on the surface: a new wall color, softer textiles, adjusted lighting. This is the level for seeing your own room tidied and recolored before you buy anything."
-        },
-        {
-          "title": "Medium — furniture style swap",
-          "body": "Mid strength replaces the furniture's style — lines, materials, shapes — while each piece stays in its place and the room stays recognizable as yours."
-        },
-        {
-          "title": "Bold — full style change",
-          "body": "The highest strength commits to a whole new style direction for the same room. Compare all three against the original and you can see exactly how much change each setting buys before you pick one for your own photo."
-        }
-      ]
-    },
-    {
-      "id": "misconceptions",
-      "title": "Common Misconceptions: AI Doesn't Tear Down Walls or Move Windows",
-      "body": "The most common thing people expect from an AI room design tool is renovation — a wall moved, a doorway invented, the floor plan rearranged. That is exactly what this tool refuses to do, and the refusal is the point: an output that redraws your structure is a fantasy picture of someone else's house, useless for deciding what to do with yours. Where the boundary sits:",
-      "items": [
-        {
-          "title": "Misconception: it can open up the floor plan",
-          "body": "Reality: it changes what a decorator — or a weekend of painting and shopping — could change: finishes, colour, furniture style, textiles, lighting and mood. Walls, windows, doors and proportions are fixed features it keeps in place, so every structural line traces from the before photo to the after."
-        },
-        {
-          "title": "Misconception: a moved window means a smarter model",
-          "body": "Reality: it means a run to rerun. Occasional drift is a property of image generation, and it shows up most where the strength is set boldest. Treat a drifted frame like a bad print — rerun, and let the strength slider hold the result close to your photo."
-        },
-        {
-          "title": "Misconception: a pair is only as honest as its caption",
-          "body": "Reality: you can verify it yourself. Put the frames side by side, trace the windows and walls, and confirm the structure matches before you read the style difference — the same check the live tool below lets you make on your own photo."
-        }
-      ]
-    },
-    {
-      "id": "exterior",
-      "title": "Exterior: Same Roofline, New Facade",
-      "body": "The structure test applies outside too. This facade pair keeps the structure, roofline and every window identical, and changes only the facade finish and palette — siding material, trim color, front-door treatment. It came out of the same pipeline the [exterior design tool](/exterior-design/) runs, so what you see here is what that tool returns on a photo of your own house.",
-      "items": [
-        {
-          "title": "Why a facade is the cleanest proof",
-          "body": "Everyone knows their own roofline and window count. When those survive a redesign untouched and only the finish changes, you are looking at redecoration — not a different house generated around a similar shape."
-        }
-      ]
-    },
-    {
-      "id": "run-your-own",
-      "title": "Upload a Photo and Try It Right Now",
-      "body": "Everything above came out of this site's browser-based room redesign, and the same tool sits directly below: you upload a photo, pick a style, set the strength slider, and the original and the redesigned room appear side by side behind a seam you can drag — with a download that carries no watermark. Nothing is sent to a server; your photo never leaves your browser. For interior photos the same tool lives at the [room redesign tool](/redesign-room/); for house exteriors, use the [exterior design tool](/exterior-design/).",
-      "items": [
-        {
-          "title": "Upload a photo",
-          "body": "One clear photo of a single room, straight from your phone — the checklist above is how the pairs on this page were shot."
-        },
-        {
-          "title": "Pick a style and set the strength slider",
-          "body": "The style sets the direction; the slider sets how far the style takes the room, from a surface tidy to a full style change."
-        },
-        {
-          "title": "Compare side by side, download without a watermark",
-          "body": "The original and the redesigned room sit side by side behind a seam you can drag, and the download is yours to use — no watermark, nothing stored."
+          "title": "Decide on the colour, not the picture",
+          "body": "Ask whether you would live with that palette in your home — not whether the render is a handsome photo. That answer is the one worth acting on."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "What if a redesign moves a window or a wall anyway?",
-      "answer": "Individual outputs can drift — generation is probabilistic, and the misconceptions section above covers when that is most likely. The fix is built into the tool: drop the strength a step and rerun, which pulls the result back toward the photo you uploaded."
+      "question": "Does this page show other people's before and after photos?",
+      "answer": "No — we don't publish visitors' photos. This page explains how a pair is built and what each style changes, so you know what to expect. Make your own pair free in the browser preview; it takes one photo and about a minute."
     },
     {
-      "question": "What kind of photo gives results closest to these pairs?",
-      "answer": "An ordinary, straight-on phone photo of the room, taken in decent daylight, with the whole room in frame. The pairs on this page started as exactly that kind of photo — no staging, no professional photography; the checklist above spells out the whole routine."
+      "question": "What do I get when I download a pair?",
+      "answer": "One PNG file with your original and the redesign side by side in a single image, saved straight to your device. Free results carry no watermark, and the file is yours to keep or share."
+    },
+    {
+      "question": "Do I need an account to make a pair?",
+      "answer": "No. The free preview runs on your own device with no sign-in and no counter. Cloud renders are the only part that costs money, and buying a render plan is the only step that asks for an account."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI Room Design Before and After Examples",
+        "description": "What an AI room design pair shows, style by style, and how to judge one honestly.",
+        "author": {
+          "@type": "Organization",
+          "name": "Homedesignal Com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Homedesignal Com",
+          "url": "https://homedesignal.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homedesignal.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Before & After",
+            "item": "https://homedesignal.com/before-after/"
+          }
+        ]
+      }
+    ]
+  }
 }

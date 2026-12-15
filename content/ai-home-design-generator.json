@@ -1,0 +1,128 @@
+{
+  "title": "AI Home Design Generator – Free Online, No Sign-Up",
+  "description": "Upload one room photo, pick a style, and see an AI home design preview on your device, free and without an account. Cloud renders are on the paid plans.",
+  "h1": "AI Home Design Generator",
+  "heroText": "A free preview runs right here on your device: upload a photo of one room, choose a style, and see that same room redesigned with an ai room design pass that keeps its walls, windows and layout. No sign-up, no watermark on the preview, nothing uploaded. If you want a full cloud render of your photo, that is on the paid plans.",
+  "ctas": [
+    {
+      "label": "See render plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What the generator does",
+      "body": "The generator takes one photo of an interior room and one design style, and produces a redesigned image of that same room. Your walls, windows and layout stay where they are; the style changes what fills them.",
+      "steps": [
+        {
+          "title": "Upload one room photo",
+          "body": "A straight phone photo works. The room should be well lit and show the space you want redesigned."
+        },
+        {
+          "title": "Choose a design style",
+          "body": "Pick from the style list, from scandinavian interior calm to mid century modern colour. Each style is described on the styles page."
+        },
+        {
+          "title": "Compare and download",
+          "body": "The original and the redesigned room sit side by side, and the result downloads as one image to your device."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Styles you can try",
+      "body": "The style list covers the looks people ask for most. Two examples of what a style changes, then full worked pairs, original beside redesign, on the before-and-after page:",
+      "items": [
+        {
+          "title": "Scandinavian",
+          "body": "Light woods, pale walls, simple lines. A dark, heavy living room comes out brighter with fewer, lighter pieces. See the style on [the Scandinavian interior style page](/styles/)."
+        },
+        {
+          "title": "Bedroom restyle",
+          "body": "A bedroom keeps its bed position and window, and takes on new textiles, colours and furniture shapes in the style you chose."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Honest limits",
+      "body": "What this generator does and does not do:",
+      "items": [
+        {
+          "title": "The free preview runs on your device",
+          "body": "On-device processing means your photo never leaves your phone or computer for the preview. A cloud render does send the photo to the site's server, and it is sold, never given free."
+        },
+        {
+          "title": "Structure stays fixed",
+          "body": "The redesign keeps walls, windows and layout. It will not move a doorway or invent a room that is not in the photo."
+        },
+        {
+          "title": "One room per photo",
+          "body": "The generator is built for one interior room. For a house facade, use the exterior design tool instead."
+        },
+        {
+          "title": "Renders take real time",
+          "body": "A cloud render is an honest wait, not an instant one. The free preview is immediate because it runs locally."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the AI home design generator really free?",
+      "answer": "The style preview is free and runs on your own device, with no sign-up and no daily limit. Full-resolution cloud renders are not free anywhere on the site: they come with a paid plan, starting at 100 renders a month."
+    },
+    {
+      "question": "What happens to my photo?",
+      "answer": "For the free preview, nothing: the work happens in your browser and the file is never uploaded. A paid cloud render does send your photo to the site's server to produce the higher-quality result."
+    },
+    {
+      "question": "Will the redesign change my walls or layout?",
+      "answer": "No. The result keeps your room's walls, windows and existing layout, and restyles what fills the room: furniture, colour, textiles and decor."
+    },
+    {
+      "question": "Which styles can I pick?",
+      "answer": "The list includes the styles visitors ask for most, such as scandinavian interior, japandi style and mid century modern. Every style is described with its typical materials and colours on the styles page."
+    },
+    {
+      "question": "Can I use the result commercially?",
+      "answer": "Free results carry no watermark and download as a single image file. For anything beyond checking a look yourself, read the terms page for what the license covers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Homedesignal Com AI Home Design Generator",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.99",
+          "priceCurrency": "USD",
+          "url": "https://homedesignal.com/pricing/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://homedesignal.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI Home Design Generator",
+            "item": "https://homedesignal.com/ai-home-design-generator/"
+          }
+        ]
+      }
+    ]
+  }
+}
