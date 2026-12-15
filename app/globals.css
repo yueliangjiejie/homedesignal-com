@@ -72,6 +72,9 @@ body {
 
 h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
 p { text-wrap: pretty; }
+/* A lead is a subtitle: break it between phrases like a heading, so its last
+   line is never a short stub under a full one (reading-rhythm). */
+.lede { text-wrap: balance; }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -198,7 +201,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
    every inner page's title now reads as a title with its own breathing room. */
 .page-head { padding-top: 44px; }
 .page-head h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 700; margin: 0; max-width: 26ch; }
-.page-head .lede { margin-top: 14px; font-size: var(--type-lead); color: var(--muted); max-width: 62ch; }
+.page-head .lede { margin-top: 14px; font-size: var(--type-lead); color: var(--muted); max-width: var(--ss-lead); }
 
 /* ---- pricing ---- */
 .hero-cta {
@@ -363,6 +366,21 @@ figure figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 .chips { display: inline-flex; gap: 3px; }
 .chip { width: 15px; height: 22px; border-radius: 3px; border: 1px solid var(--line); display: inline-block; }
 .bench-run { width: 100%; }
+/* Emphasis follows the step that can act: with no photo yet the Choose button
+   carries it (filled, largest), the waiting run action reads as the outline
+   step it still is; once a photo is chosen the emphasis moves back to the run
+   action (first-screen-load: no disabled action may dominate the picker). */
+.tool[data-state="empty"] .well-choose {
+  width: 100%;
+  min-height: 52px; padding: 12px 26px; font-size: 16px;
+  background: var(--accent); color: var(--surface);
+}
+.tool[data-state="empty"] .well-choose:hover { background: var(--accent-active); border-color: var(--accent-active); }
+.tool[data-state="empty"] .bench-run {
+  background: var(--surface); color: var(--muted);
+  box-shadow: inset 0 0 0 1.5px var(--secondary);
+  opacity: 0.85;
+}
 .tool-note { margin: 0; font-size: 14.5px; color: var(--text); }
 .tool-note.is-error { color: var(--error); font-weight: 600; }
 .bay { margin-bottom: 22px; }
