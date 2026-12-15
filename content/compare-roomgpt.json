@@ -57,8 +57,8 @@
           "body": "After the account you get a single free look. Comparing three styles means spending a limited resource rather than browsing freely."
         },
         {
-          "title": "Your photo leaves your device",
-          "body": "The open-source pipeline uploads the photo through an API route to a cloud model. Every redraw is a round trip to a server."
+          "title": "Each redraw waits on a render queue",
+          "body": "ControlNet runs on Replicate's shared queue, so a style swap costs a wait of tens of seconds per image and needs a live connection — try three styles and you wait three times over."
         },
         {
           "title": "No strength control",
