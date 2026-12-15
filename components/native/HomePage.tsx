@@ -7,6 +7,7 @@ import { RedesignTool } from "./RedesignTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { latestCheckedAt } from "../../lib/last-checked";
 
 /** The tool's own move, drawn in code: one room twice, split by the slate
  *  seam the comparison slider gives the visitor to drag. */
@@ -45,6 +46,10 @@ function SplitRoomFigure() {
 export function HomePage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
   const [primaryCta, secondaryCta] = content.ctas ?? [];
+  const dateModified = latestCheckedAt(content);
+  const updated = dateModified
+    ? new Date(`${dateModified}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+    : undefined;
   // The content "tool" section's prose stays (its steps and table are the
   // how-it-works spec); only its anchor moves aside, so #tool targets the
   // live tool on the first screen.
@@ -56,6 +61,11 @@ export function HomePage({ content }: NativeRouteProps) {
         <section className="first wrap">
           <div className="hero-head">
             <h1>{content.h1}</h1>
+            {updated ? (
+              <p className="table-note">
+                Last updated: <time dateTime={dateModified ?? undefined}>{updated}</time>
+              </p>
+            ) : null}
           </div>
           <div className="tool-slot">
             <RedesignTool toolId="interior" strings={t} offer={null} />
