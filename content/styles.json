@@ -24,7 +24,7 @@
         },
         {
           "title": "Where the free preview runs",
-          "body": "The free preview runs entirely on the visitor's device; the photo is never uploaded — each cloud render, sold on the paid plans, is the only lane that sends the photo to the server."
+          "body": "The free preview runs entirely on the visitor's device: nothing leaves the visitor's device. On the paid plans, a cloud render sends files to a server and returns a heavier result."
         },
         {
           "title": "What photos work",

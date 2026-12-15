@@ -292,6 +292,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
 
         <PrimaryAction
           className="bench-run"
+          data-tool-action="primary"
           aria-disabled={busy || !file ? true : undefined}
           hint={busy || file ? undefined : missingHint}
           onClick={run}
