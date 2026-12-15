@@ -242,6 +242,7 @@
         "name": "Homedesignal Com AI Home Design Generator",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Any (runs in the browser)",
+        "dateModified": "2026-12-15",
         "url": "https://homedesignal.com/",
         "description": "Upload a photo of one room, pick a design style, and get a redesigned image of the same room that keeps its walls, windows and layout, shown beside the original and downloadable. The free preview runs on the visitor's own device.",
         "offers": {
