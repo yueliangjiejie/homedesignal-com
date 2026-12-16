@@ -73,7 +73,7 @@ database_name = "homedesignal-production"
 database_id = "761bbbcb-2d17-4224-b33f-46f2c71ab57d"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://homedesignal-com.yueliangjiejie520.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://homedesignal.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
 WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"

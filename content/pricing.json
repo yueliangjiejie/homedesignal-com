@@ -32,7 +32,7 @@
             "cells": [
               "Free",
               "$0",
-              "Device renders on your own device. No sign-up, no daily count, standard resolution, no watermark."
+              "Device renders on your own device. 20 a month, no sign-up, standard resolution, no watermark."
             ],
             "status": "working",
             "observedAt": "2026-12-16"
@@ -93,6 +93,7 @@
             "cells": [
               "Where it runs",
               "Your device",
+              "Site server",
               "Site server"
             ],
             "status": "working",
@@ -102,6 +103,7 @@
             "cells": [
               "Sign-in",
               "Not needed",
+              "Comes with buying",
               "Comes with buying"
             ],
             "status": "working",
@@ -111,7 +113,8 @@
             "cells": [
               "Cloud renders a month",
               "None",
-              "75"
+              "75",
+              "250"
             ],
             "status": "working",
             "observedAt": "2026-12-16"
@@ -120,6 +123,7 @@
             "cells": [
               "Render time",
               "Depends on your device",
+              "About 20 seconds",
               "About 20 seconds"
             ],
             "status": "working",
@@ -129,6 +133,7 @@
             "cells": [
               "Resolution",
               "Standard",
+              "High",
               "High"
             ],
             "status": "working",
@@ -137,6 +142,7 @@
           {
             "cells": [
               "Watermark",
+              "None",
               "None",
               "None"
             ],

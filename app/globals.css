@@ -180,6 +180,13 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px; }
 .hero-lead-solo { grid-template-columns: minmax(0, 66ch); }
 .hero-lead-solo .lede { max-width: 66ch; }
+/* /before-after/: the pair figure and its must-have matcher side by side on
+   desktop; the matcher sticks while the figure scrolls. */
+.pair-row { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 1024px) {
+  .pair-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 44px; }
+  .pair-tool { position: sticky; top: 84px; }
+}
 /* Steps render through the kit's ordered .ss-points (numbered, gapped, in
    columns), so no extra rule is needed here. */
 @media (max-width: 900px) {
@@ -428,15 +435,15 @@ select:hover, .input:hover, .control-number:hover { border-color: var(--brass); 
 textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-height: 1.5; }
 
 .slider { display: flex; align-items: center; gap: 14px; height: 48px; }
-.slider input[type="range"], .seam-range {
+.slider input[type="range"], .seam-range, .control-range {
   flex: 1; appearance: none; -webkit-appearance: none; height: 4px; border-radius: 2px;
   background: var(--line); accent-color: var(--accent); cursor: pointer;
 }
-.slider input[type="range"]::-webkit-slider-thumb, .seam-range::-webkit-slider-thumb {
+.slider input[type="range"]::-webkit-slider-thumb, .seam-range::-webkit-slider-thumb, .control-range::-webkit-slider-thumb {
   appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
   background: var(--brass); border: none;
 }
-.slider input[type="range"]::-moz-range-thumb, .seam-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--brass); border: none; }
+.slider input[type="range"]::-moz-range-thumb, .seam-range::-moz-range-thumb, .control-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--brass); border: none; }
 .slider output { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
 
 .primary {
@@ -551,7 +558,7 @@ textarea.input { padding: 12px 14px; min-height: 140px; resize: vertical; line-h
 
 /* ---- the must-have matcher ---- */
 .matcher-out { display: grid; gap: 12px; align-content: start; }
-.matcher-intro { margin: 0; font-size: 15px; color: var(--muted); max-width: 60ch; }
+.matcher-title { margin: 0; font-size: 16.5px; font-weight: 700; }
 .matcher-verdict { margin: 0; font-size: 16.5px; font-weight: 700; }
 .matcher-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .matcher-miss {

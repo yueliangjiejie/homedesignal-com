@@ -43,28 +43,31 @@ async function getSession(request, env) {
 
 // ---- entitlement (tier + cloud credits), the one source QA reconciles -----
 
-// The approved pricing contract's tiers, exactly as checkout sells them.
+// The approved pricing contract's tiers, exactly as checkout sells them
+// (.shipsite/plan/pricing.md): Pro $15/month (75 cloud renders a month), Pro
+// yearly $150/year, Studio $39/month (250), Studio yearly $390/year. The
+// contract carries no intro offer, so checkout applies no discount.
 const TIERS = {
   free: { tier: "free", amount: null, creditsPerPeriod: 0, period: null },
-  starter: { tier: "starter", amount: "9.99", creditsPerPeriod: 100, period: "month", kind: "subscription" },
-  "starter-annual": { tier: "starter-annual", amount: "99.99", creditsPerPeriod: 100, period: "month", kind: "subscription" },
-  pro: { tier: "pro", amount: "19.99", creditsPerPeriod: 200, period: "month", kind: "subscription" },
-  "pro-annual": { tier: "pro-annual", amount: "199.99", creditsPerPeriod: 200, period: "month", kind: "subscription" },
-  "pack-40": { tier: "pack-40", amount: "9.00", creditsPerPeriod: 40, period: "pack", kind: "one_off" },
-  "pack-100": { tier: "pack-100", amount: "19.00", creditsPerPeriod: 100, period: "pack", kind: "one_off" },
+  pro: { tier: "pro", amount: "15.00", creditsPerPeriod: 75, period: "month", kind: "subscription" },
+  "pro-annual": { tier: "pro-annual", amount: "150.00", creditsPerPeriod: 75, period: "month", kind: "subscription" },
+  studio: { tier: "studio", amount: "39.00", creditsPerPeriod: 250, period: "month", kind: "subscription" },
+  "studio-annual": { tier: "studio-annual", amount: "390.00", creditsPerPeriod: 250, period: "month", kind: "subscription" },
 };
 
 // Tier ids earlier builds sold or wrote into orders: resolve to the contract
 // tier so old webhook rows and entitlements keep their allowance (P45/P47).
 const TIER_ALIASES = {
-  "starter-yearly": "starter-annual",
+  starter: "pro",
+  "starter-yearly": "pro-annual",
+  "starter-annual": "pro-annual",
   "pro-yearly": "pro-annual",
-  "renders-40": "pack-40",
-  "renders-100": "pack-100",
-  "starter-pack": "pack-40",
-  pack: "pack-40",
-  studio: "pro",
-  "studio-annual": "pro-annual",
+  "renders-40": "pro",
+  "renders-100": "studio",
+  "starter-pack": "pro",
+  "pack-40": "pro",
+  "pack-100": "studio",
+  pack: "pro",
 };
 
 const canonicalTier = (id) => (id && TIERS[id] ? id : TIER_ALIASES[id ?? ""] ?? null);
@@ -446,7 +449,7 @@ async function handlePay(request, env, url, method, session) {
     try {
       for (const p of await tierProducts(client, env)) {
         const meta = parseMeta(p);
-        if (meta.shipsite_tier_id) products[meta.shipsite_tier_id] = p.id;
+        if (meta.shipsite_tier_id && p.status === "active") products[meta.shipsite_tier_id] = p.id;
       }
     } catch (err) {
       console.error(`waffo_status_products:${err}`);
@@ -498,7 +501,7 @@ async function handlePay(request, env, url, method, session) {
       const candidates = (await tierProducts(client, env)).filter((p) => parseMeta(p).shipsite_tier_id === plan && p.status === "active");
       const usdAmount = (p) =>
         (p?.prices ?? []).find((pr) => (pr?.currency ?? "").toUpperCase() === "USD")?.priceInfo?.amount ?? "";
-      const product = candidates.find((p) => usdAmount(p) === TIERS[plan].amount) ?? candidates[0];
+      const product = candidates.find((p) => Math.round(Number(usdAmount(p)) * 100) === Math.round(Number(TIERS[plan].amount) * 100));
       if (!product) return payUnavailable(request, new Error(`waffo_checkout: no product for tier ${plan}`));
       const origin = new URL(request.url).origin;
       // The page the buyer pressed buy on: the from parameter when the control
@@ -523,16 +526,13 @@ async function handlePay(request, env, url, method, session) {
       // The SDK's authenticated checkout session: merges the fields of
       // CreateCheckoutSessionParams (currency required) with the buyer identity.
       // One press, the named plan: the provider's hosted checkout with every
-      // method the owner's account has on; a live offer applies itself (the
-      // starter intro, first purchase only, via a restricted promotion code).
+      // method the owner's account has on, at the contract price (the pricing
+      // contract carries no intro offer, so no promotion code applies).
       const created = await client.checkout.authenticated.create({
         productId: product.id,
         currency: "USD",
         buyerIdentity: session.userId,
         buyerEmail: session.email,
-        ...(plan === "starter" && url.searchParams.get("offer") === "starter-intro"
-          ? { promotionCode: "STARTER-INTRO" }
-          : {}),
         successUrl: `${origin}/api/pay/return?from=${encodeURIComponent(back)}`,
         metadata,
       });
@@ -606,8 +606,8 @@ async function handlePay(request, env, url, method, session) {
     const providerOrderId = String(d.orderId ?? "");
     const tierRaw = String(metaObj.shipsite_tier_id ?? "");
     // Older products may carry a legacy tier id: record the contract tier.
-    const tier = canonicalTier(tierRaw) ?? (tierRaw ? "" : "pack-40");
-    const meta = TIERS[tier] ?? TIERS["pack-40"];
+    const tier = canonicalTier(tierRaw) ?? (tierRaw ? "" : "pro");
+      const meta = TIERS[tier] ?? TIERS["pro"];
     const userId = String(metaObj.shipsite_user ?? d.merchantProvidedBuyerIdentity ?? d.buyerEmail ?? "");
     const lower = eventType.toLowerCase();
     const status = lower.includes("refund")

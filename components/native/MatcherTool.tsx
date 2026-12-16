@@ -1,15 +1,17 @@
 "use client";
 
-// The must-have matcher: six bars a visitor can demand, three tools checked
-// against their own public pages (lib/matcher-data.ts). Live lookup — a
-// changed select recomputes at once, no start button. The output names the
-// tools that clear every picked bar, each with the fact that decides it and
-// its source link; when nothing clears them all, it says what each misses.
+// The comparison-selector: one must-have condition, one honest answer. The
+// select opens on "Free to use" and recomputes on every change — the three
+// tools in lib/matcher-data.ts are checked against each condition's own
+// public pages, and the list names who clears the bar with the fact that
+// decides it and its source. When nothing clears it, the misses are shown
+// with what each one states instead.
 
 import { useState } from "react";
 
-import { Field, Fields } from "@/components/Layout";
-import { CHECKED_ON, matcherTools, mustHaveIds, type MustHaveId } from "@/lib/matcher-data";
+import { Field } from "@/components/Layout";
+import { CHECKED_ON, comparisonTools, conditionIds, type ConditionId } from "@/lib/matcher-data";
+import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 export type MatcherToolProps = {
@@ -19,106 +21,92 @@ export type MatcherToolProps = {
   toolAnchorId?: string;
 };
 
-const LABEL_KEYS: Record<MustHaveId, keyof UiStrings> = {
-  "free-no-signin": "mhFreeNoSignin",
-  "no-watermark": "mhNoWatermark",
-  "credits-never-expire": "mhCredits",
-  "keeps-layout": "mhKeepsLayout",
-  "real-render-times": "mhRenderTimes",
-  "full-mobile": "mhMobile",
+const CONDITION_LABEL_KEYS: Record<ConditionId, keyof UiStrings> = {
+  free: "condFree",
+  "no-signup": "condNoSignup",
+  "no-watermark": "condNoWatermark",
+  exteriors: "condExteriors",
+  "high-res": "condHighRes",
 };
 
 export function MatcherTool({ strings: t, toolAnchorId = "tool" }: MatcherToolProps) {
-  const [choices, setChoices] = useState<Record<MustHaveId, "must" | "any">>(() => {
-    const initial = {} as Record<MustHaveId, "must" | "any">;
-    for (const id of mustHaveIds) initial[id] = "any";
-    return initial;
-  });
+  const [condition, setCondition] = useState<ConditionId>(conditionIds[0]);
 
-  const picked = mustHaveIds.filter((id) => choices[id] === "must");
-  const matches =
-    picked.length === 0 ? [] : matcherTools.filter((tool) => picked.every((id) => tool.facts[id].meets));
-  const none = picked.length > 0 && matches.length === 0;
+  const matches = comparisonTools.filter((tool) => tool.facts[condition].meets);
+  const misses = comparisonTools.filter((tool) => !tool.facts[condition].meets);
 
-  const onChoice = (id: MustHaveId, next: string) => {
-    setChoices((prev) => ({ ...prev, [id]: next === "must" ? "must" : "any" }));
+  const label = (id: ConditionId) => t[CONDITION_LABEL_KEYS[id]];
+
+  // An instant lookup: track the start and the outcome in the action itself,
+  // never the render.
+  const onCondition = (id: string) => {
+    setCondition(id as ConditionId);
+    track("task_start", { tool: "comparison-selector", condition: id });
+    const clearing = comparisonTools.filter((tool) => tool.facts[id as ConditionId].meets).length;
+    track("task_complete", { tool: "comparison-selector", condition: id, matches: clearing });
   };
 
-  const label = (id: MustHaveId) => t[LABEL_KEYS[id]];
+  const externalProps = (url: string) =>
+    url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   return (
     <section
       id={toolAnchorId}
       className="tool"
       data-tool=""
-      data-capability="must-have-matcher"
-      data-operation="match"
-      data-state={picked.length > 0 ? "success" : "idle"}
+      data-capability="comparison-selector"
+      data-operation="tool-spec"
+      data-state="success"
     >
       <div className="matcher">
-        <Fields className="matcher-controls">
-          {mustHaveIds.map((id) => (
-            <Field key={id} label={label(id)} htmlFor={`matcher-${id}`}>
-              <select
-                id={`matcher-${id}`}
-                className="control-select"
-                data-tool-input={id}
-                value={choices[id]}
-                onChange={(event) => onChoice(id, event.target.value)}
-              >
-                <option value="any">{t.matcherAny}</option>
-                <option value="must">{t.matcherMust}</option>
-              </select>
-            </Field>
-          ))}
-        </Fields>
+        <Field label={t.matcherCondLabel} htmlFor="matcher-conditions">
+          <select
+            id="matcher-conditions"
+            className="control-select"
+            data-tool-input="conditions"
+            value={condition}
+            onChange={(event) => onCondition(event.target.value)}
+          >
+            {conditionIds.map((id) => (
+              <option key={id} value={id}>
+                {label(id)}
+              </option>
+            ))}
+          </select>
+        </Field>
         <div className="matcher-out" data-tool-output="" aria-live="polite">
-          {picked.length === 0 ? (
-            <p className="matcher-intro">{t.matcherIntro}</p>
-          ) : none ? (
+          <h3 className="matcher-title">{t.matcherOutLabel}</h3>
+          {matches.length > 0 ? (
+            <ul className="matcher-list">
+              {matches.map((tool) => (
+                <li key={tool.id} className="matcher-match">
+                  <h4>{tool.name}</h4>
+                  <dl>
+                    <div className="matcher-fact">
+                      <dt>{label(condition)}</dt>
+                      <dd>
+                        {tool.facts[condition].fact}{" "}
+                        <a href={tool.facts[condition].sourceUrl} {...externalProps(tool.facts[condition].sourceUrl)}>
+                          {tool.facts[condition].sourceLabel}
+                        </a>
+                      </dd>
+                    </div>
+                  </dl>
+                  <a className="matcher-open" href={tool.href}>
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
             <>
               <p className="matcher-verdict">{t.matcherNone}</p>
               <ul className="matcher-list">
-                {matcherTools.map((tool) => (
+                {misses.map((tool) => (
                   <li key={tool.id} className="matcher-miss">
-                    <strong>{tool.name}</strong>{" "}
-                    <span>
-                      {picked
-                        .filter((id) => !tool.facts[id].meets)
-                        .map((id) => label(id))
-                        .join(" · ")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <>
-              <p className="matcher-verdict">{t.matcherMatched}</p>
-              <ul className="matcher-list">
-                {matches.map((tool) => (
-                  <li key={tool.id} className="matcher-match">
-                    <h3>{tool.name}</h3>
-                    <dl>
-                      {picked.map((id) => (
-                        <div key={id} className="matcher-fact">
-                          <dt>{label(id)}</dt>
-                          <dd>
-                            {tool.facts[id].fact}{" "}
-                            <a
-                              href={tool.facts[id].sourceUrl}
-                              {...(tool.facts[id].sourceUrl.startsWith("http")
-                                ? { target: "_blank", rel: "noopener noreferrer" }
-                                : {})}
-                            >
-                              {tool.facts[id].sourceLabel}
-                            </a>
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <a className="matcher-open" href={tool.href}>
-                      {tool.name}
+                    <strong>{tool.name}</strong> <span>{tool.facts[condition].fact}</span>{" "}
+                    <a href={tool.facts[condition].sourceUrl} {...externalProps(tool.facts[condition].sourceUrl)}>
+                      {tool.facts[condition].sourceLabel}
                     </a>
                   </li>
                 ))}

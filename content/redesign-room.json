@@ -57,11 +57,11 @@
     {
       "id": "when-cloud-helps",
       "title": "When the cloud render earns its price",
-      "body": "A device render is free and private, but it waits on your hardware. If you need a result in about twenty seconds at higher resolution than your machine delivers, the paid cloud render sends your photo to the site's server and returns a stronger render. The [pricing](/pricing/) page lists the plans and their monthly render counts; there is no free cloud render.",
+      "body": "A device render is free and private, but it waits on your hardware. If you need a result in about twenty seconds at higher resolution than your machine delivers, the paid cloud render does that work on the site's server. The [pricing](/pricing/) page lists the plans and their monthly render counts; there is no free cloud render.",
       "items": [
         {
           "title": "What changes on the cloud render",
-          "body": "Your photo is uploaded to the site's server for that render. Everything else, including the free device path, stays local."
+          "body": "Your photo is uploaded to the operator's own storage for that render and deleted as soon as the render is delivered. Everything else, including the free device path, stays local."
         }
       ]
     }
@@ -69,7 +69,7 @@
   "faq": [
     {
       "question": "Is the room redesign free?",
-      "answer": "Yes. The redesign runs on your own device in the browser, with no sign-up and no count on how many times you use it. Only the faster cloud render, which uploads your photo to the site's server, is sold on the paid plans."
+      "answer": "Yes. The redesign runs on your own device in the browser, with no sign-up and no count on how many times you use it: the free render runs in the visitor's browser; the photo file never leaves the device. Only the faster cloud render is sold on the paid plans."
     },
     {
       "question": "Will the AI keep my room's layout?",
@@ -85,7 +85,7 @@
     },
     {
       "question": "Is my photo uploaded?",
-      "answer": "Not on the free path: the render runs on your device and the file never leaves it. A paid cloud render is the one case where your photo is sent to the site's server."
+      "answer": "Not on the free path. A paid cloud render is the one case where your photo is uploaded to the operator's own storage, and it is deleted as soon as the render is delivered."
     }
   ],
   "schema": {

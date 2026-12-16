@@ -1,9 +1,9 @@
 // The redesign engine. Everything runs on the visitor's own device: the photo
 // never leaves the browser. The render reads the uploaded image's real pixels,
-// maps their luminance onto the chosen style's palette with a
-// strength-controlled blend (plus saturation, warmth and contrast shifts), and
-// composes a side-by-side comparison PNG — original left, redesign right —
-// from that same photo. No placeholder images, no cloud call.
+// maps their luminance onto the chosen style's palette, grades the result
+// toward the chosen region's light and sky, and composes a side-by-side
+// comparison PNG — original left, redesign right — from that same photo.
+// No placeholder images, no cloud call, no model download.
 
 export type StyleKind = "room" | "exterior";
 
@@ -19,22 +19,36 @@ export type StyleDef = {
   contrast: number;
 };
 
+/** A region preset: the grading bias it adds on top of the style. */
+export type RegionDef = {
+  id: string;
+  label: string;
+  sat: number;
+  warmth: number;
+  contrast: number;
+  /** The sky tone exterior renders clean their upper region toward. */
+  sky: [number, number, number];
+};
+
+export const regions: RegionDef[] = [
+  { id: "europe", label: "Europe", sat: -0.05, warmth: -0.07, contrast: 1.05, sky: [199, 211, 223] },
+  { id: "north-america", label: "North America", sat: 0.03, warmth: 0.09, contrast: 1.07, sky: [205, 218, 228] },
+  { id: "asia-pacific", label: "Asia-Pacific", sat: 0.06, warmth: 0.02, contrast: 1.02, sky: [212, 226, 236] },
+  { id: "latin-america", label: "Latin America", sat: 0.13, warmth: 0.13, contrast: 1.03, sky: [215, 229, 233] },
+];
+
 export const interiorStyles: StyleDef[] = [
-  { id: "scandinavian", label: "Scandinavian", kind: "room", palette: ["#4A4440", "#A8B0AA", "#D9CFC1", "#F4F1EC"], sat: -0.18, warmth: 0.08, contrast: 1.06 },
-  { id: "japandi", label: "Japandi", kind: "room", palette: ["#38342E", "#7A8471", "#C9BBA8", "#EFEAE3"], sat: -0.22, warmth: 0.16, contrast: 1.0 },
-  { id: "modern-farmhouse", label: "Modern farmhouse", kind: "room", palette: ["#26221F", "#B0987F", "#D8CFC2", "#F5F2ED"], sat: -0.12, warmth: 0.2, contrast: 1.1 },
-  { id: "mid-century-modern", label: "Mid century modern", kind: "room", palette: ["#3A2F28", "#C97B3D", "#5B7B6C", "#EFE7DA"], sat: 0.16, warmth: 0.22, contrast: 1.04 },
-  { id: "industrial", label: "Industrial", kind: "room", palette: ["#1F1E1D", "#4A4A48", "#9B958D", "#E8E4DE"], sat: -0.3, warmth: -0.04, contrast: 1.12 },
-  { id: "coastal", label: "Coastal", kind: "room", palette: ["#33474E", "#7FA8B0", "#CFE0E4", "#F3F0E8"], sat: -0.06, warmth: -0.12, contrast: 1.02 },
+  { id: "warm-minimal", label: "Warm Minimal", kind: "room", palette: ["#3A332C", "#B59B7F", "#E0CDB9", "#F6F1E9"], sat: -0.08, warmth: 0.22, contrast: 1.05 },
+  { id: "nordic-light", label: "Nordic Light", kind: "room", palette: ["#4E4A44", "#A9B2AC", "#DCD8CF", "#F7F6F3"], sat: -0.22, warmth: 0.05, contrast: 1.04 },
+  { id: "industrial-grey", label: "Industrial Grey", kind: "room", palette: ["#1F1E1D", "#4A4A48", "#9B958D", "#E8E4DE"], sat: -0.3, warmth: -0.04, contrast: 1.14 },
+  { id: "botanic-green", label: "Botanic Green", kind: "room", palette: ["#2E332C", "#6F8567", "#AFC1A6", "#F1EFE6"], sat: 0.12, warmth: 0.06, contrast: 1.02 },
 ];
 
 export const exteriorStyles: StyleDef[] = [
-  { id: "modern", label: "Modern", kind: "exterior", palette: ["#232628", "#54595C", "#BFC4C6", "#EDEDEA"], sat: -0.28, warmth: 0.0, contrast: 1.08 },
-  { id: "modern-farmhouse", label: "Modern farmhouse", kind: "exterior", palette: ["#2B2B29", "#8B9E9A", "#D6CFC4", "#F2EFE9"], sat: -0.14, warmth: 0.06, contrast: 1.06 },
-  { id: "craftsman", label: "Craftsman", kind: "exterior", palette: ["#4A3A2C", "#B98E5F", "#6E7B5E", "#E9E0D0"], sat: 0.1, warmth: 0.24, contrast: 1.02 },
-  { id: "coastal", label: "Coastal", kind: "exterior", palette: ["#2F4750", "#8FB0B8", "#CFDFE3", "#F0EFE8"], sat: -0.08, warmth: -0.1, contrast: 1.0 },
-  { id: "paint-refresh", label: "Paint refresh", kind: "exterior", palette: ["#3D4038", "#8C9A94", "#D9C6AE", "#F3EEE4"], sat: 0.04, warmth: 0.18, contrast: 1.0 },
-  { id: "siding-swap", label: "Siding swap", kind: "exterior", palette: ["#3A4245", "#7D8A8C", "#C4C9C7", "#ECE9E2"], sat: -0.2, warmth: 0.02, contrast: 1.04 },
+  { id: "classic-cottage", label: "Classic Cottage", kind: "exterior", palette: ["#4A332A", "#B98E5F", "#7E8F6B", "#EFE7D8"], sat: 0.1, warmth: 0.2, contrast: 1.03 },
+  { id: "scandinavian-facade", label: "Scandinavian Facade", kind: "exterior", palette: ["#232628", "#54595C", "#C9CECF", "#F2F1ED"], sat: -0.24, warmth: -0.02, contrast: 1.08 },
+  { id: "modern-slate", label: "Modern Slate", kind: "exterior", palette: ["#1E2224", "#3E4A4E", "#8C979B", "#E6E9E8"], sat: -0.2, warmth: -0.06, contrast: 1.12 },
+  { id: "lush-garden", label: "Lush Garden", kind: "exterior", palette: ["#2F4A33", "#6E8F5E", "#C9D6B8", "#F2EFE4"], sat: 0.16, warmth: 0.1, contrast: 1.02 },
 ];
 
 export type RedesignResult = {
@@ -47,7 +61,8 @@ export type RedesignResult = {
   bytes: number;
   styleLabel: string;
   styleId: string;
-  strength: number;
+  regionLabel: string;
+  regionId: string;
 };
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -66,11 +81,16 @@ const SEAM = 8;
 export async function renderRedesign(opts: {
   image: HTMLImageElement;
   style: StyleDef;
-  /** 10..100 — how far the photo moves toward the style's palette. */
-  strength: number;
+  /** Region preset: grades the result toward that region's light and sky. */
+  region: RegionDef;
 }): Promise<RedesignResult> {
-  const { image, style, strength } = opts;
-  const amount = Math.min(1, Math.max(0.1, strength / 100)) * 0.5;
+  const { image, style, region } = opts;
+  const amount = 0.25;
+  const contrast = style.contrast * region.contrast;
+  const warmR = (style.warmth * 20 + region.warmth * 14) * amount * 2;
+  const warmB = -warmR;
+  const satF = 1 + style.sat * amount * 1.6 + region.sat * 0.35;
+  const sky = region.sky;
 
   let pw = PANEL_W;
   let ph = Math.round((image.naturalHeight / image.naturalWidth) * PANEL_W);
@@ -98,9 +118,9 @@ export async function renderRedesign(opts: {
   const px = data.data;
   const ramp = style.palette.map(hexToRgb);
   const isExterior = style.kind === "exterior";
-  const warmR = style.warmth * 20 * amount * 2;
-  const warmB = -warmR;
-  const satF = 1 + style.sat * amount * 1.6;
+  const skyR = sky[0];
+  const skyG = sky[1];
+  const skyB = sky[2];
 
   for (let i = 0; i < px.length; i += 4) {
     let r = px[i];
@@ -110,7 +130,7 @@ export async function renderRedesign(opts: {
 
     // Luminance with a gentle contrast curve, then the palette ramp position.
     let luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-    luma = (luma - 0.5) * style.contrast + 0.5;
+    luma = (luma - 0.5) * contrast + 0.5;
     if (luma < 0) luma = 0;
     if (luma > 1) luma = 1;
     const tt = luma * 3;
@@ -128,17 +148,17 @@ export async function renderRedesign(opts: {
     g = gray + (g - gray) * satF;
     b = gray + (b - gray) * satF + warmB;
 
-    // Blend toward the style ramp — strength sets how far.
+    // Blend toward the style ramp.
     r = r + (rr - r) * amount;
     g = g + (gg - g) * amount;
     b = b + (bb - b) * amount;
 
     // Exteriors: a blue, bright upper region reads as sky — clean it toward
-    // the style's own sky tone instead of grading over the facade.
+    // the region preset's own sky tone instead of grading over the facade.
     if (isExterior && row < ph * 0.45 && b > r + 14 && gray > 110) {
-      r += (206 - r) * amount * 0.45;
-      g += (219 - g) * amount * 0.45;
-      b += (226 - b) * amount * 0.45;
+      r += (skyR - r) * amount * 1.8;
+      g += (skyG - g) * amount * 1.8;
+      b += (skyB - b) * amount * 1.8;
     }
 
     px[i] = r < 0 ? 0 : r > 255 ? 255 : r;
@@ -174,12 +194,13 @@ export async function renderRedesign(opts: {
   return {
     href: URL.createObjectURL(blob),
     previewHref: URL.createObjectURL(soloBlob),
-    downloadName: `${style.kind}-redesign-${style.id}.png`,
+    downloadName: `${style.kind}-redesign-${style.id}-${region.id}.png`,
     width: out.width,
     height: out.height,
     bytes: blob.size,
     styleLabel: style.label,
     styleId: style.id,
-    strength,
+    regionLabel: region.label,
+    regionId: region.id,
   };
 }
