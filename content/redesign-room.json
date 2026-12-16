@@ -61,7 +61,7 @@
       "items": [
         {
           "title": "What changes on the cloud render",
-          "body": "Your photo is uploaded to the operator's own storage for that render and deleted as soon as the render is delivered. Everything else, including the free device path, stays local."
+          "body": "The render uses one of the monthly cloud renders your plan includes, so try styles in the browser first and spend a cloud render on the photo you actually need finished. Everything else, including the free device path, stays local."
         }
       ]
     }
