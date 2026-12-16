@@ -1,398 +1,164 @@
 {
-  "title": "AI Interior Design Styles – Browse Every Style",
-  "description": "Every AI interior design style Homedesignal Com can apply to your room photo: Scandinavian, Japandi, modern farmhouse, mid century modern and more. Free preview, no sign-up.",
-  "h1": "AI interior design styles",
-  "heroText": "Pick a style, upload one room photo, and the tool returns the same room redesigned in it, with walls, windows and layout kept. [Start with your own room](/redesign-room/), or browse the styles below first.",
-  "ctas": [],
+  "title": "Home Design Styles – Browse 24+ Styles | Homedesignal Com",
+  "description": "Browse 24+ home design styles with a short guide to each. Pick a style, then render it on a photo of your own room or house exterior, free in your browser.",
+  "h1": "Home design styles: pick one, try it on your photo",
+  "heroText": "Each style below is a preset Homedesignal Com's [AI home design generator](/ai-home-design-generator/) can apply to a photo of your room or house exterior. The descriptions tell you what the style changes, so you can choose before you spend time rendering. Every style renders [free on your own device](/), with no sign-up and no watermark.",
+  "ctas": [
+    {
+      "label": "Browse the styles",
+      "href": "/styles/",
+      "primary": true
+    },
+    {
+      "label": "Try a style on your photo",
+      "href": "/redesign-room/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "style-overview",
-      "title": "What a style does to your photo",
-      "body": "A style is a complete set of choices: colours, materials, furniture shapes and lighting. When you apply one with [the AI home design generator](/ai-home-design-generator/), those choices are worked into your photo as a whole, so the result reads as one designed room rather than a few swapped objects.",
+      "id": "why-styles",
+      "title": "Why the style decides the result",
+      "body": "A redesign is only as good as the style you give it. The same photo of a plain living room becomes a calm Japandi space, a warm rustic one, or a crisp contemporary one. Choose the style first, and the render has a direction; choose at random, and you will spend attempts exploring.",
       "items": [
         {
-          "title": "What changes",
-          "body": "Furniture, textiles, wall colour and finish, floor material, decor and lighting all move toward the style you chose. A Scandinavian preview goes pale wood and white walls; an industrial one goes dark metal and brick tones."
+          "title": "One style per render",
+          "body": "The tool applies one style to one photo. If you are torn between two, run both and compare the results side by side rather than hoping one render splits the difference."
         },
         {
-          "title": "What stays the same",
-          "body": "The room keeps its walls, windows and layout. Doors stay where they are, the window view does not change, and the camera angle matches your original, which is what makes a before-and-after pair readable."
-        },
-        {
-          "title": "How strong the restyle goes",
-          "body": "You set how far the style takes over, from a light touch that keeps more of your original light and colour to a full makeover. The middle setting suits most rooms on a first try."
-        },
-        {
-          "title": "Where the free preview runs",
-          "body": "The free preview runs entirely on the visitor's device: nothing leaves the visitor's device. On the paid plans, a cloud render sends files to a server and returns a heavier result."
-        },
-        {
-          "title": "What photos work",
-          "body": "JPG, PNG and WebP files up to 30 MB. A very large photo is scaled to a 1800 px longest edge automatically, so straight phone photos need no preparation."
+          "title": "Styles suit spaces differently",
+          "body": "A style that flatters a bedroom can fight a kitchen's fixed fixtures. The notes below name the rooms and exteriors each style tends to suit."
         }
       ]
     },
     {
-      "id": "style-list",
-      "title": "Interior design styles",
-      "body": "These are the interior design styles you can apply. Each names a recognisable set of materials and colours, and each works on the rooms most homes actually have.",
+      "id": "style-index",
+      "title": "The style directory",
+      "body": "These are the style presets the generator offers, grouped the way you will browse them. Interior styles reshape furniture, colours and decor; exterior styles reshape finishes, cladding and garden character while keeping the structure in place.",
+      "items": [
+        {
+          "title": "Scandinavian",
+          "body": "Pale woods, white walls, layered textiles and daylight. Suits living rooms and bedrooms that already get good light."
+        },
+        {
+          "title": "Japandi",
+          "body": "Scandinavian calm with Japanese restraint: low furniture, warm neutrals, one strong texture per room. Suits bedrooms and small apartments."
+        },
+        {
+          "title": "Mid-century modern",
+          "body": "Clean-lined 1950s furniture, walnut tones, mustard and teal accents. Suits living rooms with straightforward geometry."
+        },
+        {
+          "title": "Industrial",
+          "body": "Exposed brick, black metal, concrete and leather. Suits lofts and open-plan spaces with high ceilings."
+        },
+        {
+          "title": "Bohemian",
+          "body": "Rattan, plants, patterned rugs and collected decor. Suits living rooms and reading corners; needs space to breathe."
+        },
+        {
+          "title": "Contemporary",
+          "body": "Neutral palettes, smooth surfaces, statement lighting. The safest choice for a kitchen or bathroom with fixed fixtures you want kept."
+        },
+        {
+          "title": "Minimalist",
+          "body": "Few objects, hidden storage, two materials per room. Suits small rooms where clutter is the main problem."
+        },
+        {
+          "title": "Rustic",
+          "body": "Reclaimed wood, stone, warm earth tones. Suits country houses, cabins and garden-facing rooms."
+        },
+        {
+          "title": "Coastal",
+          "body": "Whites, sandy beiges, blue accents, light linen. Suits bedrooms and living rooms, and pairs well with a garden or patio view."
+        },
+        {
+          "title": "Modern farmhouse",
+          "body": "Shiplap, black hardware, apron sinks, mixed wood. Suits kitchens and whole-home exteriors alike."
+        },
+        {
+          "title": "Mediterranean exterior",
+          "body": "Stucco, terracotta, arched openings, drought-tolerant planting. Suits single-storey houses in warm climates."
+        },
+        {
+          "title": "Modern exterior",
+          "body": "Vertical cladding, large glazing, dark accents, structured planting. Suits houses with simple rooflines."
+        }
+      ],
       "table": {
-        "caption": "The styles and where they fit",
+        "caption": "Which style direction for which job",
         "columns": [
-          "Style",
-          "The look",
-          "Works well for"
+          "Direction",
+          "Best on",
+          "What changes"
         ],
         "rows": [
           {
             "cells": [
-              "Scandinavian",
-              "Pale woods, white walls, wool and linen, daylight",
-              "Small rooms and flats that need light"
-            ],
-            "recordKey": "style-scandinavian"
+              "Interior styles",
+              "Rooms: living room, bedroom, kitchen, bathroom",
+              "Furniture, colours, decor; walls, windows and layout stay"
+            ]
           },
           {
             "cells": [
-              "Japandi",
-              "Japanese calm meets Nordic warmth; low furniture, muted earth tones",
-              "Bedrooms and reading corners"
-            ],
-            "recordKey": "style-japandi"
+              "Exterior styles",
+              "House facades and gardens",
+              "Cladding, colours, planting; structure and fixed features stay"
+            ]
           },
           {
             "cells": [
-              "Modern farmhouse",
-              "Shiplap, black metal accents, aged wood, cream and sage",
-              "Living rooms and kitchens"
-            ],
-            "recordKey": "style-modern-farmhouse"
-          },
-          {
-            "cells": [
-              "Mid century modern",
-              "Tapered legs, walnut, mustard and teal, geometric pattern",
-              "Rooms with good floor space"
-            ],
-            "recordKey": "style-mid-century"
-          },
-          {
-            "cells": [
-              "Industrial",
-              "Exposed brick, black steel, concrete, leather",
-              "Lofts and rooms with high ceilings"
-            ],
-            "recordKey": "style-industrial"
-          },
-          {
-            "cells": [
-              "Minimalist",
-              "Few objects, hidden storage, one accent colour at most",
-              "Busy households that want calm"
-            ],
-            "recordKey": "style-minimalist"
-          },
-          {
-            "cells": [
-              "Bohemian",
-              "Layered textiles, plants, rattan, warm saturated colour",
-              "Casual living rooms and studios"
-            ],
-            "recordKey": "style-bohemian"
-          },
-          {
-            "cells": [
-              "Coastal",
-              "White and blue, light wood, natural fibres",
-              "Rooms without a sea view"
-            ],
-            "recordKey": "style-coastal"
-          },
-          {
-            "cells": [
-              "Wabi-sabi",
-              "Imperfect natural materials, clay, raw wood, quiet neutrals",
-              "Rooms with character to keep"
-            ],
-            "recordKey": "style-wabi-sabi"
-          },
-          {
-            "cells": [
-              "Contemporary",
-              "Current trends, clean lines, mixed neutral palette",
-              "Sell-ready and rental photos"
-            ],
-            "recordKey": "style-contemporary"
+              "Region presets",
+              "Any photo",
+              "Regional conventions in finishes and furnishing, matched to the style"
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-16"
       }
     },
     {
-      "id": "how-to-choose",
-      "title": "How to choose a style",
-      "body": "Most people know what they dislike before they know what they want. Use that, then let a cheap preview settle it.",
-      "steps": [
+      "id": "match-your-space",
+      "title": "Match the style to your space",
+      "body": "Start from what the space must keep. A rented flat with fixed flooring wants a style that works around neutrals, such as Scandinavian or Japandi. A house exterior keeps its structure no matter what, so the style choice is freer; [AI exterior design](/exterior-design/) shows what each finish direction does to a facade. If you already know the room you want to change, [redesign your room](/redesign-room/) with the style picked here.",
+      "items": [
         {
-          "title": "Start from what you keep",
-          "body": "If you are keeping a sofa or a floor, pick the style that already agrees with it. Walnut furniture suits mid century modern; pale floors suit Scandinavian."
+          "title": "Rooms that fight a style",
+          "body": "Bathrooms and kitchens keep tiles and fixtures through any render. Pick a style whose palette is close to what stays, or expect a partial transformation."
         },
         {
-          "title": "Run two previews, not ten",
-          "body": "Two contrasting styles, such as japandi style and industrial, tell you more than five near-identical ones. Compare the pairs on the [before and after](/before-after/) examples page."
-        },
-        {
-          "title": "Judge the whole room",
-          "body": "Ask whether you could live with the furniture, not just the wall colour. A style you like in photos can be wrong for how the room is used."
-        },
-        {
-          "title": "Then decide where to run it",
-          "body": "The free preview answers taste questions on your device. If you need a heavier result for a listing or a renovation plan, [pricing](/pricing/) shows what the cloud renders cost."
+          "title": "Exteriors are more forgiving",
+          "body": "Garden and facade renders change finishes and planting, so a strong style direction reads clearly even on a plain house."
         }
       ]
     },
     {
-      "id": "design-styles-directory",
-      "title": "Styles",
-      "body": "",
-      "table": {
-        "columns": [
-          "Name",
-          "lighting",
-          "lines",
-          "materials",
-          "palette"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Modern Minimal",
-              "Recessed or linear fixtures you barely notice — the light is even",
-              "Straight edges, everything square to the room, hardware hidden or absent",
-              "Smooth, flat-front cabinetry and uncluttered counters — every surface either works or disappears into the wall",
-              "Whites and greys, with at most one accent color"
-            ],
-            "recordKey": "rec_modern-minimal",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Japandi",
-              "Warm and diffused — pools of light from lamps at seating height rather than one bright overhead",
-              "Low-slung furniture with clean but softened edges; the eye travels across the room, not up it",
-              "Pale warm wood, paper and linen textures, handmade ceramics — natural surfaces, imperfect on purpose",
-              "Warm neutrals: oatmeal, clay, soft black"
-            ],
-            "recordKey": "rec_japandi",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Scandinavian",
-              "Layered lamps fighting the dark season — several warm light sources instead of one ceiling fixture",
-              "",
-              "Light woods everywhere — pale floors, birch and ash furniture — kept natural rather than stained dark",
-              "White walls as the base, with one or two muted colors doing quiet work"
-            ],
-            "recordKey": "rec_scandinavian",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Industrial Loft",
-              "Metal pendants and bare-bulb fixtures — light fixtures you can name as objects, not recessed fittings",
-              "Open structure: high ceilings left visible, ducts and pipes accepted as part of the room's geometry",
-              "Exposed brick, raw concrete or worn wood, and black metal window frames and shelving",
-              "Browns, greys and blacks — the colors the materials already are, with almost nothing painted over them"
-            ],
-            "recordKey": "rec_industrial-loft",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Farmhouse",
-              "Warm fixtures with presence — a statement pendant or table lamps with shades",
-              "Substantial furniture, symmetric arrangements, detail at the edges: trim, hardware, a proper mantel",
-              "Natural wood, stone, and shaker-style cabinetry",
-              "Warm creams, sage, deep reds and navy — colors with history"
-            ],
-            "recordKey": "rec_farmhouse",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Traditional",
-              "Warm fixtures with presence — a statement pendant or table lamps with shades",
-              "Substantial furniture, symmetric arrangements, detail at the edges: trim, hardware, a proper mantel",
-              "Natural wood, stone; moldings and panelled doors carry the character",
-              "Warm creams, sage, deep reds and navy — colors with history"
-            ],
-            "recordKey": "rec_traditional",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Coastal",
-              "Natural light is the main fixture — sheer coverings, mirrors bouncing daylight, warm lamps filling only the corners",
-              "Loose and informal: seating pulled into conversations, nothing rigidly square to the walls",
-              "",
-              ""
-            ],
-            "recordKey": "rec_coastal",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Bohemian",
-              "Natural light is the main fixture — sheer coverings, mirrors bouncing daylight, warm lamps filling only the corners",
-              "Loose and informal: seating pulled into conversations, nothing rigidly square to the walls",
-              "",
-              ""
-            ],
-            "recordKey": "rec_bohemian",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "sourceUrl": "https://homedesignal.com/styles/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Warm classic",
-              "",
-              "",
-              "",
-              ""
-            ],
-            "recordKey": "rec_warm-classic",
-            "evidenceRefs": [
-              "ev_025"
-            ],
-            "sourceUrl": "https://homedesignal.com/redesign-room/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Photo formats",
-              "",
-              "",
-              "",
-              ""
-            ],
-            "recordKey": "rec_photo-formats",
-            "evidenceRefs": [
-              "ev_025"
-            ],
-            "sourceUrl": "https://homedesignal.com/redesign-room/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Maximum file size",
-              "",
-              "",
-              "",
-              ""
-            ],
-            "recordKey": "rec_maximum-file-size",
-            "evidenceRefs": [
-              "ev_025"
-            ],
-            "sourceUrl": "https://homedesignal.com/redesign-room/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Longest edge",
-              "",
-              "",
-              "",
-              ""
-            ],
-            "recordKey": "rec_longest-edge",
-            "evidenceRefs": [
-              "ev_025"
-            ],
-            "sourceUrl": "https://homedesignal.com/redesign-room/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "Strength slider",
-              "",
-              "",
-              "",
-              ""
-            ],
-            "recordKey": "rec_strength-slider",
-            "evidenceRefs": [
-              "ev_025"
-            ],
-            "sourceUrl": "https://homedesignal.com/redesign-room/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          },
-          {
-            "cells": [
-              "The download",
-              "",
-              "",
-              "",
-              ""
-            ],
-            "recordKey": "rec_the-download",
-            "evidenceRefs": [
-              "ev_025"
-            ],
-            "sourceUrl": "https://homedesignal.com/redesign-room/",
-            "observedAt": "2026-12-15T04:46:01.586Z"
-          }
-        ]
-      }
+      "id": "see-them-rendered",
+      "title": "See styles rendered",
+      "body": "Reading a description only goes so far. The [before and after](/before-after/) page shows what a render keeps and what it changes, and the comparisons with [Home Design AI](/compare/home-design-ai/) and [RoomGPT](/compare/roomgpt/) show how this tool's free device render differs from paid alternatives. When a style needs more speed or resolution than your device gives, the [pricing](/pricing/) page lists the cloud options."
     }
   ],
   "faq": [
     {
-      "question": "Can I apply two styles to the same room?",
-      "answer": "Yes, one at a time. Run the first style, keep the original photo, and run the second from that same original so the two results stay comparable. Running a redesign on a redesign drifts away from your real room."
+      "question": "How many home design styles can I try?",
+      "answer": "More than 24, across interiors and exteriors. Each is a preset you pick before rendering, so trying several styles on the same photo costs nothing but the renders themselves, which run free on your device."
     },
     {
-      "question": "Do the styles work on cluttered or dark photos?",
-      "answer": "They work best on a clear photo taken in daylight with the main walls visible. Extreme clutter or night shots give weaker results, because the tool reads the room from what the photo shows."
+      "question": "Which style adds the most value to a home?",
+      "answer": "No style reliably adds value; buyers in one market reward what another does not. Contemporary and modern farmhouse read broadly in listing photos, but the honest answer is to render the two styles you like and judge the results on your own space."
     },
     {
-      "question": "Is the exterior version different?",
-      "answer": "Yes. Exterior redesign keeps the building's structure and fixed features instead of the room's walls, and styles describe facades and materials. See [AI exterior design](/exterior-design/) for how that works."
+      "question": "Can I combine two styles in one render?",
+      "answer": "Not directly: one render takes one style preset. Render the photo twice, once per style, and compare the results side by side. If you want a blend, pick the style whose core palette both share, such as Japandi for Scandinavian plus Japanese restraint."
     },
     {
-      "question": "How does this compare to other AI room tools?",
-      "answer": "We run side-by-side comparisons with [Home-Design.ai](/compare/home-design-ai/) and [RoomGPT](/compare/roomgpt/), covering price, sign-up requirements and privacy. This site's free preview runs on your device instead of an account."
+      "question": "Do the styles change my walls and windows?",
+      "answer": "No. An interior render keeps the walls, windows and layout of the room in your photo and restyles furniture, colours and decor. An exterior render keeps the structure and fixed features and restyles finishes and planting."
+    },
+    {
+      "question": "Is there a style for small rooms?",
+      "answer": "Minimalist and Japandi both suit small rooms: few objects, restrained palette, furniture that sits low. A render cannot add floor area, but these styles read as more open in the result."
     }
   ],
   "schema": {
@@ -400,7 +166,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "AI interior design styles",
+        "headline": "Home design styles: pick one, try it on your photo",
+        "description": "A directory of 24+ home design styles the free Homedesignal Com generator applies to photos of rooms and house exteriors.",
         "author": {
           "@type": "Organization",
           "name": "Homedesignal Com"
@@ -411,24 +178,7 @@
           "url": "https://homedesignal.com/"
         },
         "mainEntityOfPage": "https://homedesignal.com/styles/",
-        "image": "https://homedesignal.com/images/styles-scandi-room.png"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://homedesignal.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "AI interior design styles",
-            "item": "https://homedesignal.com/styles/"
-          }
-        ]
+        "url": "https://homedesignal.com/styles/"
       }
     ]
   }

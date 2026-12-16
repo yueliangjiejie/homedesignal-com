@@ -1,98 +1,76 @@
 {
-  "title": "Homedesignal Com — AI Room Design Before and After Examples",
-  "description": "See what an AI room design before and after pair really shows: which style changes what, what stays yours, and how to make your own free in the browser.",
-  "h1": "AI Room Design Before and After",
-  "heroText": "Every AI room design before and after pair works the same way: one photo of your room, a chosen style, and the same room redesigned beside the original — walls, windows and layout kept. The free preview runs in your browser with no sign-up. Start your own in the [room redesign tool](/redesign-room/) or the [AI generator](/ai-home-design-generator/), then come back here to judge the result.",
+  "title": "Before & After – AI Home Design Results Compared | Homedesignal Com",
+  "description": "What a Homedesignal Com before and after shows: the original photo beside a photorealistic redesign, what stays, what changes, and how to read the result.",
+  "h1": "Before and after: what a redesign really changes",
+  "heroText": "A before and after pair is the honest way to judge an AI home design tool. Every render here is shown beside your original photo, so you can see exactly what the [photorealistic redesign](/) kept and what it changed before you rely on it. This page explains how to read that comparison, using the site's own tool.",
   "ctas": [
     {
-      "label": "Redesign my room",
+      "label": "Make my own before and after",
       "href": "/redesign-room/",
       "primary": true
-    },
-    {
-      "label": "Browse every style",
-      "href": "/styles/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "gallery",
-      "title": "What each style changes between the two sides",
-      "body": "A pair is one photo, twice: your original, and the same room restyled. Read down the list below and you can predict what a style will do to your own photo before you run it — which surfaces change, which furniture leaves, and what stays bolted to the building. The [full style list](/styles/) has every option the tool offers.",
+      "id": "what-the-pair-shows",
+      "title": "What the pair shows",
+      "body": "The left side is your photo, untouched. The right side is the same room or property restyled in your chosen style and region. Reading the pair against three lines tells you whether the render is usable.",
       "items": [
         {
-          "title": "Scandinavian",
-          "body": "Pale walls, light wood and quieter furniture. Your sofa keeps its place and the window stays; what changes is colour temperature, clutter and how heavy the room feels. Best when a room is short on daylight and long on dark, heavy pieces."
+          "title": "The geometry line",
+          "body": "Walls, windows, doors, and on exteriors the roofline and structure, should sit exactly where they sit in your photo. If they move, the render drifted and the design is not one your space could take."
         },
         {
-          "title": "Modern farmhouse",
-          "body": "Board-and-batten texture, black metal accents and warmer tones. Not one wall moves — the room simply reads rural and cosy instead of plain. Try it if you like the idea of rustic comfort but your space reads flat and cold in photos."
+          "title": "The style line",
+          "body": "Furniture, colours, decor, and on exteriors cladding and planting, should read clearly as the chosen style. A render that looks barely different from the original picked up too little of the style."
         },
         {
-          "title": "Japandi",
-          "body": "Low furniture, warm neutrals and clear floor space. The redesign keeps your window and doorway and removes visual noise rather than rearranging anything. Strong choice for small rooms, because the style wins space by subtracting, not by adding."
-        },
-        {
-          "title": "Mid-century modern",
-          "body": "Tapered legs, richer wood and one statement piece. Walls, outlets and radiators stay put; the furniture around them changes era. Works well in post-war flats whose proportions already suit the period the style comes from."
-        },
-        {
-          "title": "Industrial",
-          "body": "Exposed-style brick, darker metals and open shelving. The redesign keeps the layout and plays up texture instead — worth a look in rooms with high ceilings or original brick that paint has hidden."
-        },
-        {
-          "title": "Contemporary",
-          "body": "Cool greys, flat-front cabinetry and larger art. Useful for testing whether a darker, cleaner room still feels like yours before you repaint anything. The most conservative of the set: fewer pieces change, so the pair is easier to act on."
-        }
-      ],
-      "image": {
-        "src": "/images/styles-scandi-room.png",
-        "alt": "A living room restyled with pale walls and light wood, the Scandinavian look described above",
-        "credit": "Stanislav Kondratiev via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/interior-of-a-living-room-7836571/"
-      }
-    },
-    {
-      "id": "how-to-read-them",
-      "title": "How to read a pair honestly",
-      "body": "A convincing picture is not the same as a useful redesign. Five checks separate the two, and they take about a minute:",
-      "steps": [
-        {
-          "title": "Check the fixed parts first",
-          "body": "Walls, windows and doors should sit exactly where they were. If a window has moved, the redesign stopped matching your room and the rest of the pair is decoration."
-        },
-        {
-          "title": "Compare the light",
-          "body": "Shadows should fall the same way in both halves. When the light goes soft and sourceless on the right, the image has drifted away from your photo."
-        },
-        {
-          "title": "Judge furniture scale",
-          "body": "The new sofa should fit the same floor area. If it crowds a walkway or blocks a radiator, that style costs you space you actually use."
-        },
-        {
-          "title": "Look at the edges",
-          "body": "Lamp shades, chair legs and frames need clean outlines. Fuzzy or melting edges are the tell of a result that guessed rather than followed your room."
-        },
-        {
-          "title": "Decide on the colour, not the picture",
-          "body": "Ask whether you would live with that palette in your home — not whether the render is a handsome photo. That answer is the one worth acting on."
+          "title": "The realism line",
+          "body": "Light, shadows and materials should behave plausibly. Small oddities in reflections or textures are normal in renders; judge whether the overall impression answers your design question."
         }
       ]
+    },
+    {
+      "id": "how-to-judge",
+      "title": "How to judge your own pair",
+      "body": "Decide what question the render must answer before you render, then check the pair against that question alone. 'Would a light Scandinavian layout work in this living room?' needs the geometry and style lines, not perfect textures.",
+      "steps": [
+        {
+          "title": "Name the question",
+          "body": "Write down what you want the render to tell you: a style's fit, a colour direction, or a layout idea to show a contractor."
+        },
+        {
+          "title": "Render two or three styles",
+          "body": "The same photo with different styles costs nothing on the device render, so compare pairs rather than defending one."
+        },
+        {
+          "title": "Keep the useful pair",
+          "body": "Download the renders that answer the question. They are clean image files with no watermark."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What a render cannot tell you",
+      "body": "A render is a design study, not a survey. It cannot measure your room, price materials, or guarantee that a specific sofa fits a specific wall. Treat the pair as a fast way to decide a direction, then verify dimensions and costs in the real world. Where your device struggles with speed or resolution, the paid cloud render does it faster and larger; [pricing](/pricing/) has the plan details."
     }
   ],
   "faq": [
     {
-      "question": "Does this page show other people's before and after photos?",
-      "answer": "No — we don't publish visitors' photos. This page explains how a pair is built and what each style changes, so you know what to expect. Make your own pair free in the browser preview; it takes one photo and about a minute."
+      "question": "Why is the result shown beside the original?",
+      "answer": "So you can verify it. A redesign shown alone hides whether it kept your room's layout or quietly produced a different space. The side-by-side pair makes geometry drift visible immediately."
     },
     {
-      "question": "What do I get when I download a pair?",
-      "answer": "One PNG file with your original and the redesign side by side in a single image, saved straight to your device. Free results carry no watermark, and the file is yours to keep or share."
+      "question": "Are these real examples from users?",
+      "answer": "This page explains how to read the before and after pair the tool itself produces. Every render is made from the photo you provide, on your device, so your own pair is the example that matters for your decision."
     },
     {
-      "question": "Do I need an account to make a pair?",
-      "answer": "No. The free preview runs on your own device with no sign-in and no counter. Cloud renders are the only part that costs money, and buying a render plan is the only step that asks for an account."
+      "question": "How close is the render to what a contractor would build?",
+      "answer": "It answers a design direction, not a construction plan. Finishes, layouts and mood read true; exact dimensions, product availability and costs need real-world verification."
+    },
+    {
+      "question": "Can I download both sides of the pair?",
+      "answer": "Yes. The redesigned image downloads as a clean file with no watermark. The original is your own photo, already on your device."
     }
   ],
   "schema": {
@@ -100,8 +78,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "AI Room Design Before and After Examples",
-        "description": "What an AI room design pair shows, style by style, and how to judge one honestly.",
+        "headline": "Before and after: what a redesign really changes",
+        "description": "How to read a before and after pair from an AI home design render: the geometry, style and realism lines, and what a render cannot tell you.",
         "author": {
           "@type": "Organization",
           "name": "Homedesignal Com"
@@ -110,24 +88,9 @@
           "@type": "Organization",
           "name": "Homedesignal Com",
           "url": "https://homedesignal.com/"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://homedesignal.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Before & After",
-            "item": "https://homedesignal.com/before-after/"
-          }
-        ]
+        },
+        "mainEntityOfPage": "https://homedesignal.com/before-after/",
+        "url": "https://homedesignal.com/before-after/"
       }
     ]
   }

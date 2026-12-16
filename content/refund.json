@@ -1,40 +1,30 @@
 {
-  "title": "Refund & Cancellation Policy – Homedesignal Com",
-  "description": "How to cancel a Homedesignal Com plan and how to ask for a refund: through the contact form, with your checkout email and what happened.",
-  "h1": "Refunds and Cancellation",
-  "heroText": "Plans renew monthly or yearly until you cancel. Cancel through the contact form; we review refund requests case by case. This page says exactly how.",
-  "ctas": [
-    {
-      "label": "Contact us to cancel",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — Homedesignal Com",
+  "description": "Refund Policy for Homedesignal Com: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Homedesignal Com. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax are shown at checkout before you pay. If a payment went through twice, a cloud render failed without giving you a usable result, or you were charged after you meant to cancel, write through the form on the contact page and we fix the problem or refund the affected amount."
+    },
+    {
       "id": "cancelling",
-      "title": "How to cancel",
-      "body": "Send your request through the form on the contact page with the email you used at checkout. Cancellation takes effect at the end of the period you already paid for, so you keep your remaining renders until then. Cancelling stops the next charge; it does not reverse one already made."
+      "title": "Cancelling your plan",
+      "body": "You can cancel any time. Your plan stays active until the end of the period you paid for, and your remaining cloud renders stay usable through that date. After it ends, the free on-device redesign keeps working as always, with no account and no cost."
     },
     {
-      "id": "refunds",
-      "title": "When we refund",
-      "body": "We review every request individually. A charge made in error, a render that never came back, or a purchase made before you could try the tool are the cases we refund. Tell us what happened and when, and we will answer through the contact page. Requests long after the charge with renders already used are harder to approve, and we will say so plainly rather than leave you waiting."
-    },
-    {
-      "id": "packs",
-      "title": "One-time render packs",
-      "body": "Pack credits never expire, so there is no deadline to use them and normally no reason to refund one. If a pack was bought by mistake or its renders never worked, write to us and we will treat it like any other request: on its facts."
+      "id": "what-to-include",
+      "title": "What helps us act fast",
+      "body": "One message with the plan you bought, the date, and the problem is usually enough. Messages about a wrong or strange redesign result are welcome too: include the photo's input details and the result you expected, and we will look at it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refunds and Cancellation",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
-    }
+    "name": "Refund Policy",
+    "dateModified": "2026-12-16"
   }
 }

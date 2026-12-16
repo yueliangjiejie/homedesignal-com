@@ -1,199 +1,143 @@
 {
-  "title": "Home-Design.ai Alternatives: Homedesignal Com Free Preview Compared",
-  "description": "Homedesignal Com vs Home-Design.ai: see where each one wins, what a room redesign costs on both, and why the free preview here runs without an account.",
-  "h1": "Homedesignal Com vs Home-Design.ai",
-  "heroText": "Both tools redesign a room from one photo, but they are built differently. Home-Design.ai is a large platform with dozens of design tools and a credit account. Homedesignal Com gives you a free room redesign preview that runs on your own device, with no sign-up and no watermark on the result. This page sets the two side by side so you can decide in a few minutes.",
+  "title": "Free Tools Compared | Homedesignal Com",
+  "description": "Homedesignal Com vs Home Design AI compared: free device renders with no sign-up against a per-photo real estate editing service. The differences that decide it.",
+  "h1": "Homedesignal Com vs Home Design AI",
+  "heroText": "The two tools share a job, restyling home photos with AI, and serve different people. Home Design AI sells per-photo editing for real estate listings, from $0.24 per photo; [Homedesignal Com](/) renders a redesign of your own room or house free on your device, with no sign-up and no watermark. This page lays out the differences that decide between them.",
   "ctas": [
     {
-      "label": "Try the free preview",
-      "href": "/ai-home-design-generator/",
+      "label": "Try the free render",
+      "href": "/redesign-room/",
       "primary": true
-    },
-    {
-      "label": "See this site's prices",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "verdict-first",
-      "title": "The short verdict",
-      "body": "Choose Home-Design.ai if you want one account with a wide toolbox: interiors, exteriors, gardens, ready-made house plans and 3D design tools in one place. Choose Homedesignal Com if your job is a single room redesign and you want to see the result before paying anything. The free preview here needs no account and puts no watermark on what you download; a cloud render, when you want one, is sold on its own. If you are comparing purely on price per render, [our pricing page](/pricing/) lists every figure in one place."
-    },
-    {
-      "id": "comparison-table",
-      "title": "Side-by-side comparison",
-      "body": "The rows below compare the two on the things that decide the choice: how you start, where your photo goes, and what each render costs. Home-Design.ai facts come from its own homepage and pricing page as read on 15 December 2026.",
-      "items": [
-        {
-          "title": "A note on the numbers",
-          "body": "Home-Design.ai counts credits, not renders: its own FAQ says a Basic generation spends one credit and a Pro generation spends more. This site's plans and packs are priced directly in renders, so the cheapest-entry figures compare a render against a credit rather than like for like. Treat them as starting points."
-        }
-      ],
+      "id": "comparison",
+      "title": "Side by side",
+      "body": "Each row names the difference and which tool it favours. Homedesignal Com's facts come from this site's own pages; Home Design AI's from its homepage, read 16 December 2026.",
       "table": {
-        "caption": "Homedesignal Com vs Home-Design.ai, feature by feature",
+        "caption": "Homedesignal Com vs Home Design AI",
         "columns": [
+          "Difference",
           "Homedesignal Com",
-          "Home-Design.ai"
+          "Home Design AI"
         ],
         "rows": [
           {
             "cells": [
-              "Free first use",
-              "Full preview on your own device, no sign-up"
+              "Free use",
+              "Device renders free in the browser, no sign-up, no count",
+              "'Start Editing Free' entry; paid service from $0.24 per photo"
             ],
             "status": "working",
-            "recordKey": "free-first-use",
+            "recordKey": "homedesignal-vs-hda-free-use",
             "evidenceRefs": [
-              "ev_055"
+              "ev_137"
             ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://home-design.ai/"
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://aihomedesign.com/"
           },
           {
             "cells": [
-              "Where your photo goes",
-              "Free preview: on your device only. Cloud render: to this site's server"
+              "Who it is built for",
+              "Homeowners redesigning their own space",
+              "Realtors preparing listing photos, with agent-brand case studies"
             ],
             "status": "working",
-            "recordKey": "photo-destination",
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://homedesignal.com/pricing"
-          },
-          {
-            "cells": [
-              "Watermark on results",
-              "None on free preview results"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "watermark",
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://home-design.ai/"
-          },
-          {
-            "cells": [
-              "Breadth of tools",
-              "Room redesign, exterior redesign, style library, before-and-after gallery"
-            ],
-            "status": "working",
-            "recordKey": "tool-breadth",
+            "recordKey": "homedesignal-vs-hda-audience",
             "evidenceRefs": [
-              "ev_055"
+              "ev_137"
             ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://home-design.ai/"
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://aihomedesign.com/"
           },
           {
             "cells": [
-              "Buying model",
-              "Monthly plans or one-time render packs"
+              "Core editing set",
+              "Interior room and exterior redesign in a chosen style and region",
+              "Virtual staging, item removal, day to dusk, image enhancement, renovation services"
             ],
             "status": "working",
-            "recordKey": "buying-model",
+            "recordKey": "homedesignal-vs-hda-tools",
             "evidenceRefs": [
-              "ev_056"
+              "ev_137"
             ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://home-design.ai/pricing"
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://aihomedesign.com/"
           },
           {
             "cells": [
-              "Cheapest paid entry",
-              "$9 for 40 renders once"
+              "Speed",
+              "Free renders wait on your device; paid cloud renders in about 20 seconds",
+              "Results in about 30 seconds, cloud-side"
             ],
             "status": "working",
-            "recordKey": "cheapest-entry",
+            "recordKey": "homedesignal-vs-hda-speed",
             "evidenceRefs": [
-              "ev_056"
+              "ev_137"
             ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://home-design.ai/pricing"
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://aihomedesign.com/"
           },
           {
             "cells": [
-              "Monthly option",
-              "$9.99 a month for 100 renders"
+              "Privacy of the free path",
+              "Photo never leaves your device",
+              "Photo is uploaded to the service for processing"
             ],
             "status": "working",
-            "recordKey": "monthly-option",
+            "recordKey": "homedesignal-vs-hda-privacy",
             "evidenceRefs": [
-              "ev_056"
+              "ev_137"
             ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://home-design.ai/pricing"
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://aihomedesign.com/"
           },
           {
             "cells": [
-              "What one purchase counts",
-              "Renders: each plan and pack is priced in renders"
+              "Output",
+              "Downloadable image, no watermark",
+              "Listing-ready photos for real estate workflows"
             ],
             "status": "working",
-            "recordKey": "unit-counted",
+            "recordKey": "homedesignal-vs-hda-output",
             "evidenceRefs": [
-              "ev_056"
+              "ev_137"
             ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://home-design.ai/pricing"
+            "observedAt": "2026-12-16",
+            "sourceUrl": "https://aihomedesign.com/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-16"
       }
     },
     {
-      "id": "where-they-win",
-      "title": "Where each one wins",
-      "body": "An honest comparison gives the other side its due first.",
-      "items": [
-        {
-          "title": "Home-Design.ai wins on breadth",
-          "body": "It bundles dozens of tools under one account, from kitchens and gardens to ready-made house plans and 3D visualisation, plus an inspiration gallery. If you design whole homes and like one workspace, that range is real value."
-        },
-        {
-          "title": "Homedesignal Com wins on the first minute",
-          "body": "You land, pick a room photo, choose a style such as japandi style or Scandinavian, and see a redesigned preview without an account. Nothing is uploaded in the free preview, so the photo stays on your device."
-        },
-        {
-          "title": "Homedesignal Com wins on free-result terms",
-          "body": "The free preview carries no watermark and the download is yours. Paid use stays optional: render packs never expire, so a one-time purchase fits an occasional room redesign as well as a monthly plan fits a busy one."
-        },
-        {
-          "title": "Neither wins on style depth alone",
-          "body": "Both render the styles people ask for. The difference is the path to the result, and you can test ours against [a different rival, RoomGPT](/compare/roomgpt/), on its own comparison page."
-        }
-      ]
+      "id": "when-homedesignal",
+      "title": "Choose Homedesignal Com when",
+      "body": "You are redesigning a space you live in and want to try styles without paying per attempt. The device render is free, with no sign-up and no count, your photo stays on your machine, and the result keeps your room's real walls and layout. When you need the same render faster or in higher resolution, the paid cloud render covers that for a flat monthly price rather than per photo; details on [pricing](/pricing/). If RoomGPT is the other candidate, the [RoomGPT comparison](/compare/roomgpt/) covers it."
     },
     {
-      "id": "pricing-compare",
-      "title": "Pricing compared",
-      "body": "Home-Design.ai sells one-time credit packs: 30 credits for $9.99, 100 credits for $19.99, with larger packs at $29.99 and $54.99, read on its pricing page on 15 December 2026. It also offers monthly subscriptions, and its credits-per-image rule is stated in its own FAQ.",
-      "items": [
-        {
-          "title": "This site's monthly plans",
-          "body": "Starter is $9.99 a month for 100 renders a month; Pro is $19.99 a month for 200. Yearly billing takes both down to $99.99 and $199.99 a year, and new customers get their first Starter month for $4."
-        },
-        {
-          "title": "This site's one-time packs",
-          "body": "40 renders for $9 once, or 100 renders for $19 once. Pack renders never expire, which matches the pay-once habit the credit model rewards."
-        },
-        {
-          "title": "Which structure fits you",
-          "body": "If you render a few photos a month, the $9 pack is the cheapest honest entry on either site. For steady monthly use, compare render-for-credit on each pricing page, since a Pro generation there can spend several credits. The full breakdown, including the first-month offer, sits on [our pricing page](/pricing/), and cancellations follow the [refund and cancellation policy](/refund/)."
-        }
-      ]
+      "id": "when-home-design-ai",
+      "title": "Choose Home Design AI when",
+      "body": "You are preparing a listing for sale and need its specific services: staging an empty room with furniture, removing clutter from photos, turning a daylight shot into dusk, or listing-oriented output at volume. Those are listing-photo jobs this site does not do, and per-photo pricing at $0.24 fits a one-off listing budget. Its homepage names agent users at brands including Redfin and Compass ([aihomedesign.com](https://aihomedesign.com), read 16 December 2026). For style exploration of your own home first, the [style directory](/styles/) is the free starting point."
     }
   ],
   "faq": [
     {
-      "question": "Is this page run by Home-Design.ai?",
-      "answer": "No. This is an independent comparison written by Homedesignal Com, which runs its own AI home design tool. Nothing on this page is reviewed or approved by Home-Design.ai, and its plans and figures can change after the reading date given above the table, so check its own pricing page before you pay."
+      "question": "Is Homedesignal Com really free where Home Design AI charges?",
+      "answer": "For device renders, yes: free device renders in your browser with no sign-up and no count. Home Design AI is a paid editing service from $0.24 per photo, with a free entry point to start editing. If you want this site's faster cloud renders, those are the paid plans."
     },
     {
-      "question": "Does either tool work on a phone?",
-      "answer": "Yes, both are web pages that open in a mobile browser. On this site the free preview runs on the phone itself, so the photo is not sent anywhere, and the download lands in your phone's photo files the same way a desktop download does."
+      "question": "Does either tool keep my room's layout?",
+      "answer": "Homedesignal Com's redesign keeps the walls, windows and layout of the room in your photo by design. Home Design AI's renovation services restyle specific elements; its virtual staging replaces the furnishing of a room entirely, which suits empty listings rather than lived-in rooms."
     },
     {
-      "question": "What if a redesign result looks wrong?",
-      "answer": "Redesigns are visual suggestions and can get furniture or colours wrong. On this site you can adjust the style choice and run it again, and a result that looks broken can be reported through the contact form so the owner can look at it."
+      "question": "Which tool is faster?",
+      "answer": "Home Design AI states results in about 30 seconds on its cloud. This site's free render depends on your device; the paid cloud render takes about 20 seconds. For a single free attempt, the wait is the trade-off for the photo staying on your machine."
+    },
+    {
+      "question": "Which should a homeowner use for their own house?",
+      "answer": "Homedesignal Com, in most cases: it is built for redesigning your own space, free and without sign-up, and the result keeps your real layout. Home Design AI's strengths, staging, item removal and listing output, answer a seller's needs, not a homeowner's."
     }
   ],
   "schema": {
@@ -201,38 +145,19 @@
     "@graph": [
       {
         "@type": "Article",
-        "@id": "https://homedesignal.com/compare/home-design-ai/#article",
-        "headline": "Homedesignal Com vs Home-Design.ai",
-        "description": "Where each AI home design tool wins, what a redesign costs on both, and how the free preview differs.",
+        "headline": "Homedesignal Com vs Home Design AI",
+        "description": "A row-by-row comparison of Homedesignal Com's free device redesigns and Home Design AI's per-photo real estate editing service.",
         "author": {
           "@type": "Organization",
-          "name": "Homedesignal Com",
-          "url": "https://homedesignal.com/"
+          "name": "Homedesignal Com"
         },
         "publisher": {
           "@type": "Organization",
           "name": "Homedesignal Com",
           "url": "https://homedesignal.com/"
         },
+        "mainEntityOfPage": "https://homedesignal.com/compare/home-design-ai/",
         "url": "https://homedesignal.com/compare/home-design-ai/"
-      },
-      {
-        "@type": "Product",
-        "@id": "https://homedesignal.com/compare/home-design-ai/#product",
-        "name": "Homedesignal Com AI home design",
-        "description": "AI room and exterior redesign with a free on-device preview, no sign-up and no watermark on free results, plus monthly plans and one-time render packs.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Homedesignal Com"
-        },
-        "url": "https://homedesignal.com/",
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "USD",
-          "lowPrice": "9.00",
-          "highPrice": "199.99",
-          "offerCount": "4"
-        }
       }
     ]
   }

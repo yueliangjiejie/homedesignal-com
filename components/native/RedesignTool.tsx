@@ -1,11 +1,11 @@
 "use client";
 
 // The redesign tool: one white workbench card on the warm plaster ground.
-// The photo well sits first, the three settings on one row, the primary
-// action under them, and the before/after reveal — with its draggable
-// paint-chip edge — below. Everything runs on the visitor's own device
-// (lib/redesign-engine.ts): the photo never leaves the browser. The
-// data-tool contract (inputs, output, state) is what QA drives.
+// The photo well sits first, the two settings (style and region preset) on
+// one row, the primary action under them, and the before/after reveal —
+// with its draggable paint-chip edge — below. Everything runs on the
+// visitor's own device (lib/redesign-engine.ts): the photo never leaves the
+// browser. The data-tool contract (inputs, output, state) is what QA drives.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -15,15 +15,17 @@ import { entryOffer } from "@/lib/entry-offer";
 import {
   exteriorStyles,
   interiorStyles,
+  regions,
   renderRedesign,
   type RedesignResult,
+  type RegionDef,
   type StyleDef,
 } from "@/lib/redesign-engine";
 import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 export type RedesignToolProps = {
-  /** Which surface this page's tool serves: "exterior" locks the tool to facades and renames the style field. */
+  /** "exterior" locks the tool to facades and its own style list. */
   toolId: "interior" | "exterior";
   /** The page's language pack (uiStringsFor), passed in — a client tool never imports site config. */
   strings: UiStrings;
@@ -34,7 +36,7 @@ export type RedesignToolProps = {
 };
 
 const MAX_FILE_BYTES = 30 * 1024 * 1024;
-const TOOL_ID = { interior: "room-redesign-preview", exterior: "exterior-redesign-preview" } as const;
+const TOOL_ID = { interior: "interior-room-redesign", exterior: "exterior-redesign" } as const;
 
 function decodeImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -49,9 +51,8 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
   const locked = toolId === "exterior";
   const toolName = TOOL_ID[toolId];
 
-  const [surface, setSurface] = useState<"interior" | "exterior">(locked ? "exterior" : "interior");
   const [styleId, setStyleId] = useState(locked ? exteriorStyles[0].id : interiorStyles[0].id);
-  const [strength, setStrength] = useState(50);
+  const [regionId, setRegionId] = useState(locked ? "north-america" : "europe");
   const [file, setFile] = useState<File | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [phase, setPhase] = useState<"empty" | "ready" | "working" | "success" | "error">("empty");
@@ -66,8 +67,9 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
   const compareRef = useRef<HTMLDivElement>(null);
 
   const busy = phase === "working";
-  const styles: readonly StyleDef[] = surface === "exterior" ? exteriorStyles : interiorStyles;
+  const styles: readonly StyleDef[] = locked ? exteriorStyles : interiorStyles;
   const style = styles.find((candidate) => candidate.id === styleId) ?? styles[0];
+  const region: RegionDef = regions.find((candidate) => candidate.id === regionId) ?? regions[0];
 
   // Any changed input makes the shown comparison stale: clear it so the
   // visitor always reads a comparison of the settings above it.
@@ -77,19 +79,13 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
     setPhase(file ? "ready" : "empty");
   }, [file]);
 
-  const onSurface = (next: "interior" | "exterior") => {
-    setSurface(next);
-    setStyleId((next === "exterior" ? exteriorStyles : interiorStyles)[0].id);
-    stale();
-  };
-
   const onStyle = (id: string) => {
     setStyleId(id);
     stale();
   };
 
-  const onStrength = (value: number) => {
-    setStrength(value);
+  const onRegion = (id: string) => {
+    setRegionId(id);
     stale();
   };
 
@@ -129,10 +125,10 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
     setPhase("working");
     const retry = runsRef.current > 0;
     runsRef.current += 1;
-    track("task_start", { tool: toolName, surface, retry });
+    track("task_start", { tool: toolName, retry });
     try {
       const image = await decodeImage(photoUrl);
-      const next = await renderRedesign({ image, style, strength });
+      const next = await renderRedesign({ image, style, region });
       setResult(next);
       setPhase("success");
       track("task_complete", { tool: toolName });
@@ -156,7 +152,6 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
     setResult(null);
     setErrorKey(null);
     setPrompted(false);
-    setStrength(50);
     setSeam(50);
     setPhase("empty");
     if (inputRef.current) inputRef.current.value = "";
@@ -173,7 +168,6 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
     setSeam(Math.min(94, Math.max(6, pct)));
   };
 
-  const styleFieldLabel = locked ? t.styleLabelExterior : t.styleLabel;
   const seamValue = Math.round(seam);
   const missingHint = locked ? t.photoMissingExterior : t.photoMissing;
 
@@ -183,7 +177,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
       className="tool"
       data-tool=""
       data-capability={toolName}
-      data-operation="redesign"
+      data-operation="tool-spec"
       data-state={phase}
     >
       <div className="bench">
@@ -235,22 +229,8 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
         </div>
 
         <Fields className="bench-fields">
-          {locked ? null : (
-            <Field label={t.surfaceLabel} htmlFor="redesign-surface">
-              <select
-                id="redesign-surface"
-                className="control-select"
-                data-tool-input="surface"
-                value={surface}
-                onChange={(event) => onSurface(event.target.value === "exterior" ? "exterior" : "interior")}
-              >
-                <option value="interior">{t.surfaceInterior}</option>
-                <option value="exterior">{t.surfaceExterior}</option>
-              </select>
-            </Field>
-          )}
           <Field
-            label={styleFieldLabel}
+            label={t.styleLabel}
             htmlFor="redesign-style"
             value={
               <span className="chips" aria-hidden="true">
@@ -263,7 +243,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
             <select
               id="redesign-style"
               className="control-select"
-              data-tool-input={locked ? "direction" : "style"}
+              data-tool-input="style"
               value={style.id}
               onChange={(event) => onStyle(event.target.value)}
             >
@@ -274,20 +254,21 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
               ))}
             </select>
           </Field>
-          <Field label={t.strengthLabel} htmlFor="redesign-strength" value={`${strength}%`}>
-            <input
-              id="redesign-strength"
-              className="control-number"
-              type="number"
-              inputMode="numeric"
-              min={10}
-              max={100}
-              step={5}
-              placeholder="50"
-              value={strength}
-              data-tool-input="strength"
-              onChange={(event) => onStrength(Number(event.target.value))}
-            />
+          <Field label={t.regionLabel} htmlFor="redesign-region">
+            <select
+              id="redesign-region"
+              className="control-select"
+              data-tool-input="region"
+              value={region.id}
+              onChange={(event) => onRegion(event.target.value)}
+            >
+              {regions.map((candidate) => (
+                <option key={candidate.id} value={candidate.id}>
+                  {candidate.label}
+                </option>
+              ))}
+            </select>
+            <span className="field-hint">{t.regionHint}</span>
           </Field>
         </Fields>
 
@@ -324,6 +305,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
 
         {result && photoUrl ? (
           <div className="stage-result" ref={resultRef}>
+            <p className="stage-title">{locked ? t.resultTitleExterior : t.resultTitle}</p>
             <div
               ref={compareRef}
               className="compare"
@@ -368,7 +350,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: Rede
               />
             </Field>
             <p className="stage-status" data-tool-output="">
-              {result.styleLabel} · {t.strengthLabel} {result.strength}% — {t.stageDone}
+              {result.styleLabel}, {result.regionLabel} — {t.stageDone}
             </p>
             <div className="stage-actions">
               <a className="stage-download" href={result.href} download={result.downloadName}>

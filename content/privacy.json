@@ -1,61 +1,46 @@
 {
-  "title": "Privacy Policy – Homedesignal Com",
-  "description": "How Homedesignal Com handles your photos and data: the free preview runs on your device, cloud renders are stated up front, and requests go through the contact form.",
-  "h1": "Homedesignal Com privacy policy",
-  "heroText": "This policy explains what happens to the photo you redesign and the small amount of other data the site handles. It is written by the site's owner, an independent operator, and it applies to every page on homedesignal.com.",
-  "ctas": [],
+  "title": "Privacy Policy | Homedesignal Com",
+  "description": "What Homedesignal Com stores: free renders never leave your device; paid cloud renders send your photo to the site's server. How to request deletion.",
+  "h1": "Privacy policy",
+  "heroText": "How this site handles your photos and account data, in plain terms.",
+  "ctas": [
+    {
+      "label": "Request deletion via the contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "who",
-      "title": "Who runs this site",
-      "body": "Homedesignal Com is an independent website run by its owner. There is no company behind it beyond the owner, and no advertising network watching your photos."
+      "id": "free-renders",
+      "title": "Free renders",
+      "body": "The free path runs in your browser. The photo you use is never uploaded, never stored on a server, and is gone from memory when you close or reload the page."
     },
     {
-      "id": "photos",
-      "title": "Your photos",
-      "body": "The free preview never uploads your photo: the redesign happens in your browser, on your own device. A cloud render is the one exception, and it is a paid choice. When you buy a render, your photo is sent to this site's server, processed there, and returned as the redesigned image. Photos sent for a cloud render are kept only as long as needed to produce and deliver your result."
-    },
-    {
-      "id": "accounts-payments",
-      "title": "Accounts and payments",
-      "body": "You can use the free preview without an account. If you buy a plan or a render pack, checkout collects the details the payment provider needs, and those details stay with the payment provider. The site itself keeps only the records tied to your purchase, such as your allowance and receipts."
-    },
-    {
-      "id": "cookies-tracking",
-      "title": "Cookies and tracking",
-      "body": "The site uses only the cookies it needs to run: remembering your session after sign-in and measuring basic, anonymous usage. Details are in the [cookie policy](/cookies/). Nothing on this site sells data to brokers, and no ad network receives your photos."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your choices and requests",
-      "body": "You can ask what data is held about you, ask for it to be deleted, or withdraw consent at any time. Use the message form on the [contact page](/contact/) and say what you are asking for; deletion requests are carried out and confirmed. If a result or a statement on this site looks wrong, the same form reaches the owner."
+      "id": "cloud-renders",
+      "title": "Paid cloud renders",
+      "body": "A cloud render cannot happen on your device, so buying a plan means your photo is sent to this site's server to be processed, then returned to you. Photos sent for cloud renders are processed to produce your result and are not used to train models."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. What happens to a file follows the switch beside the upload control:\n\n- **Switch on (the default):** a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked.\n- **Switch off:** the file is deleted as soon as the job finishes.\n\nProcessing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-    }
-  ],
-  "faq": [
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off by default, so a photo is only sent when you turn cloud rendering on for that run. Stored files are deleted as soon as your render is delivered, and a deletion request removes anything left over."
+    },
     {
-      "question": "Does the free preview send my photo anywhere?",
-      "answer": "No. The free preview runs entirely in your browser, so your photo stays on your device. Only a cloud render, which is a paid option, sends a photo to this site's server, and that is stated before you buy."
+      "id": "accounts",
+      "title": "Accounts and payments",
+      "body": "Purchases are handled by a payment provider; the site stores your account email and your plan's remaining cloud-render allowance, nothing more. Card details never reach this site."
+    },
+    {
+      "id": "requests",
+      "title": "Your requests",
+      "body": "You can ask what is stored about you or ask for deletion through the form on the contact page. Deletion removes the account email and the allowance record. The [terms of service](/terms/) cover acceptable use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Homedesignal Com privacy policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
-    },
-    "url": "https://homedesignal.com/privacy/"
+    "@type": "WebPage",
+    "name": "Privacy policy",
+    "description": "What Homedesignal Com stores and how to request deletion."
   }
 }

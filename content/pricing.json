@@ -1,259 +1,223 @@
 {
-  "title": "Pricing – Homedesignal Com",
-  "description": "Homedesignal Com pricing: a free on-device preview for every visitor, Starter and Pro cloud-render plans, and one-time render packs. Secure checkout, cancel anytime.",
-  "h1": "Homedesignal Com pricing",
-  "heroText": "These plans are for homeowners who want cloud renders: bigger changes, heavier photos, results made on our server and returned beside your original. Everyone keeps the free on-device preview, and the paid plans only add cloud renders.",
+  "title": "Pricing – Free Renders and Fast Paid Plans | Homedesignal Com",
+  "description": "Free device renders with no sign-up. Paid plans from $15 a month add fast, high-resolution cloud renders of your room and exterior photos. Cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "Every visitor gets free device renders on their own device, with no sign-up and no daily count. Paid plans exist for one thing: cloud renders on a stronger cloud model, which finish in about 20 seconds and come out high resolution.",
   "ctas": [
     {
-      "label": "Get Starter",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "starter",
-      "provider": "stripe"
+      "label": "Try the free renders first",
+      "href": "/ai-home-design-generator/",
+      "primary": true
     },
     {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 100 Renders",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "renders-100",
-      "provider": "stripe"
+      "label": "Redesign a room from a photo",
+      "href": "/redesign-room/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Monthly plans, yearly plans and one-time render packs sit side by side; every paid card is a checkout, and no plan asks you to sign in before you pay.",
-      "items": [
-        {
-          "title": "Free preview — $0",
-          "body": "The redesign preview runs on your own device, in your browser. No sign-up, no watermark on free results, no monthly count. Cloud renders are not included."
-        },
-        {
-          "title": "Starter",
-          "body": "$4 for your first month (new customers only), then $9.99/mo. 100 cloud renders a month. Cancel anytime."
-        },
-        {
-          "title": "Starter yearly",
-          "body": "$8.33/mo — save 17% against the regular $9.99/mo monthly billing ($119.88 a year). A new customer's introductory first year on monthly is $113.89 ($4 for the first month, then $9.99/mo), so the first-year saving against that is $13.90. Billed $99.99 yearly. 100 cloud renders a month. Cancel anytime."
-        },
-        {
-          "title": "Pro",
-          "body": "$19.99/mo. 200 cloud renders a month. Cancel anytime."
-        },
-        {
-          "title": "Pro yearly",
-          "body": "$16.67/mo — save 17% against the regular $19.99/mo monthly billing ($239.88 a year). There is no introductory offer on Pro. Billed $199.99 yearly. 200 cloud renders a month. Cancel anytime."
-        },
-        {
-          "title": "40 Renders",
-          "body": "$9 once. 40 cloud renders that never expire. One-time payment, no subscription."
-        },
-        {
-          "title": "100 Renders",
-          "body": "$19 once. 100 cloud renders that never expire. One-time payment, no subscription."
-        }
-      ],
+      "body": "Every plan below includes both interior and [exterior design](/exterior-design/) renders. Checkout is secure and you can cancel anytime.",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "Plans",
         "columns": [
           "Plan",
-          "Cloud renders",
           "Price",
-          "Period",
-          "Renders after cancelling"
+          "What you get"
         ],
         "rows": [
           {
             "cells": [
-              "Free preview",
-              "0",
+              "Free",
               "$0",
-              "—",
-              "—"
+              "Device renders on your own device. 20 a month, no sign-up, standard resolution, no watermark."
             ],
             "status": "working",
-            "recordKey": "plan-free",
-            "sourceUrl": "https://homedesignal.com/pricing"
-          },
-          {
-            "cells": [
-              "Starter",
-              "100 / month",
-              "$9.99/mo",
-              "Monthly",
-              "Access to the end of the paid month"
-            ],
-            "status": "working",
-            "recordKey": "plan-starter",
-            "sourceUrl": "https://homedesignal.com/pricing"
-          },
-          {
-            "cells": [
-              "Starter yearly",
-              "100 / month",
-              "$8.33/mo, billed $99.99 yearly",
-              "Yearly",
-              "Access to the end of the paid year"
-            ],
-            "status": "working",
-            "recordKey": "plan-starter-yearly",
-            "sourceUrl": "https://homedesignal.com/pricing"
+            "observedAt": "2026-12-16"
           },
           {
             "cells": [
               "Pro",
-              "200 / month",
-              "$19.99/mo",
-              "Monthly",
-              "Access to the end of the paid month"
+              "$15/month",
+              "75 cloud renders a month. About 20 seconds each, high resolution, no watermark."
             ],
             "status": "working",
-            "recordKey": "plan-pro",
-            "sourceUrl": "https://homedesignal.com/pricing"
+            "observedAt": "2026-12-16"
           },
           {
             "cells": [
               "Pro yearly",
-              "200 / month",
-              "$16.67/mo, billed $199.99 yearly",
-              "Yearly",
-              "Access to the end of the paid year"
+              "$150/year",
+              "The same 75 cloud renders a month, billed $150 once a year. That is $12.50 a month, save about 17%."
             ],
             "status": "working",
-            "recordKey": "plan-pro-yearly",
-            "sourceUrl": "https://homedesignal.com/pricing"
+            "observedAt": "2026-12-16"
           },
           {
             "cells": [
-              "40 Renders",
-              "40 once",
-              "$9",
-              "One-time",
-              "Renders never expire"
+              "Studio",
+              "$39/month",
+              "250 cloud renders a month. About 20 seconds each, high resolution, no watermark."
             ],
             "status": "working",
-            "recordKey": "plan-pack-40",
-            "sourceUrl": "https://homedesignal.com/pricing"
+            "observedAt": "2026-12-16"
           },
           {
             "cells": [
-              "100 Renders",
-              "100 once",
-              "$19",
-              "One-time",
-              "Renders never expire"
+              "Studio yearly",
+              "$390/year",
+              "The same 250 cloud renders a month, billed $390 once a year. That is $32.50 a month, save about 17%."
             ],
             "status": "working",
-            "recordKey": "plan-pack-100",
-            "sourceUrl": "https://homedesignal.com/pricing"
+            "observedAt": "2026-12-16"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-16"
       }
     },
     {
       "id": "comparison",
-      "title": "Free preview or cloud renders",
-      "body": "The line between the two comes from where the work runs, and it decides what each plan can do.",
-      "items": [
-        {
-          "title": "Free preview: on-device processing",
-          "body": "Your photo never leaves your browser, so there is no sign-up and no limit. It suits quick restyles and trying styles before you spend anything. [Try the free preview](/redesign-room/)."
-        },
-        {
-          "title": "Cloud renders: the paid plans",
-          "body": "The render runs on our server, which handles heavier photos and bigger changes than a phone can. One render is one redesigned image returned beside your original and downloadable."
-        }
-      ]
+      "title": "How the plans differ",
+      "body": "One row per difference, so the choice is a glance.",
+      "table": {
+        "caption": "Free versus paid plans",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where it runs",
+              "Your device",
+              "Site server",
+              "Site server"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "Not needed",
+              "Comes with buying",
+              "Comes with buying"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Cloud renders a month",
+              "None",
+              "75",
+              "250"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Render time",
+              "Depends on your device",
+              "About 20 seconds",
+              "About 20 seconds"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Resolution",
+              "Standard",
+              "High",
+              "High"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Watermark",
+              "None",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-16"
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
     },
     {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, answered once here."
+      "id": "start",
+      "title": "Start free",
+      "body": "Try the tool on this site's generator page with a photo of your own room, and buy a plan only when you want faster, sharper results."
     }
   ],
   "faq": [
     {
-      "question": "Can I try a cloud render for free?",
-      "answer": "No. Cloud renders are sold, never given free. What you can use without paying is the on-device preview, which runs in your browser with no sign-up and no watermark on free results. If it does the job, you never need a plan."
+      "question": "What do I actually get on the free plan?",
+      "answer": "Device renders: the tool redesigns your photo in your own browser, as often as you like, with no sign-up and no watermark. Results are standard resolution and the speed depends on your device."
     },
     {
-      "question": "What happens when my monthly renders run out?",
-      "answer": "You can buy a one-time render pack, move up a plan, or wait for your allowance to reset at the start of the next billing month. The free on-device preview keeps working either way."
+      "question": "What is a cloud render?",
+      "answer": "A render done on a stronger cloud model on the site's server instead of your device. It takes about 20 seconds, comes out high resolution, and is what the paid plans sell. There is no free cloud render or trial."
     },
     {
-      "question": "What happens if I cancel?",
-      "answer": "A subscription stays active to the end of the period you paid for, then stops renewing. One-time packs are not subscriptions: their renders never expire, so there is nothing to cancel and nothing to lose."
+      "question": "Can I cancel my plan?",
+      "answer": "Yes, anytime, from your account. Your plan and its monthly cloud renders stay active until the end of the period you have paid for, then it simply does not renew."
     },
     {
       "question": "How do refunds work?",
-      "answer": "Refunds follow our [Refund & Cancellation Policy](/refund/). Read it before checkout; it states when a refund applies and how to request one. Billing questions reach us fastest through the [contact page](/contact/)."
+      "answer": "If a cloud-render plan is not working for you, cancel anytime and the plan runs to the end of the period you paid for. For a billing problem, write through the form on the contact page; the terms are on the refund policy page."
+    },
+    {
+      "question": "What happens when I use up my monthly cloud renders?",
+      "answer": "The tool tells you plainly that this month's allowance is used. You can wait for it to reset, switch to the free device path, or move up a plan for more cloud renders."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Homedesignal Com",
-    "applicationCategory": "DesignApplication",
-    "operatingSystem": "Web",
-    "url": "https://homedesignal.com/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
+    "@type": "Product",
+    "name": "Homedesignal Com cloud render plans",
+    "description": "Paid plans for fast, high-resolution cloud renders of interior and exterior design photos.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Homedesignal Com"
     },
     "offers": [
       {
         "@type": "Offer",
-        "name": "Free preview",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Starter",
-        "price": "9.99",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "Starter yearly",
-        "price": "99.99",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
         "name": "Pro",
-        "price": "19.99",
-        "priceCurrency": "USD"
+        "price": "15.00",
+        "priceCurrency": "USD",
+        "description": "75 cloud renders a month"
       },
       {
         "@type": "Offer",
         "name": "Pro yearly",
-        "price": "199.99",
-        "priceCurrency": "USD"
+        "price": "150.00",
+        "priceCurrency": "USD",
+        "description": "75 cloud renders a month, billed yearly"
       },
       {
         "@type": "Offer",
-        "name": "40 Renders",
-        "price": "9",
-        "priceCurrency": "USD"
+        "name": "Studio",
+        "price": "39.00",
+        "priceCurrency": "USD",
+        "description": "250 cloud renders a month"
       },
       {
         "@type": "Offer",
-        "name": "100 Renders",
-        "price": "19",
-        "priceCurrency": "USD"
+        "name": "Studio yearly",
+        "price": "390.00",
+        "priceCurrency": "USD",
+        "description": "250 cloud renders a month, billed yearly"
       }
     ]
   }

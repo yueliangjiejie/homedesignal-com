@@ -1,17 +1,13 @@
-// The must-have matcher's checked facts. One row per tool per must-have:
+// The comparison-selector's checked facts. One row per tool per condition:
 // what each tool's own public pages state (with the page that states it),
 // and whether that clears the bar. `meets: false` covers both "stated
 // otherwise" and "not stated anywhere, so it cannot be promised here".
-// Homedesignal rows point at this site's own pages; the checked date is
-// printed beside the matcher on the page. Checked 2026-12-15.
+// Homedesignal rows point at this site's own pages; Home Design AI's and
+// RoomGPT's rows carry the same facts as the site's two comparison pages.
+// The checked date is printed beside the selector on the page. Checked
+// 2026-12-16.
 
-export type MustHaveId =
-  | "free-no-signin"
-  | "no-watermark"
-  | "credits-never-expire"
-  | "keeps-layout"
-  | "real-render-times"
-  | "full-mobile";
+export type ConditionId = "free" | "no-signup" | "no-watermark" | "exteriors" | "high-res";
 
 export type MatcherFact = {
   /** Whether the tool clears the bar: true only when its own pages state it. */
@@ -20,66 +16,138 @@ export type MatcherFact = {
   fact: string;
   /** The page that states (or fails to state) it. */
   sourceUrl: string;
+  /** Words that name the source page. */
   sourceLabel: string;
 };
 
-export type MatcherTool = {
+export type ComparisonTool = {
   id: string;
   name: string;
   href: string;
-  facts: Record<MustHaveId, MatcherFact>;
+  facts: Record<ConditionId, MatcherFact>;
 };
 
-export const matcherTools: MatcherTool[] = [
+export const comparisonTools: ComparisonTool[] = [
   {
     id: "homedesignal",
     name: "Homedesignal Com",
     href: "/redesign-room/",
     facts: {
-      "free-no-signin": { meets: true, fact: "The preview runs on your own device the moment the page loads — no account, no email.", sourceUrl: "/redesign-room/", sourceLabel: "the redesign page" },
-      "no-watermark": { meets: true, fact: "The comparison PNG downloads clean; nothing is stamped on it.", sourceUrl: "/redesign-room/", sourceLabel: "the redesign page" },
-      "credits-never-expire": { meets: true, fact: "On-device previews are unlimited and free; the $6.99 pack's 160 cloud renders never expire.", sourceUrl: "/pricing/", sourceLabel: "the pricing page" },
-      "keeps-layout": { meets: true, fact: "The render re-styles your own photo — walls, windows and furniture stay where they are.", sourceUrl: "/redesign-room/", sourceLabel: "the redesign page" },
-      "real-render-times": { meets: true, fact: "The preview renders in about two seconds on your device, with no queue to watch.", sourceUrl: "/redesign-room/", sourceLabel: "the redesign page" },
-      "full-mobile": { meets: true, fact: "It runs in the phone's browser at full width — nothing to install.", sourceUrl: "/redesign-room/", sourceLabel: "the redesign page" },
+      free: {
+        meets: true,
+        fact: "The render runs in your browser on the free plan — no account and no payment before a result.",
+        sourceUrl: "/redesign-room/",
+        sourceLabel: "the redesign page",
+      },
+      "no-signup": {
+        meets: true,
+        fact: "Open the page, drop a photo and render: no account, no email.",
+        sourceUrl: "/redesign-room/",
+        sourceLabel: "the redesign page",
+      },
+      "no-watermark": {
+        meets: true,
+        fact: "Downloads are clean image files, on the free render and the paid one alike.",
+        sourceUrl: "/pricing/",
+        sourceLabel: "the pricing page",
+      },
+      exteriors: {
+        meets: true,
+        fact: "A facade or garden photo redesigns in a chosen style with the structure kept intact.",
+        sourceUrl: "/exterior-design/",
+        sourceLabel: "the exterior page",
+      },
+      "high-res": {
+        meets: true,
+        fact: "Pro's cloud renders come out high-resolution in about 20 seconds; the free render stays at screen size.",
+        sourceUrl: "/pricing/",
+        sourceLabel: "the pricing page",
+      },
     },
   },
   {
     id: "home-design-ai",
-    name: "Home-Design.ai",
-    href: "https://home-design.ai/",
+    name: "Home Design AI",
+    href: "https://aihomedesign.com/",
     facts: {
-      "free-no-signin": { meets: false, fact: "Its toolbox sits behind a credit account, so signing up comes before any design.", sourceUrl: "https://home-design.ai/", sourceLabel: "home-design.ai" },
-      "no-watermark": { meets: false, fact: "Its public pages do not state watermark terms for free results, so a clean download cannot be promised.", sourceUrl: "https://home-design.ai/", sourceLabel: "home-design.ai" },
-      "credits-never-expire": { meets: false, fact: "Its cheapest entry is a monthly plan, and its credit terms are not stated on its public pricing page.", sourceUrl: "https://home-design.ai/pricing", sourceLabel: "its pricing page" },
-      "keeps-layout": { meets: false, fact: "Its pages do not state that a redesign keeps your existing layout.", sourceUrl: "https://home-design.ai/", sourceLabel: "home-design.ai" },
-      "real-render-times": { meets: false, fact: "Renders run in its cloud queue, and no render time is published.", sourceUrl: "https://home-design.ai/", sourceLabel: "home-design.ai" },
-      "full-mobile": { meets: false, fact: "It opens in a phone browser, but every render waits on its cloud rather than your device.", sourceUrl: "https://home-design.ai/", sourceLabel: "home-design.ai" },
+      free: {
+        meets: true,
+        fact: "A “Start Editing Free” entry exists; the paid service runs from $0.24 per photo.",
+        sourceUrl: "https://aihomedesign.com/",
+        sourceLabel: "aihomedesign.com",
+      },
+      "no-signup": {
+        meets: false,
+        fact: "Editing starts inside an account, so signing up comes before any design.",
+        sourceUrl: "https://aihomedesign.com/",
+        sourceLabel: "aihomedesign.com",
+      },
+      "no-watermark": {
+        meets: false,
+        fact: "Its public pages do not state watermark terms, so a clean download cannot be promised.",
+        sourceUrl: "https://aihomedesign.com/",
+        sourceLabel: "aihomedesign.com",
+      },
+      exteriors: {
+        meets: false,
+        fact: "Its services cover interior listing photos — staging, item removal, day to dusk; no exterior redesign is offered.",
+        sourceUrl: "https://aihomedesign.com/",
+        sourceLabel: "aihomedesign.com",
+      },
+      "high-res": {
+        meets: false,
+        fact: "Its pages do not state the output resolution of the free entry.",
+        sourceUrl: "https://aihomedesign.com/",
+        sourceLabel: "aihomedesign.com",
+      },
     },
   },
   {
     id: "roomgpt",
     name: "RoomGPT",
-    href: "https://www.roomgpt.io/",
+    href: "https://roomgpt.io/",
     facts: {
-      "free-no-signin": { meets: true, fact: "Its dream page starts a design without asking you to sign in first.", sourceUrl: "https://www.roomgpt.io/dream", sourceLabel: "roomgpt.io/dream" },
-      "no-watermark": { meets: false, fact: "Its public pages do not state watermark terms for free results, so a clean download cannot be promised.", sourceUrl: "https://www.roomgpt.io/", sourceLabel: "roomgpt.io" },
-      "credits-never-expire": { meets: false, fact: "Free use is counted in generations on its sign-in page, not in credits that keep.", sourceUrl: "https://www.roomgpt.io/", sourceLabel: "roomgpt.io" },
-      "keeps-layout": { meets: false, fact: "Its pages do not state that a redesign keeps your existing layout.", sourceUrl: "https://www.roomgpt.io/", sourceLabel: "roomgpt.io" },
-      "real-render-times": { meets: false, fact: "Renders run in its cloud, and no render time is published.", sourceUrl: "https://www.roomgpt.io/", sourceLabel: "roomgpt.io" },
-      "full-mobile": { meets: false, fact: "Its pages do not state full mobile support.", sourceUrl: "https://www.roomgpt.io/", sourceLabel: "roomgpt.io" },
+      free: {
+        meets: false,
+        fact: "Its hosted product is a paid SaaS; the free code on GitHub is the earlier version, not the service.",
+        sourceUrl: "https://github.com/Nutlope/roomGPT",
+        sourceLabel: "github.com/Nutlope/roomGPT",
+      },
+      "no-signup": {
+        meets: false,
+        fact: "Using the hosted service means signing in to a paid product.",
+        sourceUrl: "https://roomgpt.io/",
+        sourceLabel: "roomgpt.io",
+      },
+      "no-watermark": {
+        meets: false,
+        fact: "Its site does not state a watermark policy, so we mark that row unconfirmed rather than guess.",
+        sourceUrl: "https://roomgpt.io/",
+        sourceLabel: "roomgpt.io",
+      },
+      exteriors: {
+        meets: false,
+        fact: "Its site presents rooms only; exteriors are not offered.",
+        sourceUrl: "https://roomgpt.io/",
+        sourceLabel: "roomgpt.io",
+      },
+      "high-res": {
+        meets: false,
+        fact: "Its site does not state an output resolution.",
+        sourceUrl: "https://roomgpt.io/",
+        sourceLabel: "roomgpt.io",
+      },
     },
   },
 ];
 
-export const mustHaveIds: MustHaveId[] = [
-  "free-no-signin",
+export const conditionIds: ConditionId[] = [
+  "free",
+  "no-signup",
   "no-watermark",
-  "credits-never-expire",
-  "keeps-layout",
-  "real-render-times",
-  "full-mobile",
+  "exteriors",
+  "high-res",
 ];
 
-/** When the facts behind the matcher were last checked against each tool's own pages. */
-export const CHECKED_ON = "2026-12-15";
+/** When the facts behind the selector were last checked against each tool's own pages. */
+export const CHECKED_ON = "2026-12-16";

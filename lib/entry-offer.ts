@@ -1,15 +1,14 @@
-// The entry offer, from the pricing contract (plan pricing.md): Starter
-// $9.99/mo with 100 cloud renders and a $4 first month for new customers;
-// Pro $19.99/mo with 200; one-time packs 40 renders $9 and 100 renders $19
-// (never expire). The lowest-friction paid way in is Starter's first month
-// at $4, so every paywall moment leads with it and names Pro only as the
-// comparison.
+// The entry offer, from the pricing contract (plan pricing.md): the contract
+// carries no intro price or trial, so the lowest-friction paid way in is Pro
+// monthly — $15/month with 75 cloud renders at high resolution (Studio, the
+// higher tier, is the comparison, never the entry). Every paywall moment
+// leads with this offer and names only contract entitlements.
 import type { PaywallOffer } from "@/components/Paywall";
 
 export const entryOffer: PaywallOffer = {
-  id: "starter-intro",
-  tierId: "starter",
-  button: "Get Starter — $4 first month",
-  terms: "Then $9.99/mo · 100 cloud renders a month",
-  href: "/api/pay/checkout?plan=starter",
+  id: "pro",
+  tierId: "pro",
+  button: "Get Pro — $15/month",
+  terms: "75 cloud renders a month at high resolution. Cancel anytime.",
+  href: "/api/pay/checkout?plan=pro",
 };
