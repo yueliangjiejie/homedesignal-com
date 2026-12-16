@@ -1,7 +1,7 @@
 {
   "name": "Homedesignal Com",
   "short_name": "Homedesignal Com",
-  "description": "Upload a room or exterior photo, pick a style, and see your home redesigned free in your browser. No sign-up, no watermark, photos stay on your device.",
+  "description": "Redesign your room, house exterior or garden from a photo with AI. Free renders in your browser, no sign-up, no watermark.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ece9e1",

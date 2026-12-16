@@ -1,140 +1,91 @@
 {
-  "title": "Redesign Your Room with AI – Free Browser Preview",
-  "description": "Redesign a room with AI in your browser: a free preview that keeps your layout, with no sign-up and no watermark on the free result. Full renders are on the plans.",
-  "h1": "Redesign Your Room with AI",
-  "heroText": "This page is the room preset of the ai room design tool: made for one interior room you want restyled in place. The free preview runs in your browser on your own device, keeps your room's walls, windows and layout, and needs no account. Cloud renders, when you want one at full quality, are on the paid plans.",
+  "title": "AI Room Design – Redesign Your Room from a Photo | Homedesignal Com",
+  "description": "Redesign any room from one photo with AI room design that runs free in your browser. Pick a style and region, keep the walls and layout, download with no watermark.",
+  "h1": "Redesign your room from a photo",
+  "heroText": "Upload a photo of one room, pick a style and a region, and the [AI room design](/) runs on your own device: a photorealistic redesign of the same room with its walls, windows and layout kept, shown beside your original and downloadable as an image file with no watermark. No sign-up, no count, nothing uploaded.",
   "ctas": [
     {
-      "label": "See render plans",
-      "href": "/pricing/",
+      "label": "Redesign my room",
+      "href": "/redesign-room/",
       "primary": true
+    },
+    {
+      "label": "See a worked example",
+      "href": "/before-after/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "The room preset",
-      "body": "The preset is set up for the job this page names: you bring a photo of one room, pick a style and your must-haves, and get that same room back redesigned. The tool checks your must-haves, including that the free path needs no sign-in and the free result carries no watermark.",
-      "steps": [
-        {
-          "title": "Photograph the room",
-          "body": "Stand back far enough to catch the whole space. Daylight gives the cleanest result."
-        },
-        {
-          "title": "Pick a style and must-haves",
-          "body": "Choose the look you want, from japandi style to modern farmhouse — every look is described on [the styles page](/styles/) — and keep the must-haves that matter to you ticked."
-        },
-        {
-          "title": "Get the side-by-side result",
-          "body": "Your original and the redesigned room are shown together and the combined image saves to your device."
-        }
-      ]
-    },
-    {
-      "id": "examples",
-      "title": "A worked example",
-      "body": "Take a living room photographed on a phone: furniture picked up over years, warm but cluttered.",
+      "id": "what-you-get",
+      "title": "What you get back",
+      "body": "The result is a redesigned image of the room in your photo, rendered beside the original so you can compare line for line. It keeps the room's real geometry: walls, windows, doors and the positions that define the layout stay, while furniture, colours and decor follow the style you chose.",
       "items": [
         {
-          "title": "The input",
-          "body": "One photo, the whole room in frame, taken in daylight with a phone. That is all the tool needs."
+          "title": "Same room, new decor",
+          "body": "The render restyles furniture, colour and decor. It does not move windows or resize the room, so what you see is a design your space could actually take."
         },
         {
-          "title": "The output",
-          "body": "The same room with the chosen style applied: calmer furniture arrangement, new colour palette, every wall and window where it was. Real pairs sit on the before-and-after page."
+          "title": "A clean image file",
+          "body": "Download the result as an image with no watermark, ready to keep, share or show to a contractor."
+        },
+        {
+          "title": "Your photo stays with you",
+          "body": "The free render runs in your browser. The photo never leaves your device, so a picture of your home is not uploaded anywhere."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What the room tool accepts and returns",
-      "body": "The working bounds of the room preset, so you know before you upload:",
-      "table": {
-        "caption": "Room tool limits",
-        "columns": [
-          "Limit",
-          "What it means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Photo formats",
-              "JPG, PNG and WebP, the three formats phones and cameras save"
-            ],
-            "status": "working",
-            "recordKey": "photo-formats",
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://homedesignal.com/redesign-room/"
-          },
-          {
-            "cells": [
-              "Maximum file size",
-              "30 MB per photo; bigger files are refused"
-            ],
-            "status": "working",
-            "recordKey": "max-file-size",
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://homedesignal.com/redesign-room/"
-          },
-          {
-            "cells": [
-              "Longest edge",
-              "Scaled to 1800 px to fit the workable size automatically"
-            ],
-            "status": "working",
-            "recordKey": "longest-edge",
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://homedesignal.com/redesign-room/"
-          },
-          {
-            "cells": [
-              "Strength slider",
-              "Runs 10 to 100 and starts at 50; lower keeps more of your original light and colour"
-            ],
-            "status": "working",
-            "recordKey": "strength-slider",
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://homedesignal.com/redesign-room/"
-          },
-          {
-            "cells": [
-              "The download",
-              "One PNG file named room-redesign-scandinavian.png and similar, original and redesign in one image"
-            ],
-            "status": "working",
-            "recordKey": "the-download",
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://homedesignal.com/redesign-room/"
-          }
-        ]
-      }
+      "id": "how-to-use",
+      "title": "How to redesign a room",
+      "body": "Three inputs, one result. A phone photo is enough if the whole room is in frame and the light is even.",
+      "steps": [
+        {
+          "title": "Take or choose a photo",
+          "body": "One room per photo, taken straight-on if you can. Cluttered rooms render fine; the style reshapes what it sees."
+        },
+        {
+          "title": "Pick a style and a region",
+          "body": "The style sets furniture and palette; the region preset matches finishes to regional conventions. The [style directory](/styles/) explains each option."
+        },
+        {
+          "title": "Render and download",
+          "body": "The redesign appears beside your original. Download it as an image file with no watermark, or try another style on the same photo."
+        }
+      ]
     },
     {
-      "id": "closing",
-      "title": "Redesign your room now",
-      "body": "The tool is at the top of this page. Or open [the AI home design generator](/ai-home-design-generator/) to pick any room type and style."
+      "id": "when-cloud-helps",
+      "title": "When the cloud render earns its price",
+      "body": "A device render is free and private, but it waits on your hardware. If you need a result in about twenty seconds at higher resolution than your machine delivers, the paid cloud render sends your photo to the site's server and returns a stronger render. The [pricing](/pricing/) page lists the plans and their monthly render counts; there is no free cloud render.",
+      "items": [
+        {
+          "title": "What changes on the cloud render",
+          "body": "Your photo is uploaded to the site's server for that render. Everything else, including the free device path, stays local."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Does the redesign work on a phone?",
-      "answer": "Yes. The free preview runs in your mobile browser and the full tool is usable on a phone: you photograph the room, pick a style and save the side-by-side result without a computer."
+      "question": "Is the room redesign free?",
+      "answer": "Yes. The redesign runs on your own device in the browser, with no sign-up and no count on how many times you use it. Only the faster cloud render, which uploads your photo to the site's server, is sold on the paid plans."
     },
     {
-      "question": "Will it keep my existing furniture layout?",
-      "answer": "The redesign keeps your room's walls, windows and existing layout. It restyles what fills the room rather than redrawing the space, which is what the must-haves option checks for."
+      "question": "Will the AI keep my room's layout?",
+      "answer": "Yes. The render keeps the walls, windows and layout intact and redesigns furniture, colours and decor. That is deliberate: the result should be a design your real room could take."
     },
     {
-      "question": "How long does a render take?",
-      "answer": "The free on-device preview is immediate. A paid cloud render takes a real wait measured in tens of seconds to a few minutes depending on the photo, and the tool shows progress while it works."
+      "question": "Does the result have a watermark?",
+      "answer": "No. Every download, free or paid, is a clean image file with no watermark."
     },
     {
-      "question": "What is the difference between this page and the generator page?",
-      "answer": "This page is the preset for one interior room. The general generator handles the same job with the full style and room-type list, and there is a separate tool for a house exterior."
+      "question": "What kind of photo works best?",
+      "answer": "One room in frame, taken roughly straight-on, in even light. Phone photos are fine. Extreme angles and very dark rooms give the render less to work with."
     },
     {
-      "question": "What if my photo is bigger than the limit?",
-      "answer": "Photos over 30 MB are refused. Save the picture at a normal quality setting or crop it, and it will fit; most phone photos are far under the limit already."
+      "question": "Is my photo uploaded?",
+      "answer": "Not on the free path: the render runs on your device and the file never leaves it. A paid cloud render is the one case where your photo is sent to the site's server."
     }
   ],
   "schema": {
@@ -142,32 +93,16 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Homedesignal Com Room Redesign",
+        "name": "Homedesignal Com room redesign",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
         "offers": {
           "@type": "Offer",
-          "price": "9.99",
-          "priceCurrency": "USD",
-          "url": "https://homedesignal.com/pricing/"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://homedesignal.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Redesign Your Room",
-            "item": "https://homedesignal.com/redesign-room/"
-          }
-        ]
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Redesign an interior room from a photo in a chosen style and region, free in the browser, with the walls and layout kept and a watermark-free download.",
+        "url": "https://homedesignal.com/redesign-room/"
       }
     ]
   }

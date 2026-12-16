@@ -1,0 +1,127 @@
+{
+  "title": "AI Home Design Generator – Free & No Sign-Up | Homedesignal Com",
+  "description": "Free AI home design generator. Upload one photo, pick a style and a region preset, and get a redesigned image on your own device. No sign-up, no watermark.",
+  "h1": "AI home design generator",
+  "heroText": "Turn one photo of a room or a house into a redesigned version in your browser. The free path runs on your own device, so nothing is uploaded and there is no sign-up and no daily count. The result keeps the walls, windows and layout of your photo and downloads as an image file with no watermark.",
+  "ctas": [
+    {
+      "label": "Redesign a photo now",
+      "href": "/ai-home-design-generator/",
+      "primary": true
+    },
+    {
+      "label": "See real before & after samples",
+      "href": "/before-after/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how",
+      "title": "From photo to redesign in three steps",
+      "body": "The whole job happens on one page. You bring the photo; the tool brings the style.",
+      "steps": [
+        {
+          "title": "Add your photo",
+          "body": "One clear photo of an interior room, a house exterior or a garden, taken in daylight. Phone photos work."
+        },
+        {
+          "title": "Pick a style and a region preset",
+          "body": "Choose the look you want and the regional setting that matches your home, so furniture and materials fit where you live."
+        },
+        {
+          "title": "Get the redesigned image",
+          "body": "The tool returns your room redesigned in the chosen style, shown beside the original, with the walls, windows and layout intact. Download it as an image file with no watermark."
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "title": "Styles and region presets",
+      "body": "A redesign only helps if the result could exist in your home. The tool pairs each style with a region preset, and [the styles library](/styles/) shows every combination before you spend time on a photo.",
+      "items": [
+        {
+          "title": "Modern and minimal",
+          "body": "Clean lines, light floors, restrained colour. The most requested look for living rooms and bedrooms."
+        },
+        {
+          "title": "Warm and traditional",
+          "body": "Wood, soft textiles, deeper tones. Suits older homes where a full modern strip-out is not realistic."
+        },
+        {
+          "title": "Regional presets",
+          "body": "Materials and furniture adjusted to your region, so a suggested palette is one your local suppliers actually stock."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the free path can and cannot do",
+      "body": "The free path renders on your own device. That is what makes it free and private, and it sets the boundaries below.",
+      "items": [
+        {
+          "title": "Speed depends on your device",
+          "body": "A recent laptop or phone renders in well under a minute; an older device takes longer. The paid plan renders on a stronger cloud model in about 20 seconds."
+        },
+        {
+          "title": "Standard resolution",
+          "body": "Free results suit screens, mood boards and client conversations. If you need print-sized files, [the plans](/pricing/) add high-resolution cloud renders."
+        },
+        {
+          "title": "Difficult photos",
+          "body": "Very dark, very wide or heavily cluttered photos give weaker results. A straight daylight photo of one room works best."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Who uses it",
+      "body": "Two groups use this ai interior design generator most, and [room redesign from a photo](/redesign-room/) is the job both start with.",
+      "items": [
+        {
+          "title": "Homeowners planning a change",
+          "body": "See the room you want before you buy paint, furniture or flooring."
+        },
+        {
+          "title": "Designers and stagers",
+          "body": "Show a client two or three directions in an afternoon instead of a week of mood boards."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the AI home design generator really free?",
+      "answer": "Yes. The free path runs on your own device, so there is no sign-up, no daily count and no watermark on the download. The paid plans exist for cloud renders, which are faster and higher resolution."
+    },
+    {
+      "question": "Do I need to create an account?",
+      "answer": "No. You can upload a photo and download the redesigned result without an account. You only meet checkout if you choose a cloud-render plan."
+    },
+    {
+      "question": "Does my photo get uploaded anywhere?",
+      "answer": "On the free path, no: the render happens in your browser and the file never leaves your device. Cloud renders on a paid plan do send your photo to the site's server, because a server does that work."
+    },
+    {
+      "question": "Will the redesign keep my walls and windows?",
+      "answer": "Yes. The tool does an interior design from photo of your own picture while keeping the structure, walls, windows and layout intact, so the result stays buildable in your real space."
+    },
+    {
+      "question": "What photos give the best results?",
+      "answer": "One room per photo, taken in daylight from a normal standing height, with the main surfaces visible. Exterior redesign works the same way from a straight-on photo of the house or garden."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Homedesignal Com AI home design generator",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free AI home design generator: redesign a room or house exterior from one photo, in the browser, with no sign-up and no watermark."
+  }
+}

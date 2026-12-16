@@ -1,55 +1,46 @@
 {
-  "title": "Terms of Service – Homedesignal Com",
-  "description": "The terms for using Homedesignal Com: what the tool does, what you may upload, how plans and render packs work, and how either side can end the arrangement.",
+  "title": "Terms of Service | Homedesignal Com",
+  "description": "The terms of using Homedesignal Com: the free device tool, paid cloud-render plans, acceptable use, and cancellation.",
   "h1": "Terms of service",
-  "heroText": "These terms cover the use of homedesignal.com, its free preview and its paid renders. By using the site you accept them. They are written plainly by the site's owner; the formal bits about payment sit on the pages they link to.",
-  "ctas": [],
+  "heroText": "The short terms for using this site's tools and buying its plans.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
+      "id": "service",
       "title": "What the service is",
-      "body": "Homedesignal Com redesigns photos of rooms and house exteriors with AI. The free preview runs in your browser and shows a redesigned result you can download without a watermark. Cloud renders are paid: a monthly plan gives a monthly render allowance, and one-time packs give renders that never expire."
-    },
-    {
-      "id": "your-content",
-      "title": "Your photos and your rights",
-      "body": "You keep every right to the photos you upload. The site uses a photo only to produce the redesign you asked for. Upload only photos you have the right to use; uploading someone else's property photo for a redesign you then publish is your responsibility, not the site's."
+      "body": "Homedesignal Com renders redesigned images of interior rooms, house exteriors and gardens from photos you supply. Free renders run on your device; cloud renders on paid plans run on the site's server. Results are visual suggestions, not construction documents or professional advice."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not use the service to make misleading listings, to misrepresent a property, or to process material you have no right to use. Do not attempt to break the render allowance, resell the service, or interfere with its operation. Accounts that do face suspension."
+      "body": "Only upload photos you have the right to use. Do not use the service to produce material that infringes others' rights or breaks the law."
     },
     {
-      "id": "payment-terms",
-      "title": "Payment and refunds",
-      "body": "Plans bill monthly or yearly through the checkout, and render packs are one-time purchases. What each price buys is listed on [our pricing page](/pricing/), and the conditions for cancelling and refunds are set out in the [refund and cancellation policy](/refund/), which forms part of these terms."
+      "id": "plans",
+      "title": "Plans and cancellation",
+      "body": "Paid plans grant a monthly allowance of cloud renders. Unused allowances do not roll over. You can cancel anytime and the plan stays active until the end of the paid period. Refunds follow the refund policy page."
     },
     {
-      "id": "disclaimers-liability",
-      "title": "Disclaimers and liability",
-      "body": "The service is provided as it is. AI redesigns are visual suggestions, not construction plans or professional advice, and they can contain errors. The site is not liable for decisions made on the basis of a redesign, or for indirect losses, beyond what the law does not allow it to exclude."
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as is. Homedesignal Com is not liable for decisions made on the basis of a rendered image, or for indirect damages."
     },
     {
-      "id": "changes-termination",
-      "title": "Changes and ending",
-      "body": "These terms may be updated as the service changes; the current version always lives on this page. You can stop using the site at any time, and the owner can suspend the service in cases of misuse as described above. Questions about any part of these terms go through the [contact form](/contact/)."
+      "id": "law",
+      "title": "Changes and contact",
+      "body": "These terms may change; the current version is always on this page. Questions go through the form on the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of service",
-    "author": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Homedesignal Com",
-      "url": "https://homedesignal.com/"
-    },
-    "url": "https://homedesignal.com/terms/"
+    "@type": "WebPage",
+    "name": "Terms of service",
+    "description": "The terms for using Homedesignal Com."
   }
 }

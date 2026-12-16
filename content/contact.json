@@ -1,37 +1,49 @@
 {
   "title": "Contact Homedesignal Com",
-  "description": "Write to Homedesignal Com: a wrong result, a billing or refund question, a feature idea, or a privacy request. Include your input and what you expected.",
+  "description": "Write to Homedesignal Com through the message form: a result that looks wrong, a missing feature, a billing question, or a privacy request.",
   "h1": "Contact Homedesignal Com",
-  "heroText": "Homedesignal Com is an independent site run by its owner. Use the message form on this page; messages go to the owner directly. Whatever you write about, include the photo you used, the style you picked, and the result you expected, so the answer can be concrete.",
-  "ctas": [],
+  "heroText": "This site is run by its owner, one person, and the message form below is the fastest way to reach them. Messages are answered in the order they arrive.",
+  "ctas": [
+    {
+      "label": "Back to the free generator",
+      "href": "/ai-home-design-generator/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What you can write about",
-      "body": "Every kind of message below reaches the owner; none needs an account first.",
+      "title": "What to write about",
+      "body": "Every message is read. Most fall into one of these groups.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Attach the photo and say what came out wrong: distorted walls, a changed layout, a colour that drifted. The input and the expected result are what make it fixable."
+          "body": "Include the photo you used, the style you picked, and what you expected instead."
         },
         {
-          "title": "Billing or a refund",
-          "body": "Name the plan and the date of the charge. Refund terms live on the [Refund & Cancellation Policy](/refund/) page; a message here starts the request."
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck."
         },
         {
-          "title": "A missing style or feature",
-          "body": "Say what you tried to do and where the tool fell short. Requests decide what gets built next."
+          "title": "A billing or plan question",
+          "body": "Include the plan, the date of the charge, and the email on the purchase. The [refund policy](/refund/) answers the common cases first."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Ask what happens to a photo you sent for a cloud render, or ask for it deleted. Say which photo and when you sent it."
+          "title": "A privacy or deletion request",
+          "body": "See the [privacy policy](/privacy/) for what is stored, then send the request with the email on the account."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What we cannot help with",
-      "body": "This site makes redesign previews from your photos; it is not an interior design practice. We cannot design your space by hand, give professional advice on renovations or building work, or take on commissioned projects. For what the tool itself can and cannot change, the [pricing](/pricing/) and FAQ pages state the limits plainly."
+      "id": "not-helped",
+      "title": "What this site cannot help with",
+      "body": "Homedesignal Com is an independent design tool site. It does not provide interior design services, contractor referrals, or support for other companies' tools named on its comparison pages."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Homedesignal Com",
+    "description": "Contact the owner of Homedesignal Com through the site's message form."
+  }
 }
