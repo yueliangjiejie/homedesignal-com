@@ -33,7 +33,7 @@
     {
       "id": "how-to-judge",
       "title": "How to judge your own pair",
-      "body": "Decide what question the render must answer before you render, then check the pair against that question alone. 'Would a light Scandinavian layout work in this living room?' needs the geometry and style lines, not perfect textures.",
+      "body": "Decide what question the render must answer before you render, then check the pair against that question alone. 'Would a light Scandinavian layout work in this living room?' needs the geometry and style lines, not perfect textures. Exterior photos read the same way: render the facade free with the [ai exterior design](/exterior-design/) tool, then judge the style line against what the roofline and structure kept.",
       "steps": [
         {
           "title": "Name the question",

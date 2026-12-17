@@ -136,7 +136,7 @@
     {
       "id": "see-them-rendered",
       "title": "See styles rendered",
-      "body": "Reading a description only goes so far. The [before and after](/before-after/) page shows what a render keeps and what it changes, and the comparisons with [Home Design AI](/compare/home-design-ai/) and [RoomGPT](/compare/roomgpt/) show how this tool's free device render differs from paid alternatives. When a style needs more speed or resolution than your device gives, the [pricing](/pricing/) page lists the cloud options."
+      "body": "Reading a description only goes so far. The [before and after](/before-after/) page shows what a render keeps and what it changes, and if your photo is a house rather than a room, the free [ai exterior design](/exterior-design/) tool renders facade styles on its own page, and the comparisons with [Home Design AI](/compare/home-design-ai/) and [RoomGPT](/compare/roomgpt/) show how this tool's free device render differs from paid alternatives. When a style needs more speed or resolution than your device gives, the [pricing](/pricing/) page lists the cloud options."
     }
   ],
   "faq": [
