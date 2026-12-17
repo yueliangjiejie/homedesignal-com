@@ -1,7 +1,7 @@
 {
-  "title": "Homedesignal vs RoomGPT – Free Room Redesign Compared",
+  "title": "HomeDesignal vs RoomGPT – Free Room Redesign Compared",
   "description": "HomeDesignal redesigns your room free in your browser with no sign-up and no watermark. See how that differs from RoomGPT before you pick one.",
-  "h1": "Homedesignal vs RoomGPT: which room redesign tool to use",
+  "h1": "HomeDesignal vs RoomGPT: which room redesign tool to use",
   "heroText": "Both tools turn one photo of your room into a redesigned version in a style you pick. The difference is what happens before the first result: RoomGPT.io is a paid SaaS product where your photo is sent to their server, while HomeDesignal runs its free redesign on your own device, with no sign-up and no watermark. This page compares the two so you can pick in a minute.",
   "ctas": [
     {
@@ -150,7 +150,7 @@
     },
     {
       "question": "Does either tool put a watermark on the result?",
-      "answer": "HomeDesignal never does: free and paid downloads are clean image files. RoomGPT's site does not state its watermark policy publicly, so we mark that row unconfirmed rather than guess."
+      "answer": "HomeDesignal never does: free and paid downloads are clean image files. To check any tool's own downloads, run one of your own photos through it first and look at the corners of the file it hands back before you publish or share it."
     },
     {
       "question": "Can I see results before uploading my own photo?",
@@ -162,7 +162,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Homedesignal vs RoomGPT: which room redesign tool to use",
+        "headline": "HomeDesignal vs RoomGPT: which room redesign tool to use",
         "author": {
           "@type": "Organization",
           "name": "HomeDesignal",

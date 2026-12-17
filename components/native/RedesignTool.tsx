@@ -63,6 +63,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
         if (firstRender.current) track("task_complete", { tool });
       } catch {
         if (cancelled) return;
+        if (photo && photo !== sample) setPhoto(null);
         setError(photo && photo !== sample ? t.errorDecode : "The example could not load. Choose a photo to try again.");
         if (firstRender.current) track("task_error", { tool, reason: "decode" });
       }
@@ -78,6 +79,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
   function begin(url: string) {
     setError("");
     setSeam(42);
+    setResult(null);
     setPhoto(url);
     firstRender.current = true;
     track("task_start", { tool, retry: editing });
@@ -110,7 +112,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
     <section ref={studio} id={toolAnchorId} className="studio" data-tool="" data-capability={tool}
       data-operation="tool-spec" data-state={state} data-editing={editing}
       onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-      onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragOver(false); }}
+      onDragLeave={(e) => { if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) setDragOver(false); }}
       onDrop={(e) => { e.preventDefault(); setDragOver(false); pick(e.dataTransfer.files[0]); }}>
       {dragOver && <div className="studio-drop">Drop your photo here</div>}
       <div className="studio-workspace">
@@ -143,7 +145,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
                   </select>
                 </label>
                 <label className="studio-strength">Style strength <output>{strength}%</output>
-                  <input type="range" min="5" max="100" step="5" value={strength} data-tool-input="strength"
+                  <input type="range" aria-label="Style strength" min="5" max="100" step="5" value={strength} data-tool-input="strength"
                     onChange={(e) => setStrength(Number(e.target.value))} />
                 </label>
               </div>
@@ -190,7 +192,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
                 onChange={(e) => setSeam(Number(e.target.value))} />
             </>}
           </div>
-          <div className="studio-caption"><span>{editing ? "Free preview" : "Sample room"} · {style.label}</span>
+          <div className="studio-caption"><span>{editing ? "Free preview" : exterior ? "Sample house" : "Sample room"} · {style.label}</span>
             <span>Drag to compare</span></div>
         </div>
       </div>
@@ -200,7 +202,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
       </div>
       <div className="studio-styles">
         {styles.map((s, i) => (
-          <button key={s.id} type="button" onClick={() => chooseStyle(s)} aria-pressed={s === style}>
+          <button key={s.id} type="button" onClick={() => chooseStyle(s)} aria-label={s.label} aria-pressed={s === style}>
             {!exterior && <span className="studio-swatch" style={{ backgroundPosition: (i % 2 ? "100%" : "0%") + " " + (i > 1 ? "100%" : "0%") }} />}
             <span className="studio-name">{s.label}
               <span className="studio-palette">{s.palette.map(hex => <i key={hex} style={{ backgroundColor: hex }} />)}</span>

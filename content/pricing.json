@@ -84,6 +84,7 @@
       "table": {
         "caption": "Free versus paid plans",
         "columns": [
+          "Feature",
           "Free",
           "Pro",
           "Studio"

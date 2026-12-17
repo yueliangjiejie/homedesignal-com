@@ -18,8 +18,8 @@ function ExteriorPairFigure() {
         alt="A house facade photo on the left and its redesigned version on the right: the roofline, windows and path unchanged, with new cladding colour and fuller planting on the right"
       />
       <figcaption>
-        Real tool output — Classic Cottage style on the North America preset. Structure and fixed features stay;
-        cladding colour and planting follow the style.
+        Real tool output — Classic Cottage style on the North America preset. For the same property in other
+        finishes, more render pairs are collected on the <a href="/before-after/">before and after page</a>.
       </figcaption>
     </figure>
   );
