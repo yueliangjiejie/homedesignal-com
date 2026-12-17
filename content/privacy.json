@@ -19,17 +19,17 @@
     {
       "id": "cloud-renders",
       "title": "Paid cloud renders",
-      "body": "A cloud render cannot happen on your device, so buying a plan means your photo is sent to this site's server to be processed, then returned to you. Photos sent for cloud renders are processed to produce your result and are not used to train models."
+      "body": "Free previews stay in your browser. Only when you approve an AI request do we send a resized photo and your instructions to the provider shown beside the button. The service uses Cloudflare Workers AI or Replicate, depending on the displayed provider."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off by default, so a photo is only sent when you turn cloud rendering on for that run. Stored files are deleted as soon as your render is delivered, and a deletion request removes anything left over."
+      "body": "The design tool returns results to this tab. Download them before changing your photo or leaving the page. The usage ledger records request ID, account, period, time and status, without photo or prompt content. Providers process requests under their own retention policies."
     },
     {
       "id": "accounts",
       "title": "Accounts and payments",
-      "body": "Purchases are handled by a payment provider; the site stores your account email and your plan's remaining cloud-render allowance, nothing more. Card details never reach this site."
+      "body": "We use your account and order records to check cloud credits and handle subscription changes. The payment provider processes your card details."
     },
     {
       "id": "requests",

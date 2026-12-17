@@ -1,8 +1,8 @@
 {
-  "title": "Home Design Styles – Browse 24+ Styles | HomeDesignal",
-  "description": "Browse 24+ home design styles with a short guide to each. Pick a style, then render it on a photo of your own room or house exterior, free in your browser.",
+  "title": "Interior & Exterior Style Guide | HomeDesignal",
+  "description": "Explore room and facade inspiration and choose from four interior and four exterior presets in HomeDesignal.",
   "h1": "Home design styles: pick one, try it on your photo",
-  "heroText": "Each style below is a preset HomeDesignal's [AI home design generator](/ai-home-design-generator/) can apply to a photo of your room or house exterior. The descriptions tell you what the style changes, so you can choose before you spend time rendering. Every style renders [free on your own device](/), with no sign-up and no watermark.",
+  "heroText": "Use the examples below for inspiration. Try the nearest available preset on a [room photo](/redesign-room/) or [house exterior](/exterior-design/).",
   "ctas": [
     {
       "label": "Browse the styles",
@@ -34,7 +34,7 @@
     {
       "id": "style-index",
       "title": "The style directory",
-      "body": "These are the style presets the generator offers, grouped the way you will browse them. Interior styles reshape furniture, colours and decor; exterior styles reshape finishes, cladding and garden character while keeping the structure in place.",
+      "body": "These examples describe popular aesthetics. The studio has four presets per scene. In AI mode you can describe additional materials and details.",
       "items": [
         {
           "title": "Scandinavian",
@@ -142,7 +142,7 @@
   "faq": [
     {
       "question": "How many home design styles can I try?",
-      "answer": "More than 24, across interiors and exteriors. Each is a preset you pick before rendering, so trying several styles on the same photo costs nothing but the renders themselves, which run free on your device."
+      "answer": "Four interior presets and four exterior presets are available. The guide also covers related styles for inspiration."
     },
     {
       "question": "Which style adds the most value to a home?",
@@ -154,7 +154,7 @@
     },
     {
       "question": "Do the styles change my walls and windows?",
-      "answer": "No. An interior render keeps the walls, windows and layout of the room in your photo and restyles furniture, colours and decor. An exterior render keeps the structure and fixed features and restyles finishes and planting."
+      "answer": "The free preview preserves the original geometry. AI designs aim to keep the structure, but can move or add features. Check the original before making decisions."
     },
     {
       "question": "Is there a style for small rooms?",
@@ -167,7 +167,7 @@
       {
         "@type": "Article",
         "headline": "Home design styles: pick one, try it on your photo",
-        "description": "A directory of 24+ home design styles the free HomeDesignal generator applies to photos of rooms and house exteriors.",
+        "description": "Explore room and facade inspiration and choose from four interior and four exterior presets in HomeDesignal.",
         "author": {
           "@type": "Organization",
           "name": "HomeDesignal"

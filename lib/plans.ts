@@ -26,7 +26,7 @@ export const planCards: PlanCard[] = [
     name: "Free",
     priceMonthly: "$0",
     monthlyNote:
-      "Free forever. 20 on-device renders a month at standard resolution, watermark-free, no sign-up.",
+      "Free forever. On-device color previews, watermark-free, no sign-up.",
   },
   {
     id: "pro",
@@ -34,7 +34,7 @@ export const planCards: PlanCard[] = [
     featured: true,
     priceMonthly: "$15/month",
     monthlyNote:
-      "75 cloud renders a month with high-resolution downloads, watermark-free. About 20 seconds each.",
+      "75 cloud renders a month with watermark-free downloads.",
     priceYearly: "$150/year",
     yearlyPerMonth: "$12.50/month",
     yearlyNote: "Billed $150 once a year — save about 17%. The same 75 cloud renders a month.",
@@ -44,7 +44,7 @@ export const planCards: PlanCard[] = [
     name: "Studio",
     priceMonthly: "$39/month",
     monthlyNote:
-      "250 cloud renders a month at high resolution, priority queue, and batch jobs of up to 10 photos. Commercial licence included.",
+      "250 cloud renders a month with watermark-free downloads.",
     priceYearly: "$390/year",
     yearlyPerMonth: "$32.50/month",
     yearlyNote: "Billed $390 once a year — save about 17%. The same 250 cloud renders a month.",

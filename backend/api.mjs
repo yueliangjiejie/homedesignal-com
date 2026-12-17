@@ -1,7 +1,8 @@
-// The site's own API: cloud renders (OpenAI), saved renders, account, Google
+// The site's own API: cloud renders (Workers AI or Replicate), saved renders, account, Google
 // sign-in, Waffo payments and the contact form, all per the approved backend
 // contract (.shipsite/plan/backend-contract.md). Every route answers JSON (a
-// redirect where the contract says so); nothing answers 501 or 502.
+// redirect where the contract says so).
+import { designPrompt, generate } from "./design.mjs";
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
 const json = (data, status = 200, headers = {}) =>
@@ -228,106 +229,56 @@ async function handleAuth(request, env, url) {
 
 // ---- POST /api/render/cloud ----------------------------------------------
 
-const STYLE_PROMPTS = {
-  "modern-minimal": "modern minimal",
-  scandinavian: "Scandinavian",
-  industrial: "industrial loft",
-  japandi: "japandi",
-  "coastal-soft": "soft coastal",
-  "warm-contemporary": "warm contemporary",
-};
+function aiProvider(env) {
+  return env.AI ? "Cloudflare Workers AI" : env.REPLICATE_API_TOKEN ? "Replicate" : null;
+}
 
 async function handleCloudRender(request, env, session) {
-  if (!session) {
-    if (wantsHtml(request)) return redirect(`/api/auth/google/start?return=${encodeURIComponent(request.url)}`);
-    return json({ error: "auth_required" }, 401);
+  if (!session) return json({ error: "auth_required" }, 401);
+  const origin = request.headers.get("origin");
+  if (origin && origin !== new URL(request.url).origin) return json({ error: "wrong_origin" }, 403);
+  if (!request.headers.get("content-type")?.startsWith("application/json") ||
+      Number(request.headers.get("content-length")) > 5_000_000) return json({ error: "invalid_photo" }, 400);
+  const body = await request.json().catch(() => null);
+  const { photo_base64, mime_type, requestId, width, height, consent } = body ?? {};
+  if (consent !== true || typeof requestId !== "string" || !/^[a-f0-9-]{36}$/i.test(requestId)) {
+    return json({ error: "invalid_request" }, 400);
   }
-  let body;
+  const prompt = designPrompt(body);
+  if (!prompt || ![width,height].every(n => Number.isInteger(n) && n >= 256 && n <= 1024 && n % 16 === 0) ||
+      mime_type !== "image/jpeg" || typeof photo_base64 !== "string" || photo_base64.length > 4_500_000 ||
+      photo_base64.length < 512 || !photo_base64.startsWith("/9j/")) return json({ error: "invalid_photo" }, 400);
+  if (!aiProvider(env)) return json({ error: "ai_unavailable" }, 503);
+  if (body.provider !== aiProvider(env)) return json({ error: "provider_changed" }, 412);
+  const { userId, periodKey, creditsPerPeriod, creditsRemaining } = await entitlementFor(env, session.userId);
+  if (!periodKey || !creditsRemaining) return json({ error: "quota_exhausted" }, 429);
+
+  // One atomic reservation per request. Abandoned reservations expire after five minutes.
+  const now = Date.now();
+  const reserved = await env.DB.prepare(`
+    INSERT OR IGNORE INTO render_jobs(user_id,request_id,period_start,state,created_at)
+    SELECT ?1,?2,?3,'pending',?4 WHERE
+      COALESCE((SELECT used FROM usage_counters WHERE user_id=?1 AND period_start=?3),0) +
+      (SELECT COUNT(*) FROM render_jobs WHERE user_id=?1 AND period_start=?3 AND state='pending' AND created_at>?4-300000) < ?5
+  `).bind(userId, requestId, periodKey, now, creditsPerPeriod).run();
+  if (!reserved.meta.changes) return json({ error: "already_requested" }, 409);
   try {
-    body = await request.json();
+    const comparison = await generate(env, body, prompt);
+    const finished = Date.now();
+    if (finished - now >= 300000) throw new Error("Expired");
+    const [, charge] = await env.DB.batch([
+      env.DB.prepare("UPDATE render_jobs SET state='complete' WHERE user_id=? AND request_id=? AND state='pending'")
+        .bind(userId, requestId),
+      env.DB.prepare(`INSERT INTO usage_counters(user_id, period_start, used, updated_at) VALUES (?, ?, 1, ?)
+        ON CONFLICT(user_id,period_start) DO UPDATE SET used=used+1,updated_at=excluded.updated_at RETURNING used`)
+        .bind(userId, periodKey, new Date(finished).toISOString()),
+    ]);
+    return json({ comparison, requestId, creditsRemaining: creditsPerPeriod - charge.results[0].used });
   } catch {
-    return json({ error: "invalid_photo" }, 400);
-  }
-  const { photo_base64, mime_type, capability, style, strength } = body ?? {};
-  if (
-    typeof photo_base64 !== "string" ||
-    photo_base64.length < 64 ||
-    !/^image\/(jpeg|png|webp)$/.test(String(mime_type)) ||
-    !["interior", "exterior"].includes(capability) ||
-    typeof style !== "string" ||
-    !(strength >= 0 && strength <= 100)
-  ) {
-    return json({ error: "invalid_photo" }, 400);
-  }
-  const ent = await entitlementFor(env, session.userId);
-  if (ent.creditsRemaining <= 0) return json({ error: "quota_exhausted" }, 429);
-  if (!env.REPLICATE_API_TOKEN) {
-    return json({ error: "api_key_missing", detail: "owner has not added REPLICATE_API_TOKEN yet" }, 503);
-  }
-  const look = STYLE_PROMPTS[style] ?? style.replace(/-/g, " ");
-  const prompt = `Redesign this ${capability} photo in a ${look} style at ${Math.round(strength)}% strength. Keep the walls, structure and layout of the space unchanged; restyle finishes, furniture and materials only. Photorealistic.`;
-  let data;
-  try {
-    const res = await fetch("https://api.replicate.com/v1/models/black-forest-labs/flux-kontext-pro/predictions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
-        "Content-Type": "application/json",
-        Prefer: "wait",
-      },
-      body: JSON.stringify({
-        input: {
-          prompt,
-          input_image: `data:${mime_type};base64,${photo_base64}`,
-          output_format: "png",
-        },
-      }),
-    });
-    if (!res.ok) {
-      const detail = await res.text();
-      console.error(`replicate_render_failed:${res.status}:${detail.slice(0, 300)}`);
-      return json({ error: "render_failed" }, 502);
-    }
-    data = await res.json();
-  } catch (err) {
-    console.error(`replicate_render_error:${err}`);
+    await env.DB.prepare("UPDATE render_jobs SET state='failed' WHERE user_id=? AND request_id=? AND state='pending'")
+      .bind(userId, requestId).run();
     return json({ error: "render_failed" }, 502);
   }
-  const output = data?.output;
-  const resultUrl = Array.isArray(output) ? output[0] : output;
-  if (typeof resultUrl !== "string" || !resultUrl) return json({ error: "render_failed" }, 502);
-  // Fetch the finished render and inline it, so the response keeps the same
-  // comparison data-URI shape as before (download and saved renders rely on it).
-  let b64;
-  try {
-    const img = await fetch(resultUrl);
-    if (!img.ok) {
-      console.error(`replicate_render_fetch_failed:${img.status}`);
-      return json({ error: "render_failed" }, 502);
-    }
-    const buf = await img.arrayBuffer();
-    const bytes = new Uint8Array(buf);
-    let bin = "";
-    for (let i = 0; i < bytes.length; i += 0x8000) {
-      bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    }
-    b64 = btoa(bin);
-  } catch (err) {
-    console.error(`replicate_render_fetch_error:${err}`);
-    return json({ error: "render_failed" }, 502);
-  }
-  await env.DB
-    .prepare(
-      "INSERT INTO usage_counters (user_id, period_start, used, updated_at) VALUES (?, ?, 1, ?) " +
-        "ON CONFLICT (user_id, period_start) DO UPDATE SET used = used + 1, updated_at = excluded.updated_at",
-    )
-    .bind(session.userId, ent.periodKey, new Date().toISOString())
-    .run();
-  return json({
-    comparison: `data:image/png;base64,${b64}`,
-    downloadName: `homedesignal-${style}.png`,
-    creditsRemaining: ent.creditsRemaining - 1,
-  });
 }
 
 // ---- saved renders --------------------------------------------------------
@@ -716,7 +667,8 @@ async function handleAccount(request, env, session) {
   )
     .bind(session.userId)
     .all();
-  return json({ tier: ent.tier, creditsRemaining: ent.creditsRemaining, renders: results });
+  return json({ tier: ent.tier, creditsRemaining: ent.creditsRemaining, renders: results,
+    aiProvider: aiProvider(env) });
 }
 
 // ---- measurement events (POST /api/_site/events, owner-accounts.md) --------

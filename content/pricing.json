@@ -1,8 +1,8 @@
 {
-  "title": "Pricing – Free Renders and Fast Paid Plans | HomeDesignal",
-  "description": "Free device renders with no sign-up. Paid plans from $15 a month add fast, high-resolution cloud renders of your room and exterior photos. Cancel anytime.",
+  "title": "AI Design Credits & Free Color Previews | HomeDesignal",
+  "description": "Compare free color previews with paid AI designs for rooms and house exteriors.",
   "h1": "Pricing",
-  "heroText": "Every visitor gets free device renders on their own device, with no sign-up and no daily count. Paid plans exist for one thing: cloud renders on a stronger cloud model, which finish in about 20 seconds and come out high resolution.",
+  "heroText": "Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits.",
   "ctas": [
     {
       "label": "Try the free renders first",
@@ -32,7 +32,7 @@
             "cells": [
               "Free",
               "$0",
-              "Device renders on your own device. 20 a month, no sign-up, standard resolution, no watermark."
+              "Free local color previews, no sign-up or watermark."
             ],
             "status": "working",
             "observedAt": "2026-12-16"
@@ -41,7 +41,7 @@
             "cells": [
               "Pro",
               "$15/month",
-              "75 cloud renders a month. About 20 seconds each, high resolution, no watermark."
+              "75 cloud renders a month. No watermark."
             ],
             "status": "working",
             "observedAt": "2026-12-16"
@@ -59,7 +59,7 @@
             "cells": [
               "Studio",
               "$39/month",
-              "250 cloud renders a month. About 20 seconds each, high resolution, no watermark."
+              "250 cloud renders a month. No watermark."
             ],
             "status": "working",
             "observedAt": "2026-12-16"
@@ -124,18 +124,18 @@
             "cells": [
               "Render time",
               "Depends on your device",
-              "About 20 seconds",
-              "About 20 seconds"
+              "Varies",
+              "Varies"
             ],
             "status": "working",
             "observedAt": "2026-12-16"
           },
           {
             "cells": [
-              "Resolution",
-              "Standard",
-              "High",
-              "High"
+              "Image size",
+              "Up to 880 px wide",
+              "1024 px long edge",
+              "1024 px long edge"
             ],
             "status": "working",
             "observedAt": "2026-12-16"
@@ -163,11 +163,11 @@
   "faq": [
     {
       "question": "What do I actually get on the free plan?",
-      "answer": "Device renders: the tool redesigns your photo in your own browser, as often as you like, with no sign-up and no watermark. Results are standard resolution and the speed depends on your device."
+      "answer": "Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits."
     },
     {
       "question": "What is a cloud render?",
-      "answer": "A render done on a stronger cloud model on the site's server instead of your device. It takes about 20 seconds, comes out high resolution, and is what the paid plans sell. There is no free cloud render or trial."
+      "answer": "One cloud credit generates one new AI concept. Free previews stay in your browser. Only when you approve an AI request do we send a resized photo and your instructions to the provider shown beside the button."
     },
     {
       "question": "Can I cancel my plan?",

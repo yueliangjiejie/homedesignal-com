@@ -1,8 +1,8 @@
 {
-  "title": "AI Exterior Design – Free, No Sign-Up, No Watermark",
-  "description": "Redesign your house exterior from one photo with free AI. Pick a style and region preset, download the before/after image. No sign-up, no watermark.",
-  "h1": "Free AI exterior design for your house",
-  "heroText": "Upload a photo of your house or garden, pick a style and a region, and this [ai exterior design](/exterior-design/) tool renders a photorealistic redesign of the same property on your own device, free and without sign-up. The result downloads as an image with no watermark, and exterior home design free of charge means exactly that: no trial limit, no count.",
+  "title": "AI Exterior Design from a House Photo | HomeDesignal",
+  "description": "Preview exterior colors for free. Use AI credits to explore a new facade, wood siding or trim on your own house photo.",
+  "h1": "Try a new look for your house",
+  "heroText": "Start with a daylight photo of the front of your house. Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits.",
   "ctas": [
     {
       "label": "Redesign my exterior",
@@ -19,15 +19,15 @@
     {
       "id": "what-stays",
       "title": "What stays and what changes",
-      "body": "An exterior render is bound to your property's real structure. The roofline, extensions, window openings and anything fixed stay where they are; the render restyles the surfaces and planting around them.",
+      "body": "The free preview preserves the original geometry. AI designs aim to keep the structure, but can move or add features. Check the original before making decisions.",
       "items": [
         {
-          "title": "Kept: structure and fixed features",
-          "body": "The house shape, roof, window positions and built features such as paths and fences stay, so the design is one your property could actually carry."
+          "title": "Check the roofline and openings",
+          "body": "Compare windows, doors and the garage with your original. Use the result as a conversation starter, not a building plan."
         },
         {
-          "title": "Changed: finishes and planting",
-          "body": "Cladding, colours, garden character and style details follow your chosen style and region preset, rendered photorealistically beside your original photo."
+          "title": "Paint or siding",
+          "body": "Refresh suggests paint for walls, trim and doors. Restyle explores wood siding. AI may change more of the image than requested."
         },
         {
           "title": "Free and private",
@@ -45,8 +45,8 @@
           "body": "One property per photo, whole facade or the garden area you want restyled, in even daylight."
         },
         {
-          "title": "Pick a style and a region",
-          "body": "Exterior styles set cladding, colour and planting; the region preset matches conventions to where the house is. Descriptions are in the [style directory](/styles/)."
+          "title": "Choose a finish",
+          "body": "Use the [style guide](/styles/) for inspiration. Region changes the local preview tone. AI designs use your chosen style and instructions."
         },
         {
           "title": "Render and download",
@@ -57,25 +57,25 @@
     {
       "id": "exterior-vs-interior",
       "title": "Exteriors render differently from rooms",
-      "body": "A room render reshapes decor while the walls hold still. An exterior render has more freedom on surfaces and planting but stricter duties on structure, which is why a facade render reads clearly even on a plain house. If you are redesigning the inside too, the [room redesign](/redesign-room/) path uses the same three steps, and the [before and after](/before-after/) page shows what each keeps and changes."
+      "body": "Compare your facade with the [original](/before-after/), then try a [room redesign](/redesign-room/) for a coordinated interior."
     }
   ],
   "faq": [
     {
       "question": "Is AI exterior home design really free here?",
-      "answer": "Yes. The exterior render runs on your own device in the browser: no sign-up, no trial limit, no watermark on the download. The paid plans only buy the faster, higher-resolution cloud render."
+      "answer": "Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits."
     },
     {
       "question": "Will the render change my house's structure?",
-      "answer": "No. The render keeps the structure and fixed features and restyles finishes, colours and planting. It shows what your property would look like in a style, not a different building."
+      "answer": "The free preview preserves the original geometry. AI designs aim to keep the structure, but can move or add features. Check the original before making decisions."
     },
     {
       "question": "Can I redesign a garden photo?",
-      "answer": "Yes. A garden or yard photo works the same way as a facade: pick a style and a region, and the render restyles planting and outdoor character beside your original."
+      "answer": "Use a garden photo to preview colors locally. The AI exterior modes are designed for house facades, not landscape planning."
     },
     {
       "question": "Is my house photo uploaded?",
-      "answer": "Not on the free path. The render runs in your browser and the photo never leaves your device. Only a paid cloud render sends it to the site's server."
+      "answer": "Free previews stay in your browser. Only when you approve an AI request do we send a resized photo and your instructions to the provider shown beside the button."
     }
   ],
   "schema": {
@@ -91,7 +91,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free AI exterior design: restyle a house facade or garden from a photo, keeping the structure, free in the browser with a watermark-free download.",
+        "description": "Preview exterior colors for free. Use AI credits to explore a new facade, wood siding or trim on your own house photo.",
         "url": "https://homedesignal.com/exterior-design/"
       }
     ]

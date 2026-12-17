@@ -1,8 +1,8 @@
 {
   "title": "AI Home Design Generator – Free & No Sign-Up | HomeDesignal",
-  "description": "Free AI home design generator. Upload one photo, pick a style and a region preset, and get a redesigned image on your own device. No sign-up, no watermark.",
+  "description": "Preview room colors on your device or generate a new AI design with credits. Compare the original and download an image.",
   "h1": "AI home design generator",
-  "heroText": "Turn one photo of a room or a house into a redesigned version in your browser. The free path runs on your own device, so nothing is uploaded and there is no sign-up and no daily count. The result keeps the walls, windows and layout of your photo and downloads as an image file with no watermark.",
+  "heroText": "Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits.",
   "ctas": [
     {
       "label": "Redesign a photo now",
@@ -61,11 +61,11 @@
       "items": [
         {
           "title": "Speed depends on your device",
-          "body": "A recent laptop or phone renders in well under a minute; an older device takes longer. The paid plan renders on a stronger cloud model in about 20 seconds."
+          "body": "A local preview uses your device. AI generation time depends on the provider and demand."
         },
         {
           "title": "Standard resolution",
-          "body": "Free results suit screens, mood boards and client conversations. If you need print-sized files, [the plans](/pricing/) add high-resolution cloud renders."
+          "body": "Local previews are up to 880 pixels wide per image. AI concepts use a long edge of 1024 pixels."
         },
         {
           "title": "Difficult photos",
@@ -92,7 +92,7 @@
   "faq": [
     {
       "question": "Is the AI home design generator really free?",
-      "answer": "Yes. The free path runs on your own device, so there is no sign-up, no daily count and no watermark on the download. The paid plans exist for cloud renders, which are faster and higher resolution."
+      "answer": "Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits."
     },
     {
       "question": "Do I need to create an account?",
@@ -100,11 +100,11 @@
     },
     {
       "question": "Does my photo get uploaded anywhere?",
-      "answer": "On the free path, no: the render happens in your browser and the file never leaves your device. Cloud renders on a paid plan do send your photo to the site's server, because a server does that work."
+      "answer": "Free previews stay in your browser. Only when you approve an AI request do we send a resized photo and your instructions to the provider shown beside the button."
     },
     {
       "question": "Will the redesign keep my walls and windows?",
-      "answer": "Yes. The tool does an interior design from photo of your own picture while keeping the structure, walls, windows and layout intact, so the result stays buildable in your real space."
+      "answer": "The free preview preserves the original geometry. AI designs aim to keep the structure, but can move or add features. Check the original before making decisions."
     },
     {
       "question": "What photos give the best results?",

@@ -169,6 +169,11 @@ export async function renderRedesign(opts: {
   }
   sctx.putImageData(data, 0, 0);
 
+  return downloads(orig, src, style, region);
+}
+
+export async function downloads(orig: HTMLCanvasElement, src: HTMLCanvasElement, style: StyleDef, region?: RegionDef): Promise<RedesignResult> {
+  const { width: pw, height: ph } = orig;
   const out = document.createElement("canvas");
   out.width = pw * 2 + SEAM;
   out.height = ph;
@@ -182,27 +187,19 @@ export async function renderRedesign(opts: {
   const blob = await new Promise<Blob | null>((resolve) => out.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("encode-failed");
 
-  // The redesigned panel alone, so the tool can lay it over the original
-  // for the draggable before/after reveal.
-  const solo = document.createElement("canvas");
-  solo.width = pw;
-  solo.height = ph;
-  const soloCtx = solo.getContext("2d");
-  if (!soloCtx) throw new Error("canvas-unavailable");
-  soloCtx.drawImage(src, 0, 0);
-  const soloBlob = await new Promise<Blob | null>((resolve) => solo.toBlob(resolve, "image/png"));
+  const soloBlob = await new Promise<Blob | null>((resolve) => src.toBlob(resolve, "image/png"));
   if (!soloBlob) throw new Error("encode-failed");
 
   return {
     href: URL.createObjectURL(blob),
     previewHref: URL.createObjectURL(soloBlob),
-    downloadName: `${style.kind}-redesign-${style.id}-${region.id}.png`,
+    downloadName: `${style.kind}-redesign-${style.id}-${region?.id ?? "ai"}.png`,
     width: out.width,
     height: out.height,
     bytes: blob.size,
     styleLabel: style.label,
     styleId: style.id,
-    regionLabel: region.label,
-    regionId: region.id,
+    regionLabel: region?.label ?? "",
+    regionId: region?.id ?? "",
   };
 }

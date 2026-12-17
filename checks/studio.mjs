@@ -8,10 +8,10 @@ assert(studio, "Missing home studio");
 for (const input of ["photo", "style", "region", "strength"]) {
   assert(studio.includes(`data-tool-input="${input}"`), `Missing initial ${input} control`);
 }
-for (const marker of ["HomeDesignal", "/brand/logo.svg", "/brand/lounge.webp", "/favicon.svg"]) {
+for (const marker of ["Interior", "Exterior", "/brand/lounge-ai.webp", "HomeDesignal", "/brand/logo.svg", "/brand/lounge.webp", "/favicon.svg"]) {
   assert(html.includes(marker), `Missing home brand or sample: ${marker}`);
 }
-for (const path of ["brand/logo.svg", "brand/lounge.webp", "brand/styles.webp", "apple-touch-icon.png", "favicon.ico", "favicon.svg"]) {
+for (const path of ["brand/house-ai.webp", "brand/lounge-ai.webp", "brand/logo.svg", "brand/lounge.webp", "brand/styles.webp", "apple-touch-icon.png", "favicon.ico", "favicon.svg"]) {
   const asset = readFileSync("dist/" + path);
   assert(asset.length && asset.equals(readFileSync("public/" + path)), `Bad studio asset: ${path}`);
 }

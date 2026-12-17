@@ -77,3 +77,8 @@ NEXT_PUBLIC_SITE_URL = "https://homedesignal.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_ad36ecb8-da1"
 WAFFO_STORE_ID = "STO_1ARwVNDtYJoAkj1lF7BSSU"
+
+# Development only. No production AI binding until model and source review.
+[env.preview.ai]
+binding = "AI"
+remote = true
