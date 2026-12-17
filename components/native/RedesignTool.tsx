@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
 import { entryOffer } from "@/lib/entry-offer";
 import { exteriorStyles, interiorStyles, regions, renderRedesign, type RedesignResult } from "@/lib/redesign-engine";
+import { AreaEditor } from "./AreaEditor";
+import type { Area } from "@/lib/areas";
 import { type Design, requestDesign } from "@/lib/ai-redesign";
 import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -56,25 +58,27 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
   const [designs, setDesigns] = useState<{ refresh?: Design; restyle?: Design }>({});
   const [flagged, setFlagged] = useState({ refresh: false, restyle: false });
   const [keepTop, setKeepTop] = useState({ refresh: 0, restyle: 0 });
-  const [adjusted, setAdjusted] = useState<{ design: Design; rows: number; image: RedesignResult }>();
+  const [selections, setSelections] = useState<{ refresh: Area[]; restyle: Area[] }>({ refresh: [], restyle: [] });
+  const areas = selections[scope];
+  const [adjusted, setAdjusted] = useState<{ design: Design; areas: Area[]; rows: number; image: RedesignResult }>();
   const design = cloud ? designs[scope] : undefined;
-  const rows = design && exterior ? keepTop[scope] : 0;
-  const restored = adjusted && adjusted.design === design && adjusted.rows === rows ? adjusted.image : null;
-  const result = cloud ? restored ?? design : local;
+  const rows = design && exterior && !areas.length ? keepTop[scope] : 0;
+  const restored = adjusted && adjusted.design === design && adjusted.areas === areas && adjusted.rows === rows ? adjusted.image : null;
+  const adjusting = !!design && !!(rows || areas.length);
+  const result = cloud ? (adjusting ? restored : design) : local;
 
   useEffect(() => {
-    if (!design || !rows) return;
+    if (!design || !adjusting) return;
     let cancelled = false;
     let output: RedesignResult | undefined;
     const timer = setTimeout(async () => {
       try {
-        output = await design.compose(rows);
+        output = await design.compose(rows, areas);
         if (cancelled) return release(output);
-        setAdjusted({ design, rows, image: output });
+        setAdjusted({ design, areas, rows, image: output });
       } catch {
         if (cancelled) return;
-        setKeepTop(value => ({ ...value, [scope]: 0 }));
-        setError("Could not restore the top. Your AI design is still available.");
+        setError("Could not apply this selection. Adjust or clear it to download your design.");
       }
     }, 100);
     return () => {
@@ -83,12 +87,13 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
       if (output) release(output);
       setAdjusted(undefined);
     };
-  }, [design, rows, scope]);
+  }, [design, rows, areas, adjusting]);
   const ownPhoto = !!photo?.startsWith("blob:");
 
   function clearDesigns() {
     for (const d of Object.values(designs)) if (d) release(d);
     setDesigns({});
+    setSelections({ refresh: [], restyle: [] });
     setKeepTop({ refresh: 0, restyle: 0 });
     setInstructions("");
     setConsent(false);
@@ -125,7 +130,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
     setError("");
     track("task_start", { tool, mode: "ai", source: ownPhoto ? "upload" : "sample" });
     try {
-      const next = await requestDesign(photo, style, exterior ? "facade" : room, scope, instructions, account.aiProvider);
+      const next = await requestDesign(photo, style, exterior ? "facade" : room, scope, instructions, account.aiProvider, areas);
       if (designs[scope]) release(designs[scope]);
       setDesigns({ ...designs, [scope]: next.result });
       setKeepTop({ ...keepTop, [scope]: 0 });
@@ -217,7 +222,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
     previewHref: exterior ? "/brand/house-ai.webp" : "/brand/lounge-ai.webp",
     styleLabel: exterior ? "AI facade example" : "AI room example",
   } : result;
-  const state = error ? "error" : !editing ? "empty" : busy ? "working" : result ? "success" : cloud ? "ready" : "working";
+  const state = error ? "error" : !editing ? "empty" : busy || (adjusting && !restored) ? "working" : result ? "success" : cloud ? "ready" : "working";
   return (
     <section ref={studio} id={toolAnchorId} className="studio" data-tool="" data-capability={tool}
       data-operation="tool-spec" data-state={state} data-editing={editing}
@@ -288,7 +293,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
                     : <>
                       <p>Allow about a minute. Results stay in this tab. <a href="/privacy/#cloud-renders" target="_blank" rel="noopener">Photo privacy</a></p>
                       <label className="studio-consent"><input type="checkbox" checked={consent} disabled={busy} onChange={e => setConsent(e.target.checked)} />
-                        Send this photo and instructions to {account.aiProvider} for one design. {account.creditsRemaining} credits left.</label>
+                        Send the full photo, instructions and general edit location to {account.aiProvider} for one design. {account.creditsRemaining} credits left.</label>
                       <div className="studio-actions"><button className="studio-primary" type="button" disabled={busy || !consent} onClick={generate}>
                         {busy ? "Creating your design…" : (result ? "Replace" : "Generate") + (scope === "refresh" ? " A" : " B") + " · 1 credit"}
                       </button></div>
@@ -306,9 +311,9 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
               </label></>}
             </div>
           )}
-          {editing && (!cloud || result) && (
+          {editing && (!cloud || design) && (
             <div aria-live="polite" className="studio-actions">
-              {rows && !restored ? <span role="status">Updating downloads…</span> : result ? <>
+              {adjusting && !restored ? <span role="status">{!error && "Applying selection…"}</span> : result ? <>
                 <a className="studio-primary" href={result.previewHref} download={result.downloadName}>Download PNG</a>
                 <a className="studio-link" href={result.href} download={"comparison-" + result.downloadName}>Save comparison</a>
               </> : !error && <span>{t.working}</span>}
@@ -336,7 +341,17 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
           </p>
         </div>
         <div className="studio-preview" data-tool-output={editing && result ? "" : undefined}>
-          {exterior && design && <label className="studio-strength studio-restore">
+          {cloud && photo && <div className="area-summary">
+            <AreaEditor photo={photo} generated={design?.previewHref} value={areas} disabled={busy} onSave={next => {
+              setSelections({ ...selections, [scope]: next });
+              setKeepTop({ ...keepTop, [scope]: 0 });
+              setConsent(false);
+              setError("");
+            }} />
+            <p>{areas.length ? "Only selected areas change. Protected areas keep their original pixels." :
+              "Choose which parts of your photo can change. You can refine the edges for free."}</p>
+          </div>}
+          {exterior && design && !areas.length && <label className="studio-strength studio-restore">
             Keep original top <output>{rows}%</output>
             <input type="range" aria-label="Keep original top" min="0" max="95" value={rows} disabled={busy}
               onChange={e => setKeepTop({ ...keepTop, [scope]: Number(e.target.value) })} />
@@ -361,7 +376,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
             {!editing ? <button type="button" onClick={() => setShowExample(!showExample)}>
               {aiExample ? "Try free colors" : "See AI example"}</button> : result && <span>Drag to compare</span>}
           </div>
-          {design && <div className="studio-review">
+          {design && result && <div className="studio-review">
             {design.instructions && <p>Check your request against the result — “{design.instructions}”</p>}
             <button type="button" disabled={busy || flagged[scope]} onClick={() => {
               track("structure_changed", { tool, scope, style: design.styleId });

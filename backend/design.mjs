@@ -16,13 +16,24 @@ const looks = {
 };
 
 export function designPrompt(body) {
-  const { capability, room, style, scope, instructions = "" } = body;
+  const { capability, room, style, scope, instructions = "", focus = "" } = body;
   const inside = capability === "interior";
   if (!["interior", "exterior"].includes(capability) || !Object.hasOwn(looks[capability], style) ||
       !(inside ? ["living room", "bedroom"] : ["facade"]).includes(room) ||
       !["refresh", "restyle"].includes(scope) || typeof instructions !== "string" || instructions.length > 300) return null;
+  if (typeof focus !== "string" || (focus && !/^(upper|middle|lower) (left|centre|right)$/.test(focus))) return null;
+  const target = focus ? `Focus on the ${focus} part of the photograph. Keep the existing outlines aligned. Never add or move windows, doors, walls or roof edges. ` : "";
+  if (focus && inside && scope === "refresh" && instructions.trim()) {
+    return `Retouch this exact photograph by adding only the requested removable accessories. ${instructions.trim()} ` +
+      "Keep the existing sofa, its original fabric pattern, colour, seat and back cushions, and every piece of furniture unchanged. " +
+      "Any new accent pillows must be small separate loose throw pillows. Preserve all lighting, viewpoint and shadows. " + target;
+  }
+  if (focus && inside && instructions.trim()) {
+    return target + `Edit only the requested movable furniture and textiles. ${instructions.trim()}. Match a ${looks.interior[style]} palette. ` +
+      "Preserve the original light, camera, walls, floor and surroundings exactly. Photorealistic interior photograph.";
+  }
   if (inside && scope === "refresh") {
-    return `Edit only soft accessories in this exact photograph of a ${room}. ` +
+    return target + `Edit only soft accessories in this exact photograph of a ${room}. ` +
       `Add decorative cushions and a patterned area rug in a ${looks.interior[style]} palette. ` +
       (room === "bedroom" ? "Update just the duvet and pillow covers. " : "") +
       `Preserve the exact furniture shapes, upholstery, silhouettes, walls, floors, lighting and all openings. ` +
@@ -30,14 +41,14 @@ export function designPrompt(body) {
       (instructions.trim() ? `Within these limits: ${instructions.trim()}.` : "");
   }
   if (!inside && scope === "refresh") {
-    return `Color edit only. Tint the existing facade surfaces, trim and front door in this photograph using a ${looks.exterior[style]} palette. ` +
+    return target + `Color edit only. Tint the existing facade surfaces, trim and front door in this photograph using a ${looks.exterior[style]} palette. ` +
       `Retain original textures, brick joints, wood grain, roof, glass, window frames, garden, geometry and perspective. No new materials or objects. ` +
       instructions.trim();
   }
   const changes = inside
     ? "Replace the movable furniture with distinctly different shapes, change the textiles and lighting."
     : "Use horizontal wooden siding and new trim only on the requested surfaces. Leave any excluded areas untouched.";
-  return (instructions.trim() ? `Owner preferences within this scope: ${instructions.trim()}. ` : "") +
+  return target + (instructions.trim() ? `Owner preferences within this scope: ${instructions.trim()}. ` : "") +
     `Edit the supplied ${room} photo in a ${looks[capability][style]} style. ${changes} ` +
     `Keep the camera angle, perspective, proportions, walls, all doors and windows in exactly the same locations. ` +
     (inside ? "Keep the floor plan." : "Preserve roofline, roof material, storeys, garage and surroundings.") +

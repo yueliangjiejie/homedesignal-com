@@ -23,11 +23,12 @@ try {
     assert.match(model, /flux-2-klein/);
     assert.equal(form.get("input_image_0").size, photo.length);
     assert.match(form.get("prompt"), /oak table/);
+    assert.match(form.get("prompt"), /lower left/);
     if (fail) throw new Error("forced failure");
     return { image };
   }};
   const input = { photo_base64: photo.toString("base64"), mime_type:"image/jpeg", width:512,height:384,
-    capability:"interior", room:"living room", style:"warm-minimal", scope:"refresh", instructions:"Keep the oak table",
+    capability:"interior", room:"living room", style:"warm-minimal", scope:"refresh", focus:"lower left", instructions:"Keep the oak table",
     consent:true, provider:"Cloudflare Workers AI", requestId:crypto.randomUUID() };
   function post(patch={}, cookie="shipsite_session=test") {
     return handleApi(new Request("https://example.org/api/render/cloud", { method:"POST",
@@ -38,6 +39,7 @@ try {
   assert.equal((await post({photo_base64:"not-an-image"})).status,400);
   assert.equal((await post({capability:"exterior"})).status,400);
   assert.equal((await post({provider:"Replicate"})).status,412);
+  assert.equal((await post({focus:"unknown"})).status,400);
   assert.equal(calls,0);
   assert.equal((await post()).status,502);
   fail = false;

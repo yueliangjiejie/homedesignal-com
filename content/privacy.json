@@ -19,7 +19,7 @@
     {
       "id": "cloud-renders",
       "title": "Paid cloud renders",
-      "body": "Free previews stay in your browser. Only when you approve an AI request do we send a resized photo and your instructions to the provider shown beside the button. The service uses Cloudflare Workers AI or Replicate, depending on the displayed provider."
+      "body": "Free previews stay in your browser. Only when you approve an AI request do we send the full resized photo, your instructions and an approximate edit location to the provider shown beside the button. The precise outlines stay in this tab and limit which parts of the generated image appear in your download. The service uses Cloudflare Workers AI or Replicate, depending on the displayed provider."
     },
     {
       "id": "your-files",

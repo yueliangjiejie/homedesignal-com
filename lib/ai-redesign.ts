@@ -1,6 +1,7 @@
+import { areaHint, areaMask, type Area } from "./areas";
 import { downloads, type StyleDef } from "./redesign-engine";
 
-export async function requestDesign(photo: string, style: StyleDef, room: string, scope: string, instructions: string, provider: string) {
+export async function requestDesign(photo: string, style: StyleDef, room: string, scope: string, instructions: string, provider: string, areas: Area[]) {
   const original = new Image();
   original.src = photo;
   await original.decode();
@@ -18,7 +19,7 @@ export async function requestDesign(photo: string, style: StyleDef, room: string
     body: JSON.stringify({
       photo_base64: canvas.toDataURL("image/jpeg", 0.92).split(",")[1], mime_type: "image/jpeg",
       width, height, style: style.id, capability: style.kind === "room" ? "interior" : "exterior",
-      room, scope, instructions, provider, consent: true, requestId: crypto.randomUUID(),
+      room, scope, instructions, focus: areaHint(areas), provider, consent: true, requestId: crypto.randomUUID(),
     }),
   });
   if (response.status === 401) throw new Error("Sign in again to generate a design.");
@@ -31,21 +32,42 @@ export async function requestDesign(photo: string, style: StyleDef, room: string
   const ai = new Image();
   ai.src = comparison;
   await ai.decode();
-  async function compose(keepTop: number) {
+  // Match the source aspect ratio, independent of the model's 16px grid.
+  const factor = Math.min(1, 2048 / Math.max(original.naturalWidth, original.naturalHeight));
+  const source = document.createElement("canvas");
+  source.width = Math.round(original.naturalWidth * factor);
+  source.height = Math.round(original.naturalHeight * factor);
+  source.getContext("2d")!.drawImage(original, 0, 0, source.width, source.height);
+
+  async function compose(keepTop: number, selection: Area[]) {
+    const { width, height } = source;
     const output = document.createElement("canvas");
     output.width = width;
     output.height = height;
     const ctx = output.getContext("2d")!;
     ctx.drawImage(ai, 0, 0, width, height);
-    if (keepTop) {
+    if (selection.length) {
+      const mask = areaMask(width, height, selection, style.kind === "room" ? Math.max(3, Math.round(width / 65)) : 2);
+      if (!mask.some(Boolean)) throw new Error("Empty selection");
+      const layer = ctx.createImageData(width, height);
+      for (let i = 0; i < mask.length; i++) layer.data[4*i+3] = mask[i];
+      const alpha = document.createElement("canvas");
+      alpha.width = width;
+      alpha.height = height;
+      alpha.getContext("2d")!.putImageData(layer, 0, 0);
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.drawImage(alpha, 0, 0);
+      ctx.globalCompositeOperation = "destination-over";
+      ctx.drawImage(source, 0, 0);
+    } else if (keepTop) {
       const rows = Math.round(height * keepTop / 100);
-      ctx.drawImage(canvas, 0, 0, width, rows, 0, 0, width, rows);
+      ctx.drawImage(source, 0, 0, width, rows, 0, 0, width, rows);
     }
-    const result = await downloads(canvas, output, style);
+    const result = await downloads(source, output, style);
     result.downloadName = result.downloadName.replace(".png", "-" + scope + ".png");
     return result;
   }
-  return { result: { ...await compose(0), compose, instructions }, creditsRemaining };
+  return { result: { ...await compose(0, []), compose, instructions }, creditsRemaining };
 }
 
 export type Design = Awaited<ReturnType<typeof requestDesign>>["result"];
