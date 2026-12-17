@@ -14,6 +14,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-17 · HomeDesignal studio — preserve the new HomeDesignal roof, arch and star mark, favicons, app/studio.css, the interactive photo comparison, four visual style presets, region, strength, private in-browser rendering and both PNG exports. The sample uses the same color engine as uploads. Verify against the repository branch codex/homedesignal-studio before publishing updates. Keep pricing, authentication, payment and analytics integrations intact (owner UI and logo redesign, implemented by Codex).
 - 2026-12-13 · 本期设计方向定为「刷到一半的房间」：暖石膏石地 #ECE9E1、纯白工作台卡、漆片架风格选择器、可拖动漆片边分割线呈现 before/after，石板青 #274A5B 为主色，Onest 一族字体。 — why: check_design advice 判「漆片工作台+暖纸地」为模板化暖纸 register；改为强调施工中途的墙与漆片细节后 passes:true。 (from run_7144ce6b-02c-design)
 - 2026-12-12 · Maker chose build: The working copy starts this time and the whole failed check clears: every one of the 34 items in .shipsite/plan/build-fixes/README.md is fixed in its named fil — why: The last build never ran: the working copy could not start because the platform returned HTTP 500 serving this version's source (run_8ef996aa-cb8, both the site-engineer and the repair agent hit the same first run_command error). That is a (from run_8ef996aa-cb8)
 

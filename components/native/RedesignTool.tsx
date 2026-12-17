@@ -193,7 +193,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
             </>}
           </div>
           <div className="studio-caption"><span>{editing ? "Free preview" : exterior ? "Sample house" : "Sample room"} · {style.label}</span>
-            <span>Drag to compare</span></div>
+            {result && <span>Drag to compare</span>}</div>
         </div>
       </div>
       <div className="studio-heading">
