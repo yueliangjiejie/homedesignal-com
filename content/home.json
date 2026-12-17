@@ -117,6 +117,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Homedesignal Com",
+    "dateModified": "2026-12-16",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web browser",
     "url": "https://homedesignal.com/",

@@ -11,7 +11,7 @@ import { latestCheckedAt } from "../../lib/last-checked";
 
 /** The tool's own move, drawn in code: one room twice, split by the slate
  *  seam the comparison slider gives the visitor to drag. */
-function SplitRoomFigure() {
+function SplitRoomFigure({ caption }: { caption: string }) {
   return (
     <figure className="media-figure">
       <svg
@@ -38,7 +38,7 @@ function SplitRoomFigure() {
         {/* the slate seam the visitor drags */}
         <rect x="316" y="8" width="8" height="284" rx="4" fill="#274A5B" />
       </svg>
-      <figcaption>One photo in, one comparison out — the seam between them is yours to drag.</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
@@ -87,14 +87,14 @@ export function HomePage({ content }: NativeRouteProps) {
                 ) : null}
               </div>
             </div>
-            <SplitRoomFigure />
+            <SplitRoomFigure caption="One photo in, one comparison out — the seam between them is yours to drag." />
           </div>
         </section>
         <PageSections
           sections={sections}
           faq={content.faq}
           closingAction={<a href="#tool">{primaryCta?.label ?? t.toolBackLink}</a>}
-          media={{ "how-it-works": <SplitRoomFigure /> }}
+          media={{ "how-it-works": <SplitRoomFigure caption="Choose a photo, pick a style and a region preset, and the render finishes in your browser — the photo never leaves your device." /> }}
         />
       </main>
       <SiteFooter />

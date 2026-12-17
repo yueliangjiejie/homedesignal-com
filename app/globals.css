@@ -208,7 +208,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
    every inner page's title now reads as a title with its own breathing room. */
 .page-head { padding-top: 44px; }
 .page-head h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 700; margin: 0; max-width: 26ch; }
-.page-head .lede { margin-top: 14px; font-size: var(--type-lead); color: var(--muted); max-width: min(var(--ss-lead), 78ch); }
+.page-head .lede { margin-top: 14px; font-size: var(--type-lead); color: var(--muted); max-width: min(var(--ss-lead), 60ch); }
 
 /* ---- pricing ---- */
 .hero-cta {
@@ -330,6 +330,10 @@ figure figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
   padding: 24px;
   position: relative;
 }
+/* The tool pages lead their first screen with the card, directly under the
+   one-line headline: the empty card fills the screen's subject height instead
+   of floating as a strip. The sticky before/after matcher keeps its own size. */
+.tool-slot .tool { min-height: 400px; }
 .tool-privacy { margin: 14px 4px 0; font-size: 13.5px; color: var(--muted); }
 .bench, .bench-controls, .bench-stage { display: grid; gap: 14px; align-content: start; }
 
