@@ -78,7 +78,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
 
   function begin(url: string) {
     setError("");
-    setSeam(42);
+    if (url !== sample) setSeam(42);
     setResult(null);
     setPhoto(url);
     firstRender.current = true;
@@ -125,37 +125,42 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
               <p className="studio-kicker">Free AI home design</p>
               {home ? <h1>Your room, <em>reimagined.</em></h1> :
                 <h2>{exterior ? "A fresh look for your facade." : "Try a new palette."}</h2>}
-              <p className="studio-intro">Preview new colors and lighting on your {exterior ? "house" : "room"} photo. Keep the layout you love.</p>
+              <p className="studio-intro">{home ? "Adjust the sample or upload your own room photo." :
+                <>Preview new colors and lighting on your {exterior ? "house" : "room"} photo. Keep the layout you love.</>}</p>
             </>
           ) : (
             <>
               <p className="studio-kicker">{photo === sample ? "Sample photo" : "Your photo"}</p>
               {home ? <h1 className="studio-title">Fine-tune your look</h1> : <h2>Fine-tune your look</h2>}
-              <div className="studio-fields">
-                <label>Style
-                  <select id="redesign-style" data-tool-input="style" value={style.id}
-                    onChange={(e) => setStyle(styles[e.target.selectedIndex])}>
-                    {styles.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
-                  </select>
-                </label>
-                <label>Region preset
-                  <select id="redesign-region" data-tool-input="region" value={region.id}
-                    onChange={(e) => setRegion(regions[e.target.selectedIndex])}>
-                    {regions.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
-                  </select>
-                </label>
-                <label className="studio-strength">Style strength <output>{strength}%</output>
-                  <input type="range" aria-label="Style strength" min="5" max="100" step="5" value={strength} data-tool-input="strength"
-                    onChange={(e) => setStrength(Number(e.target.value))} />
-                </label>
-              </div>
-              <div aria-live="polite" className="studio-actions">
-                {result ? <>
-                  <a className="studio-primary" href={result.previewHref} download={result.downloadName}>Download PNG</a>
-                  <a className="studio-link" href={result.href} download={"comparison-" + result.downloadName}>Save comparison</a>
-                </> : !error && <span>{t.working}</span>}
-              </div>
             </>
+          )}
+          {(home || editing) && (
+            <div className="studio-fields">
+              <label>Style
+                <select id="redesign-style" data-tool-input="style" value={style.id}
+                  onChange={(e) => setStyle(styles[e.target.selectedIndex])}>
+                  {styles.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+                </select>
+              </label>
+              <label>Region preset
+                <select id="redesign-region" data-tool-input="region" value={region.id}
+                  onChange={(e) => setRegion(regions[e.target.selectedIndex])}>
+                  {regions.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
+                </select>
+              </label>
+              <label className="studio-strength">Style strength <output>{strength}%</output>
+                <input type="range" aria-label="Style strength" min="5" max="100" step="5" value={strength} data-tool-input="strength"
+                  onChange={(e) => setStrength(Number(e.target.value))} />
+              </label>
+            </div>
+          )}
+          {editing && (
+            <div aria-live="polite" className="studio-actions">
+              {result ? <>
+                <a className="studio-primary" href={result.previewHref} download={result.downloadName}>Download PNG</a>
+                <a className="studio-link" href={result.href} download={"comparison-" + result.downloadName}>Save comparison</a>
+              </> : !error && <span>{t.working}</span>}
+            </div>
           )}
           <div className="studio-actions">
             <button type="button" className={editing ? "studio-link" : "studio-primary"} data-tool-action="primary"
