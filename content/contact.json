@@ -1,7 +1,7 @@
 {
-  "title": "Contact Homedesignal Com",
-  "description": "Write to Homedesignal Com through the message form: a result that looks wrong, a missing feature, a billing question, or a privacy request.",
-  "h1": "Contact Homedesignal Com",
+  "title": "Contact HomeDesignal",
+  "description": "Write to HomeDesignal through the message form: a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+  "h1": "Contact HomeDesignal",
   "heroText": "This site is run by its owner, one person, and the message form below is the fastest way to reach them. Messages are answered in the order they arrive.",
   "ctas": [
     {
@@ -37,13 +37,13 @@
     {
       "id": "not-helped",
       "title": "What this site cannot help with",
-      "body": "Homedesignal Com is an independent design tool site. It does not provide interior design services, contractor referrals, or support for other companies' tools named on its comparison pages."
+      "body": "HomeDesignal is an independent design tool site. It does not provide interior design services, contractor referrals, or support for other companies' tools named on its comparison pages."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact Homedesignal Com",
-    "description": "Contact the owner of Homedesignal Com through the site's message form."
+    "name": "Contact HomeDesignal",
+    "description": "Contact the owner of HomeDesignal through the site's message form."
   }
 }

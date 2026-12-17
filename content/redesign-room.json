@@ -1,5 +1,5 @@
 {
-  "title": "AI Room Design – Redesign Your Room from a Photo | Homedesignal Com",
+  "title": "AI Room Design – Redesign Your Room from a Photo | HomeDesignal",
   "description": "Redesign any room from one photo with AI room design that runs free in your browser. Pick a style and region, keep the walls and layout, download with no watermark.",
   "h1": "Redesign your room from a photo",
   "heroText": "Upload a photo of one room, pick a style and a region, and the [AI room design](/) runs on your own device: a photorealistic redesign of the same room with its walls, windows and layout kept, shown beside your original and downloadable as an image file with no watermark. No sign-up, no count, nothing uploaded.",
@@ -93,7 +93,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Homedesignal Com room redesign",
+        "name": "HomeDesignal room redesign",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
         "offers": {

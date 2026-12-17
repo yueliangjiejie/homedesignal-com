@@ -19,7 +19,7 @@ function Brand({ config }: { config: SiteConfig }) {
   return (
     <Link href="/" className="brand" aria-label={`${config.brandName} — home`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={30} height={30} />
+      <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={42} height={42} />
       <span>{config.brandName}</span>
     </Link>
   );
@@ -30,7 +30,9 @@ function NavLinks({ config, currentPath }: { config: SiteConfig; currentPath?: s
     !!currentPath && (currentPath === href || (href !== "/" && currentPath.startsWith(href)));
   return (
     <>
-      {config.nav.map((link) => (
+      <Link href="/styles/" aria-current={here("/styles/") ? "page" : undefined}>Design styles</Link>
+      <Link href="/before-after/" aria-current={here("/before-after/") ? "page" : undefined}>Before &amp; after</Link>
+      {config.nav.filter((link) => link.href !== "/").map((link) => (
         <Link
           key={link.href}
           href={link.href}
@@ -51,8 +53,6 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
     { label: strings.navRoomRedesign, href: "/redesign-room/" },
     { label: strings.navExteriorDesign, href: "/exterior-design/" },
     { label: strings.navCompare, href: "/compare/home-design-ai/" },
-    { label: strings.navDesignStyles, href: "/styles/" },
-    { label: strings.navBeforeAfter, href: "/before-after/" },
   ];
   const group: HeaderGroup = {
     label: strings.navToolsLabel,
@@ -70,7 +70,6 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
         group={group}
         actions={
           <>
-            <a className="nav-cta" href="/#tool">{strings.navCta}</a>
             {/* Sign in with Google, at the header's right end (owner, 2026-12-04). */}
             <AccountArea />
           </>

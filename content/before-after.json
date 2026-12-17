@@ -1,6 +1,6 @@
 {
-  "title": "Before & After – AI Home Design Results Compared | Homedesignal Com",
-  "description": "What a Homedesignal Com before and after shows: the original photo beside a photorealistic redesign, what stays, what changes, and how to read the result.",
+  "title": "Before & After – AI Home Design Results Compared | HomeDesignal",
+  "description": "What a HomeDesignal before and after shows: the original photo beside a photorealistic redesign, what stays, what changes, and how to read the result.",
   "h1": "Before and after: what a redesign really changes",
   "heroText": "A before and after pair is the honest way to judge an AI home design tool. Every render here is shown beside your original photo, so you can see exactly what the [photorealistic redesign](/) kept and what it changed before you rely on it. This page explains how to read that comparison, using the site's own tool.",
   "ctas": [
@@ -82,11 +82,11 @@
         "description": "How to read a before and after pair from an AI home design render: the geometry, style and realism lines, and what a render cannot tell you.",
         "author": {
           "@type": "Organization",
-          "name": "Homedesignal Com"
+          "name": "HomeDesignal"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Homedesignal Com",
+          "name": "HomeDesignal",
           "url": "https://homedesignal.com/"
         },
         "mainEntityOfPage": "https://homedesignal.com/before-after/",

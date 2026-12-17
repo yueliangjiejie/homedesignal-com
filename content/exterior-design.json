@@ -83,7 +83,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Homedesignal Com exterior design",
+        "name": "HomeDesignal exterior design",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
         "offers": {

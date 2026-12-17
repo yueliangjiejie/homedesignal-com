@@ -1,8 +1,8 @@
 {
-  "title": "AI Home Design – Free, No Sign-Up, No Watermark | Homedesignal Com",
-  "description": "Redesign a room or a house exterior from one photo with free AI home design on your own device. No sign-up, no watermark, downloadable results. Paid cloud renders from $15/month.",
-  "h1": "Homedesignal.com: AI home design, free and without sign-up",
-  "heroText": "Homedesignal Com redesigns a photo of your room or house in a style you pick, and the free version runs on your own device: no account, no daily count, and the result downloads as an image with no watermark. Your photo stays on your device in the free version; walls, windows and layout stay intact in the result. Try it now with [AI room design](/redesign-room/) or the [AI home design generator](/ai-home-design-generator/).",
+  "title": "AI Home Design – Free, No Sign-Up, No Watermark | HomeDesignal",
+  "description": "Try four interior palettes on your photo with HomeDesignal. Adjust the light, compare before and after, and save a free PNG in your browser. No sign-up or watermark.",
+  "h1": "Your room, reimagined.",
+  "heroText": "Preview new colors and lighting on your room photo. Keep the layout you love.",
   "ctas": [
     {
       "label": "Redesign my room",
@@ -19,34 +19,34 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, and none of them asks you to sign up. The whole job happens on this site in one visit.",
+      "body": "Use the [room designer](/redesign-room/) or the [exterior designer](/exterior-design/). Both work in your browser.",
       "steps": [
         {
-          "title": "Bring one photo",
-          "body": "A normal phone photo of the room or house exterior is enough. Daylight and a straight angle give the cleanest result, and the original file never leaves your device in the free version."
+          "title": "Choose a photo",
+          "body": "Start with a daylight shot or try the sample. You can also drop a JPG, PNG or WebP onto the preview."
         },
         {
-          "title": "Pick a style and a region",
-          "body": "Choose from the home design styles on the site, then a region preset that matches the building traditions your photo shows. Each choice changes what the redesign keeps and what it replaces."
+          "title": "Find a palette",
+          "body": "Switch styles, pick a regional light preset and adjust the strength. Each change appears on your photo."
         },
         {
-          "title": "Get a side-by-side redesign",
-          "body": "The render shows your same room or house with the new style applied beside the original photo, so you can compare them directly, and downloads as an image file with no watermark."
+          "title": "Compare and save",
+          "body": "Drag the divider to check the difference. Download a styled PNG or save both versions side by side."
         }
       ]
     },
     {
       "id": "samples",
       "title": "Before and after samples",
-      "body": "The before-and-after gallery shows the kinds of changes the tool makes: same room, same walls, new finishes and decor. Real renders made with the tool are collected on the [before and after page](/before-after/); the photos here illustrate the styles.",
+      "body": "Explore [before and after examples](/before-after/) or open the [AI home design generator](/ai-home-design-generator/) to test your own photo.",
       "items": [
         {
-          "title": "Whole rooms, same bones",
-          "body": "Bedroom and living room redesigns keep the walls, windows and furniture positions, and change finishes, colours and decor."
+          "title": "Living spaces",
+          "body": "See how a cooler palette affects a sunny room without moving the furniture."
         },
         {
-          "title": "Exteriors and gardens",
-          "body": "House facade redesigns keep the structure and fixed features while the materials, paint and planting change."
+          "title": "House exteriors",
+          "body": "Compare muted and warmer tones on the same facade. The shape of the roof, windows and garden stays intact."
         }
       ],
       "image": {
@@ -59,7 +59,7 @@
     {
       "id": "styles",
       "title": "Home design styles you can apply",
-      "body": "The tool works from a fixed library of named styles rather than a text prompt, so results are predictable and repeatable.",
+      "body": "Start with Warm Minimal for sandy neutrals, Nordic Light for soft whites, Industrial Grey for stronger contrast or Botanic Green for earthy greens. [Explore the styles](/styles/).",
       "image": {
         "src": "/images/styles-scandi-room.png",
         "alt": "Scandinavian living room, one of the home design styles the tool applies to your photo",
@@ -70,15 +70,15 @@
     {
       "id": "limits",
       "title": "What the free version does and does not do",
-      "body": "The free version runs on your own device, which keeps it private and unmetered but also slower and lower-resolution than a server render. That trade-off is the whole honest story.",
+      "body": "The free preview changes color, contrast and lighting across the photo. It keeps existing objects and does not generate new furniture or remodel the structure.",
       "items": [
         {
-          "title": "Free: private, slower, on your device",
-          "body": "Your photo is never uploaded, there is no sign-in and no daily limit, and the render takes a while on older hardware."
+          "title": "Free on your device",
+          "body": "Download a PNG up to 880 pixels wide per view, with no watermark. Processing speed depends on your device."
         },
         {
-          "title": "Paid cloud renders: fast and high-resolution",
-          "body": "A stronger cloud model renders in about 20 seconds and returns a high-resolution file. The Pro plan is $15 a month for 75 cloud renders; see [pricing](/pricing/)."
+          "title": "Paid cloud rendering",
+          "body": "[Compare plans](/pricing/) for higher resolution and cloud rendering allowances."
         },
         {
           "title": "What no version promises",
@@ -102,25 +102,25 @@
     },
     {
       "question": "What changes when I pay?",
-      "answer": "Speed and resolution. The paid plans render on a stronger cloud model in about 20 seconds, return high-resolution images and add larger monthly allowances for people doing many photos, such as a whole house or a listing set. The free on-device version stays exactly as it is."
+      "answer": "Paid plans include cloud rendering credits. The free color preview and PNG download remain available without an account. [Compare plans](/pricing/)."
     },
     {
       "question": "Can I use the rendered images commercially, for example in a property listing?",
       "answer": "Renders are your images and download with no watermark. If you need volume for listings, the Studio plan is sized for that. For anything legally sensitive, such as advertising a property you do not own, get the owner's permission first; the render is a visualisation, not a survey of the building."
     },
     {
-      "question": "Who runs Homedesignal Com and how do I reach them?",
+      "question": "Who runs HomeDesignal and how do I reach them?",
       "answer": "An independent site run by its owner, with no company behind it and no affiliation with the tools named on its comparison pages. If a render looks wrong, a style is missing or billing needs a human, write through the [form on the contact page](/contact/) and say which photo and settings produced the problem."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Homedesignal Com",
+    "name": "HomeDesignal",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web browser",
     "url": "https://homedesignal.com/",
-    "description": "Free AI home design tool: redesign a room or house exterior from one photo on your own device, with no sign-up and no watermark.",
+    "description": "Try four interior palettes on your photo with HomeDesignal. Adjust the light, compare before and after, and save a free PNG in your browser. No sign-up or watermark.",
     "offers": [
       {
         "@type": "Offer",

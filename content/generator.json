@@ -1,5 +1,5 @@
 {
-  "title": "AI Home Design Generator – Free & No Sign-Up | Homedesignal Com",
+  "title": "AI Home Design Generator – Free & No Sign-Up | HomeDesignal",
   "description": "Free AI home design generator. Upload one photo, pick a style and a region preset, and get a redesigned image on your own device. No sign-up, no watermark.",
   "h1": "AI home design generator",
   "heroText": "Turn one photo of a room or a house into a redesigned version in your browser. The free path runs on your own device, so nothing is uploaded and there is no sign-up and no daily count. The result keeps the walls, windows and layout of your photo and downloads as an image file with no watermark.",
@@ -114,7 +114,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Homedesignal Com AI home design generator",
+    "name": "HomeDesignal AI home design generator",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web",
     "offers": {

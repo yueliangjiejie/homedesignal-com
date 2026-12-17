@@ -81,11 +81,12 @@ const SEAM = 8;
 export async function renderRedesign(opts: {
   image: HTMLImageElement;
   style: StyleDef;
+  strength?: number;
   /** Region preset: grades the result toward that region's light and sky. */
   region: RegionDef;
 }): Promise<RedesignResult> {
   const { image, style, region } = opts;
-  const amount = 0.25;
+  const amount = (opts.strength ?? 25) / 100;
   const contrast = style.contrast * region.contrast;
   const warmR = (style.warmth * 20 + region.warmth * 14) * amount * 2;
   const warmB = -warmR;
@@ -156,9 +157,9 @@ export async function renderRedesign(opts: {
     // Exteriors: a blue, bright upper region reads as sky — clean it toward
     // the region preset's own sky tone instead of grading over the facade.
     if (isExterior && row < ph * 0.45 && b > r + 14 && gray > 110) {
-      r += (skyR - r) * amount * 1.8;
-      g += (skyG - g) * amount * 1.8;
-      b += (skyB - b) * amount * 1.8;
+      r += (skyR - r) * Math.min(1, amount * 1.8);
+      g += (skyG - g) * Math.min(1, amount * 1.8);
+      b += (skyB - b) * Math.min(1, amount * 1.8);
     }
 
     px[i] = r < 0 ? 0 : r > 255 ? 255 : r;

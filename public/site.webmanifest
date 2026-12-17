@@ -1,16 +1,18 @@
 {
-  "name": "Homedesignal Com",
-  "short_name": "Homedesignal Com",
+  "name": "HomeDesignal",
+  "short_name": "HomeDesignal",
   "description": "Redesign your room, house exterior or garden from a photo with AI. Free renders in your browser, no sign-up, no watermark.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ece9e1",
-  "theme_color": "#ece9e1",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/favicon.svg?v=studio1",
       "type": "image/svg+xml",
       "sizes": "any"
-    }
+    },
+    { "src": "/favicon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/favicon-512.png", "type": "image/png", "sizes": "512x512" }
   ]
 }

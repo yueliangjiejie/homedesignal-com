@@ -1,8 +1,8 @@
 {
-  "title": "Your Account – Homedesignal Com",
-  "description": "What your Homedesignal Com account shows: your plan, this month's cloud renders, and every result you saved. Sign-in comes with a plan, not before your first design.",
+  "title": "Your Account – HomeDesignal",
+  "description": "What your HomeDesignal account shows: your plan, this month's cloud renders, and every result you saved. Sign-in comes with a plan, not before your first design.",
   "h1": "Your Account",
-  "heroText": "Homedesignal Com works without an account: the free redesign runs on your own device, and your photo is never uploaded. An account exists for one reason, to hold what a paid plan gives you. Sign in here to see your plan, the cloud renders left in this month's allowance, and every before and after you have saved.",
+  "heroText": "HomeDesignal works without an account: the free redesign runs on your own device, and your photo is never uploaded. An account exists for one reason, to hold what a paid plan gives you. Sign in here to see your plan, the cloud renders left in this month's allowance, and every before and after you have saved.",
   "ctas": [
     {
       "label": "Redesign a room without signing in",
@@ -60,6 +60,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Your Account",
-    "description": "What a Homedesignal Com account shows: plan, monthly cloud allowance, and saved results."
+    "description": "What a HomeDesignal account shows: plan, monthly cloud allowance, and saved results."
   }
 }

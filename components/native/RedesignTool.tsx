@@ -1,377 +1,216 @@
 "use client";
 
-// The redesign tool: one white workbench card on the warm plaster ground.
-// The photo well sits first, the two settings (style and region preset) on
-// one row, the primary action under them, and the before/after reveal —
-// with its draggable paint-chip edge — below. Everything runs on the
-// visitor's own device (lib/redesign-engine.ts): the photo never leaves the
-// browser. The data-tool contract (inputs, output, state) is what QA drives.
-
-import { useCallback, useEffect, useRef, useState } from "react";
-
-import { Field, Fields, PrimaryAction } from "@/components/Layout";
+import { useEffect, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
 import { entryOffer } from "@/lib/entry-offer";
-import {
-  exteriorStyles,
-  interiorStyles,
-  regions,
-  renderRedesign,
-  type RedesignResult,
-  type RegionDef,
-  type StyleDef,
-} from "@/lib/redesign-engine";
+import { exteriorStyles, interiorStyles, regions, renderRedesign, type RedesignResult } from "@/lib/redesign-engine";
 import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 export type RedesignToolProps = {
-  /** "exterior" locks the tool to facades and its own style list. */
   toolId: "interior" | "exterior";
-  /** The page's language pack (uiStringsFor), passed in — a client tool never imports site config. */
   strings: UiStrings;
-  /** Accepted for call-site compatibility; the offer comes from the pricing contract (lib/entry-offer.ts). */
   offer?: null;
-  /** The section's anchor; a page's closing action links back to it. */
   toolAnchorId?: string;
+  home?: boolean;
 };
 
 const MAX_FILE_BYTES = 30 * 1024 * 1024;
 const TOOL_ID = { interior: "interior-room-redesign", exterior: "exterior-redesign" } as const;
 
-function decodeImage(url: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("decode-failed"));
-    image.src = url;
-  });
+function release(result: RedesignResult) {
+  URL.revokeObjectURL(result.href);
+  URL.revokeObjectURL(result.previewHref);
 }
 
-export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool" }: RedesignToolProps) {
-  const locked = toolId === "exterior";
-  const toolName = TOOL_ID[toolId];
-
-  const [styleId, setStyleId] = useState(locked ? exteriorStyles[0].id : interiorStyles[0].id);
-  const [regionId, setRegionId] = useState(locked ? "north-america" : "europe");
-  const [file, setFile] = useState<File | null>(null);
-  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
-  const [phase, setPhase] = useState<"empty" | "ready" | "working" | "success" | "error">("empty");
+export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }: RedesignToolProps) {
+  const exterior = toolId === "exterior";
+  const tool = TOOL_ID[toolId];
+  const styles = exterior ? exteriorStyles : interiorStyles;
+  const sample = exterior ? "/images/exterior-house.png" : "/brand/lounge.webp";
+  const [style, setStyle] = useState(styles[0]);
+  const [region, setRegion] = useState(regions[exterior ? 1 : 0]);
+  const [strength, setStrength] = useState(55);
+  const [photo, setPhoto] = useState<string | null>(null);
   const [result, setResult] = useState<RedesignResult | null>(null);
-  const [errorKey, setErrorKey] = useState<"decode" | "tooLarge" | null>(null);
-  const [prompted, setPrompted] = useState(false);
-  const [seam, setSeam] = useState(50);
+  const [error, setError] = useState("");
+  const [seam, setSeam] = useState(42);
   const [dragOver, setDragOver] = useState(false);
-  const runsRef = useRef(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const resultRef = useRef<HTMLDivElement>(null);
-  const compareRef = useRef<HTMLDivElement>(null);
-
-  const busy = phase === "working";
-  const styles: readonly StyleDef[] = locked ? exteriorStyles : interiorStyles;
-  const style = styles.find((candidate) => candidate.id === styleId) ?? styles[0];
-  const region: RegionDef = regions.find((candidate) => candidate.id === regionId) ?? regions[0];
-
-  // Any changed input makes the shown comparison stale: clear it so the
-  // visitor always reads a comparison of the settings above it.
-  const stale = useCallback(() => {
-    setResult(null);
-    setErrorKey(null);
-    setPhase(file ? "ready" : "empty");
-  }, [file]);
-
-  const onStyle = (id: string) => {
-    setStyleId(id);
-    stale();
-  };
-
-  const onRegion = (id: string) => {
-    setRegionId(id);
-    stale();
-  };
-
-  const onFiles = (files: FileList | null) => {
-    const picked = files && files[0];
-    if (!picked) return;
-    if (picked.size > MAX_FILE_BYTES) {
-      setErrorKey("tooLarge");
-      setResult(null);
-      setPhase("error");
-      return;
-    }
-    if (!/^image\//.test(picked.type)) {
-      setErrorKey("decode");
-      setResult(null);
-      setPhase("error");
-      return;
-    }
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
-    setFile(picked);
-    setPhotoUrl(URL.createObjectURL(picked));
-    setResult(null);
-    setErrorKey(null);
-    setPrompted(false);
-    setSeam(50);
-    setPhase("ready");
-  };
-
-  const run = async () => {
-    if (busy) return;
-    if (!file || !photoUrl) {
-      setPrompted(true);
-      inputRef.current?.focus();
-      return;
-    }
-    setPrompted(false);
-    setPhase("working");
-    const retry = runsRef.current > 0;
-    runsRef.current += 1;
-    track("task_start", { tool: toolName, retry });
-    try {
-      const image = await decodeImage(photoUrl);
-      const next = await renderRedesign({ image, style, region });
-      setResult(next);
-      setPhase("success");
-      track("task_complete", { tool: toolName });
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      requestAnimationFrame(() => {
-        resultRef.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "";
-      const key: "decode" | "tooLarge" = message.includes("large") ? "tooLarge" : "decode";
-      setErrorKey(key);
-      setPhase("error");
-      track("task_error", { tool: toolName, reason: key });
-    }
-  };
-
-  const startOver = () => {
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
-    setFile(null);
-    setPhotoUrl(null);
-    setResult(null);
-    setErrorKey(null);
-    setPrompted(false);
-    setSeam(50);
-    setPhase("empty");
-    if (inputRef.current) inputRef.current.value = "";
-  };
+  const input = useRef<HTMLInputElement>(null);
+  const studio = useRef<HTMLElement>(null);
+  const firstRender = useRef(false);
+  const editing = !!photo;
 
   useEffect(() => () => {
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
-  }, [photoUrl]);
+    if (photo?.startsWith("blob:")) URL.revokeObjectURL(photo);
+  }, [photo]);
 
-  const moveSeam = (clientX: number) => {
-    const box = compareRef.current?.getBoundingClientRect();
-    if (!box || box.width === 0) return;
-    const pct = ((clientX - box.left) / box.width) * 100;
-    setSeam(Math.min(94, Math.max(6, pct)));
-  };
+  // The landing example uses the same engine as an uploaded photo. Passive
+  // previews and slider adjustments must not count as completed user tasks.
+  useEffect(() => {
+    let cancelled = false;
+    let output: RedesignResult | undefined;
+    setResult(null);
+    const timer = setTimeout(async () => {
+      try {
+        const image = new Image();
+        image.src = photo ?? sample;
+        await image.decode();
+        if (cancelled) return;
+        output = await renderRedesign({ image, style, region, strength });
+        if (cancelled) return release(output);
+        setResult(output);
+        if (firstRender.current) track("task_complete", { tool });
+      } catch {
+        if (cancelled) return;
+        setError(photo && photo !== sample ? t.errorDecode : "The example could not load. Choose a photo to try again.");
+        if (firstRender.current) track("task_error", { tool, reason: "decode" });
+      }
+      firstRender.current = false;
+    }, 80);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      if (output) release(output);
+    };
+  }, [photo, sample, style, region, strength, tool, t.errorDecode]);
 
-  const seamValue = Math.round(seam);
-  const missingHint = locked ? t.photoMissingExterior : t.photoMissing;
+  function begin(url: string) {
+    setError("");
+    setSeam(42);
+    setPhoto(url);
+    firstRender.current = true;
+    track("task_start", { tool, retry: editing });
+  }
 
+  function pick(file?: File) {
+    if (!file) return;
+    if (file.size > MAX_FILE_BYTES) return setError(t.errorTooLarge);
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return setError(t.errorDecode);
+    begin(URL.createObjectURL(file));
+  }
+
+  function reset() {
+    firstRender.current = false;
+    setPhoto(null);
+    setStyle(styles[0]);
+    setRegion(regions[exterior ? 1 : 0]);
+    setStrength(55);
+    setSeam(42);
+    setError("");
+  }
+
+  function chooseStyle(next: typeof style) {
+    setStyle(next);
+    if (window.innerWidth < 850) studio.current?.querySelector(".compare")?.scrollIntoView({ block: "center" });
+  }
+
+  const state = error ? "error" : !editing ? "empty" : result ? "success" : "working";
   return (
-    <section
-      id={toolAnchorId}
-      className="tool"
-      data-tool=""
-      data-capability={toolName}
-      data-operation="tool-spec"
-      data-state={phase}
-    >
-      <div className="bench">
-        <div className="bench-controls">
-        <div
-          className={dragOver ? "well is-over" : "well"}
-          data-over={dragOver ? "" : undefined}
-          onDragOver={(event) => {
-            event.preventDefault();
-            setDragOver(true);
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={(event) => {
-            event.preventDefault();
-            setDragOver(false);
-            onFiles(event.dataTransfer.files);
-          }}
-        >
-          <input
-            ref={inputRef}
-            id="redesign-photo"
-            className="ss-file-input"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            data-tool-input="photo"
-            onChange={(event) => onFiles(event.target.files)}
-          />
-          {photoUrl ? (
-            <div className="well-file">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="well-thumb" src={photoUrl} alt="" />
-              <p className="well-name">{file?.name}</p>
-            </div>
+    <section ref={studio} id={toolAnchorId} className="studio" data-tool="" data-capability={tool}
+      data-operation="tool-spec" data-state={state} data-editing={editing}
+      onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+      onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragOver(false); }}
+      onDrop={(e) => { e.preventDefault(); setDragOver(false); pick(e.dataTransfer.files[0]); }}>
+      {dragOver && <div className="studio-drop">Drop your photo here</div>}
+      <div className="studio-workspace">
+        <div className="studio-copy">
+          <input hidden ref={input} id="redesign-photo" type="file" accept="image/jpeg,image/png,image/webp"
+            aria-label="Choose a photo" data-tool-input="photo"
+            onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
+          {!editing ? (
+            <>
+              <p className="studio-kicker">Free AI home design</p>
+              {home ? <h1>Your room, <em>reimagined.</em></h1> :
+                <h2>{exterior ? "A fresh look for your facade." : "Try a new palette."}</h2>}
+              <p className="studio-intro">Preview new colors and lighting on your {exterior ? "house" : "room"} photo. Keep the layout you love.</p>
+            </>
           ) : (
-            <div className="well-empty">
-              <svg className="well-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 15V4" />
-                <path d="m7 9 5-5 5 5" />
-                <rect x="4" y="18" width="16" height="3.5" rx="1" />
-              </svg>
-              <p className="well-drop">{t.dropHere}</p>
-            </div>
-          )}
-          <label className="well-choose" htmlFor="redesign-photo">
-            {photoUrl ? t.choosePhotoAgain : t.choosePhoto}
-          </label>
-          <p className="well-hint">{t.photoHint}</p>
-        </div>
-        </div>
-
-        <Fields className="bench-fields">
-          <Field
-            label={t.styleLabel}
-            htmlFor="redesign-style"
-            value={
-              <span className="chips" aria-hidden="true">
-                {style.palette.map((hex) => (
-                  <span key={hex} className="chip" style={{ background: hex }} />
-                ))}
-              </span>
-            }
-          >
-            <select
-              id="redesign-style"
-              className="control-select"
-              data-tool-input="style"
-              value={style.id}
-              onChange={(event) => onStyle(event.target.value)}
-            >
-              {styles.map((candidate) => (
-                <option key={candidate.id} value={candidate.id}>
-                  {candidate.label}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label={t.regionLabel} htmlFor="redesign-region">
-            <select
-              id="redesign-region"
-              className="control-select"
-              data-tool-input="region"
-              value={region.id}
-              onChange={(event) => onRegion(event.target.value)}
-            >
-              {regions.map((candidate) => (
-                <option key={candidate.id} value={candidate.id}>
-                  {candidate.label}
-                </option>
-              ))}
-            </select>
-            <span className="field-hint">{t.regionHint}</span>
-          </Field>
-        </Fields>
-
-        <div className="bench-actions">
-        <PrimaryAction
-          className="bench-run"
-          data-tool-action="primary"
-          aria-disabled={busy || !file ? true : undefined}
-          hint={busy || file ? undefined : missingHint}
-          onClick={run}
-        >
-          {busy ? t.working : file ? t.start : t.startWaiting}
-        </PrimaryAction>
-
-        {prompted && !file ? (
-          <p className="tool-note" role="status" data-tool-output="">
-            {missingHint}
-          </p>
-        ) : null}
-        {errorKey && !busy ? (
-          <p className="tool-note is-error" role="alert" data-tool-output="">
-            {errorKey === "tooLarge" ? t.errorTooLarge : t.errorDecode}
-          </p>
-        ) : null}
-        </div>
-
-        <div className="bench-stage">
-        {busy ? (
-          <div className="stage-working" role="status">
-            <p className="stage-line">{t.workingThumb}</p>
-            <div className="stage-progress" role="progressbar" aria-label={t.workingThumb} />
-          </div>
-        ) : null}
-
-        {result && photoUrl ? (
-          <div className="stage-result" ref={resultRef}>
-            <p className="stage-title">{locked ? t.resultTitleExterior : t.resultTitle}</p>
-            <div
-              ref={compareRef}
-              className="compare"
-              onPointerDown={(event) => {
-                event.currentTarget.setPointerCapture(event.pointerId);
-                moveSeam(event.clientX);
-              }}
-              onPointerMove={(event) => {
-                if (event.buttons & 1) moveSeam(event.clientX);
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="compare-img" src={photoUrl} alt={t.compareBefore} draggable={false} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="compare-img compare-after"
-                src={result.previewHref}
-                alt={t.compareAfter}
-                style={{ clipPath: `inset(0 0 0 ${seam}%)` }}
-                draggable={false}
-              />
-              <div className="compare-edge" style={{ left: `${seam}%` }} aria-hidden="true">
-                <span className="compare-grip" />
+            <>
+              <p className="studio-kicker">{photo === sample ? "Sample photo" : "Your photo"}</p>
+              {home ? <h1 className="studio-title">Fine-tune your look</h1> : <h2>Fine-tune your look</h2>}
+              <div className="studio-fields">
+                <label>Style
+                  <select id="redesign-style" data-tool-input="style" value={style.id}
+                    onChange={(e) => setStyle(styles[e.target.selectedIndex])}>
+                    {styles.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+                  </select>
+                </label>
+                <label>Region preset
+                  <select id="redesign-region" data-tool-input="region" value={region.id}
+                    onChange={(e) => setRegion(regions[e.target.selectedIndex])}>
+                    {regions.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
+                  </select>
+                </label>
+                <label className="studio-strength">Style strength <output>{strength}%</output>
+                  <input type="range" min="5" max="100" step="5" value={strength} data-tool-input="strength"
+                    onChange={(e) => setStrength(Number(e.target.value))} />
+                </label>
               </div>
-              <span className="compare-tag compare-tag-before">{t.compareBefore}</span>
-              <span className="compare-tag compare-tag-after">{t.compareAfter}</span>
-            </div>
-            <Field
-              label={t.compareHandle}
-              htmlFor="redesign-seam"
-              value={`${seamValue}% ${t.compareAfter}`}
-            >
-              <input
-                id="redesign-seam"
-                className="control-range"
-                type="range"
-                min={6}
-                max={94}
-                value={seamValue}
-                aria-valuetext={`${seamValue}% ${t.compareBefore}, ${100 - seamValue}% ${t.compareAfter}`}
-                onChange={(event) => setSeam(Number(event.target.value))}
-              />
-            </Field>
-            <p className="stage-status" data-tool-output="">
-              {result.styleLabel}, {result.regionLabel} — {t.stageDone}
-            </p>
-            <div className="stage-actions">
-              <a className="stage-download" href={result.href} download={result.downloadName}>
-                {t.downloadCompare}
-              </a>
-              <button type="button" className="ss-secondary" onClick={startOver}>
-                {t.startOver}
-              </button>
-            </div>
-            <OfferCard
-              moment="result"
-              offer={entryOffer}
-              title={t.offerTitle}
-              bullets={[t.offerBulletStarter, t.offerBulletPro]}
-              workaround={t.offerWorkaround}
-            />
+              <div aria-live="polite" className="studio-actions">
+                {result ? <>
+                  <a className="studio-primary" href={result.previewHref} download={result.downloadName}>Download PNG</a>
+                  <a className="studio-link" href={result.href} download={"comparison-" + result.downloadName}>Save comparison</a>
+                </> : !error && <span>{t.working}</span>}
+              </div>
+            </>
+          )}
+          <div className="studio-actions">
+            <button type="button" className={editing ? "studio-link" : "studio-primary"} data-tool-action="primary"
+              onClick={() => input.current?.click()}>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+              </svg>
+              {editing ? "Change photo" : "Upload a photo"}
+            </button>
+            <button type="button" className="studio-link" onClick={editing ? reset : () => begin(sample)}>
+              {editing ? t.startOver : <>Try a sample <span aria-hidden="true">→</span></>}
+            </button>
           </div>
-        ) : null}
+          {error && <p className="studio-error" role="alert" data-tool-output="">{error}</p>}
+          {!editing && <p className="studio-trust">Free · No sign-up · No watermark</p>}
+          <p className="studio-privacy">
+            <svg width="15" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <rect x="2.5" y="7" width="11" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/>
+            </svg>
+            Your photo stays on this device.
+          </p>
+        </div>
+        <div className="studio-preview" data-tool-output={editing && result ? "" : undefined}>
+          <div className="compare">
+            <img className="compare-img" src={photo ?? sample} alt={exterior ? "Original house" : "Original room"} fetchPriority="high" />
+            {result && <>
+              <img className="compare-img compare-after" src={result.previewHref} alt={result.styleLabel + " preview"}
+                style={{ clipPath: "inset(0 0 0 " + seam + "%)" }} />
+              <div className="compare-edge" style={{ left: seam + "%" }} aria-hidden="true"><span className="compare-grip" /></div>
+              {seam > 15 && <span className="compare-tag compare-tag-before">Before</span>}
+              {seam < 85 && <span className="compare-tag compare-tag-after">After</span>}
+              <input id="redesign-seam" className="studio-seam" type="range" min={0} max={100}
+                value={seam} aria-label={t.compareHandle} aria-valuetext={seam + "% original, " + (100 - seam) + "% styled"}
+                onChange={(e) => setSeam(Number(e.target.value))} />
+            </>}
+          </div>
+          <div className="studio-caption"><span>{editing ? "Free preview" : "Sample room"} · {style.label}</span>
+            <span>Drag to compare</span></div>
         </div>
       </div>
-      <p className="tool-privacy">{t.privacyLine}</p>
+      <div className="studio-heading">
+        <h2>Choose your style</h2>
+        <a href={exterior ? "/before-after/" : "/styles/"}>{exterior ? "See examples" : "Style guide"} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="studio-styles">
+        {styles.map((s, i) => (
+          <button key={s.id} type="button" onClick={() => chooseStyle(s)} aria-pressed={s === style}>
+            {!exterior && <span className="studio-swatch" style={{ backgroundPosition: (i % 2 ? "100%" : "0%") + " " + (i > 1 ? "100%" : "0%") }} />}
+            <span className="studio-name">{s.label}
+              <span className="studio-palette">{s.palette.map(hex => <i key={hex} style={{ backgroundColor: hex }} />)}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <p className="studio-note">Free previews adjust color and light. Furniture and architecture stay in place. <a href="/pricing/">Compare paid cloud renders</a></p>
+      {editing && result && <OfferCard moment="result" offer={entryOffer} title={t.offerTitle}
+        bullets={[t.offerBulletStarter, t.offerBulletPro]} workaround={t.offerWorkaround} />}
     </section>
   );
 }

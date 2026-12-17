@@ -1,6 +1,6 @@
 {
-  "title": "Terms of Service | Homedesignal Com",
-  "description": "The terms of using Homedesignal Com: the free device tool, paid cloud-render plans, acceptable use, and cancellation.",
+  "title": "Terms of Service | HomeDesignal",
+  "description": "The terms of using HomeDesignal: the free device tool, paid cloud-render plans, acceptable use, and cancellation.",
   "h1": "Terms of service",
   "heroText": "The short terms for using this site's tools and buying its plans.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "service",
       "title": "What the service is",
-      "body": "Homedesignal Com renders redesigned images of interior rooms, house exteriors and gardens from photos you supply. Free renders run on your device; cloud renders on paid plans run on the site's server. Results are visual suggestions, not construction documents or professional advice."
+      "body": "HomeDesignal renders redesigned images of interior rooms, house exteriors and gardens from photos you supply. Free renders run on your device; cloud renders on paid plans run on the site's server. Results are visual suggestions, not construction documents or professional advice."
     },
     {
       "id": "acceptable-use",
@@ -29,7 +29,7 @@
     {
       "id": "liability",
       "title": "Liability",
-      "body": "The service is provided as is. Homedesignal Com is not liable for decisions made on the basis of a rendered image, or for indirect damages."
+      "body": "The service is provided as is. HomeDesignal is not liable for decisions made on the basis of a rendered image, or for indirect damages."
     },
     {
       "id": "law",
@@ -41,6 +41,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of service",
-    "description": "The terms for using Homedesignal Com."
+    "description": "The terms for using HomeDesignal."
   }
 }

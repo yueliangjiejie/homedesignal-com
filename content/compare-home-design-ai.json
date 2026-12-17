@@ -1,8 +1,8 @@
 {
-  "title": "Free Tools Compared | Homedesignal Com",
-  "description": "Homedesignal Com vs Home Design AI compared: free device renders with no sign-up against a per-photo real estate editing service. The differences that decide it.",
-  "h1": "Homedesignal Com vs Home Design AI",
-  "heroText": "The two tools share a job, restyling home photos with AI, and serve different people. Home Design AI sells per-photo editing for real estate listings; [Homedesignal Com](/) renders a redesign of your own room or house free on your device, with no sign-up and no watermark. This page lays out the differences that decide between them.",
+  "title": "Free Tools Compared | HomeDesignal",
+  "description": "HomeDesignal vs Home Design AI compared: free device renders with no sign-up against a per-photo real estate editing service. The differences that decide it.",
+  "h1": "HomeDesignal vs Home Design AI",
+  "heroText": "The two tools share a job, restyling home photos with AI, and serve different people. Home Design AI sells per-photo editing for real estate listings; [HomeDesignal](/) renders a redesign of your own room or house free on your device, with no sign-up and no watermark. This page lays out the differences that decide between them.",
   "ctas": [
     {
       "label": "Try the free render",
@@ -14,12 +14,12 @@
     {
       "id": "comparison",
       "title": "Side by side",
-      "body": "Each row names the difference and which tool it favours. Homedesignal Com's facts come from this site's own pages; Home Design AI's from its homepage, read 16 December 2026.",
+      "body": "Each row names the difference and which tool it favours. HomeDesignal's facts come from this site's own pages; Home Design AI's from its homepage, read 16 December 2026.",
       "table": {
-        "caption": "Homedesignal Com vs Home Design AI",
+        "caption": "HomeDesignal vs Home Design AI",
         "columns": [
           "Difference",
-          "Homedesignal Com",
+          "HomeDesignal",
           "Home Design AI"
         ],
         "rows": [
@@ -113,7 +113,7 @@
     },
     {
       "id": "when-homedesignal",
-      "title": "Choose Homedesignal Com when",
+      "title": "Choose HomeDesignal when",
       "body": "You are redesigning a space you live in and want to try styles without paying per attempt. The device render is free, with no sign-up and no count, your photo stays on your machine, and the result keeps your room's real walls and layout. When you need the same render faster or in higher resolution, the paid cloud render covers that for a flat monthly price rather than per photo; details on [pricing](/pricing/). If RoomGPT is the other candidate, the [RoomGPT comparison](/compare/roomgpt/) covers it."
     },
     {
@@ -124,12 +124,12 @@
   ],
   "faq": [
     {
-      "question": "Is Homedesignal Com really free where Home Design AI charges?",
+      "question": "Is HomeDesignal really free where Home Design AI charges?",
       "answer": "For device renders, yes: free device renders in your browser with no sign-up and no count. Home Design AI is a paid editing service from $0.24 per photo, with a free entry point to start editing. If you want this site's faster cloud renders, those are the paid plans."
     },
     {
       "question": "Does either tool keep my room's layout?",
-      "answer": "Homedesignal Com's redesign keeps the walls, windows and layout of the room in your photo by design. Home Design AI's renovation services restyle specific elements; its virtual staging replaces the furnishing of a room entirely, which suits empty listings rather than lived-in rooms."
+      "answer": "HomeDesignal's redesign keeps the walls, windows and layout of the room in your photo by design. Home Design AI's renovation services restyle specific elements; its virtual staging replaces the furnishing of a room entirely, which suits empty listings rather than lived-in rooms."
     },
     {
       "question": "Which tool is faster?",
@@ -137,7 +137,7 @@
     },
     {
       "question": "Which should a homeowner use for their own house?",
-      "answer": "Homedesignal Com, in most cases: it is built for redesigning your own space, free and without sign-up, and the result keeps your real layout. Home Design AI's strengths, staging, item removal and listing output, answer a seller's needs, not a homeowner's."
+      "answer": "HomeDesignal, in most cases: it is built for redesigning your own space, free and without sign-up, and the result keeps your real layout. Home Design AI's strengths, staging, item removal and listing output, answer a seller's needs, not a homeowner's."
     }
   ],
   "schema": {
@@ -145,15 +145,15 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Homedesignal Com vs Home Design AI",
-        "description": "A row-by-row comparison of Homedesignal Com's free device redesigns and Home Design AI's per-photo real estate editing service.",
+        "headline": "HomeDesignal vs Home Design AI",
+        "description": "A row-by-row comparison of HomeDesignal's free device redesigns and Home Design AI's per-photo real estate editing service.",
         "author": {
           "@type": "Organization",
-          "name": "Homedesignal Com"
+          "name": "HomeDesignal"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Homedesignal Com",
+          "name": "HomeDesignal",
           "url": "https://homedesignal.com/"
         },
         "mainEntityOfPage": "https://homedesignal.com/compare/home-design-ai/",

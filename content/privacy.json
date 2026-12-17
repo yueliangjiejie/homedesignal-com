@@ -1,6 +1,6 @@
 {
-  "title": "Privacy Policy | Homedesignal Com",
-  "description": "What Homedesignal Com stores: free renders never leave your device; paid cloud renders send your photo to the site's server. How to request deletion.",
+  "title": "Privacy Policy | HomeDesignal",
+  "description": "What HomeDesignal stores: free renders never leave your device; paid cloud renders send your photo to the site's server. How to request deletion.",
   "h1": "Privacy policy",
   "heroText": "How this site handles your photos and account data, in plain terms.",
   "ctas": [
@@ -41,6 +41,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy policy",
-    "description": "What Homedesignal Com stores and how to request deletion."
+    "description": "What HomeDesignal stores and how to request deletion."
   }
 }

@@ -30,7 +30,7 @@ export type ComparisonTool = {
 export const comparisonTools: ComparisonTool[] = [
   {
     id: "homedesignal",
-    name: "Homedesignal Com",
+    name: "HomeDesignal",
     href: "/redesign-room/",
     facts: {
       free: {

@@ -1,8 +1,8 @@
 {
   "title": "Homedesignal vs RoomGPT – Free Room Redesign Compared",
-  "description": "Homedesignal Com redesigns your room free in your browser with no sign-up and no watermark. See how that differs from RoomGPT before you pick one.",
+  "description": "HomeDesignal redesigns your room free in your browser with no sign-up and no watermark. See how that differs from RoomGPT before you pick one.",
   "h1": "Homedesignal vs RoomGPT: which room redesign tool to use",
-  "heroText": "Both tools turn one photo of your room into a redesigned version in a style you pick. The difference is what happens before the first result: RoomGPT.io is a paid SaaS product where your photo is sent to their server, while Homedesignal Com runs its free redesign on your own device, with no sign-up and no watermark. This page compares the two so you can pick in a minute.",
+  "heroText": "Both tools turn one photo of your room into a redesigned version in a style you pick. The difference is what happens before the first result: RoomGPT.io is a paid SaaS product where your photo is sent to their server, while HomeDesignal runs its free redesign on your own device, with no sign-up and no watermark. This page compares the two so you can pick in a minute.",
   "ctas": [
     {
       "label": "Redesign my room free",
@@ -21,10 +21,10 @@
       "title": "The differences at a glance",
       "body": "Every row below was checked on 16 December 2026 against RoomGPT's own pages. Rows that RoomGPT does not state publicly are marked as such rather than guessed.",
       "table": {
-        "caption": "Homedesignal Com compared with RoomGPT.io, checked 16 December 2026",
+        "caption": "HomeDesignal compared with RoomGPT.io, checked 16 December 2026",
         "columns": [
           "What you care about",
-          "Homedesignal Com",
+          "HomeDesignal",
           "RoomGPT.io"
         ],
         "rows": [
@@ -110,8 +110,8 @@
     },
     {
       "id": "where-homedesignal-wins",
-      "title": "Where Homedesignal Com is stronger",
-      "body": "For most visitors who want to see their room in a new style today, three things decide it: cost, privacy and watermark-free downloads. Homedesignal Com wins all three on the free path, because the ai room design render happens on your own device. Nothing is uploaded, no account is created, and the file you download carries no watermark.",
+      "title": "Where HomeDesignal is stronger",
+      "body": "For most visitors who want to see their room in a new style today, three things decide it: cost, privacy and watermark-free downloads. HomeDesignal wins all three on the free path, because the ai room design render happens on your own device. Nothing is uploaded, no account is created, and the file you download carries no watermark.",
       "items": [
         {
           "title": "Free without sign-up",
@@ -126,7 +126,7 @@
     {
       "id": "how-to-choose",
       "title": "How to choose in ten seconds",
-      "body": "Want to try a room redesign right now, free, without handing over your photo or an email? Use Homedesignal Com. Want a tool with a large user base behind a paid product and do not mind signing in? [RoomGPT.io](https://roomgpt.io) does that job. For a paid high-resolution render here, Pro is $15 a month for 75 cloud renders; the pricing page lists every plan.",
+      "body": "Want to try a room redesign right now, free, without handing over your photo or an email? Use HomeDesignal. Want a tool with a large user base behind a paid product and do not mind signing in? [RoomGPT.io](https://roomgpt.io) does that job. For a paid high-resolution render here, Pro is $15 a month for 75 cloud renders; the pricing page lists every plan.",
       "items": [
         {
           "title": "Try before you compare further",
@@ -137,20 +137,20 @@
   ],
   "faq": [
     {
-      "question": "Is Homedesignal Com really free while RoomGPT is paid?",
-      "answer": "The redesign on Homedesignal Com runs on your own device, so it is free with no sign-up and no daily count. RoomGPT.io describes itself as a paid SaaS product, and its free open-source version is only the earlier code, not the hosted service. Homedesignal Com's cloud renders, which use a stronger model on a server, are the paid part, from $15 a month."
+      "question": "Is HomeDesignal really free while RoomGPT is paid?",
+      "answer": "The redesign on HomeDesignal runs on your own device, so it is free with no sign-up and no daily count. RoomGPT.io describes itself as a paid SaaS product, and its free open-source version is only the earlier code, not the hosted service. HomeDesignal's cloud renders, which use a stronger model on a server, are the paid part, from $15 a month."
     },
     {
       "question": "Does RoomGPT upload my photo?",
-      "answer": "Yes. RoomGPT's own documentation says every photo you submit is sent through a machine-learning model hosted on its server, which returns the redesigned room. Homedesignal Com's free redesign keeps your photo on your device; only a paid cloud render sends it anywhere."
+      "answer": "Yes. RoomGPT's own documentation says every photo you submit is sent through a machine-learning model hosted on its server, which returns the redesigned room. HomeDesignal's free redesign keeps your photo on your device; only a paid cloud render sends it anywhere."
     },
     {
       "question": "Which tool should I use for a house exterior?",
-      "answer": "Homedesignal Com covers exteriors: a photo of a facade or garden can be redesigned in a chosen style with the structure kept intact, free on your device. RoomGPT's site presents rooms only, so for exterior home design free of charge this is the direct fit."
+      "answer": "HomeDesignal covers exteriors: a photo of a facade or garden can be redesigned in a chosen style with the structure kept intact, free on your device. RoomGPT's site presents rooms only, so for exterior home design free of charge this is the direct fit."
     },
     {
       "question": "Does either tool put a watermark on the result?",
-      "answer": "Homedesignal Com never does: free and paid downloads are clean image files. RoomGPT's site does not state its watermark policy publicly, so we mark that row unconfirmed rather than guess."
+      "answer": "HomeDesignal never does: free and paid downloads are clean image files. RoomGPT's site does not state its watermark policy publicly, so we mark that row unconfirmed rather than guess."
     },
     {
       "question": "Can I see results before uploading my own photo?",
@@ -165,12 +165,12 @@
         "headline": "Homedesignal vs RoomGPT: which room redesign tool to use",
         "author": {
           "@type": "Organization",
-          "name": "Homedesignal Com",
+          "name": "HomeDesignal",
           "url": "https://homedesignal.com/"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Homedesignal Com",
+          "name": "HomeDesignal",
           "url": "https://homedesignal.com/"
         },
         "url": "https://homedesignal.com/compare/roomgpt/",
@@ -181,10 +181,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Homedesignal Com really free while RoomGPT is paid?",
+            "name": "Is HomeDesignal really free while RoomGPT is paid?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The redesign on Homedesignal Com runs on your own device, so it is free with no sign-up and no daily count. RoomGPT.io describes itself as a paid SaaS product, and its free open-source version is only the earlier code, not the hosted service."
+              "text": "The redesign on HomeDesignal runs on your own device, so it is free with no sign-up and no daily count. RoomGPT.io describes itself as a paid SaaS product, and its free open-source version is only the earlier code, not the hosted service."
             }
           },
           {
@@ -192,7 +192,7 @@
             "name": "Does RoomGPT upload my photo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RoomGPT's own documentation says every photo you submit is sent through a machine-learning model hosted on its server. Homedesignal Com's free redesign keeps your photo on your device."
+              "text": "RoomGPT's own documentation says every photo you submit is sent through a machine-learning model hosted on its server. HomeDesignal's free redesign keeps your photo on your device."
             }
           }
         ]

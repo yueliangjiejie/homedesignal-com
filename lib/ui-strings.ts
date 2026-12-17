@@ -15,7 +15,7 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  brand: "Homedesignal",
+  brand: "HomeDesignal",
   brandNote: "AI home design",
   menuOpen: "Menu",
   menuClose: "Close menu",
@@ -111,7 +111,7 @@ const primary = {
   footerToolHeading: "Tools",
   footerSiteHeading: "Site",
   footerLegalHeading: "Legal",
-  footerRights: "© {year} Homedesignal Com",
+  footerRights: "© {year} HomeDesignal",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

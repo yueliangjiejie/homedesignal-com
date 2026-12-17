@@ -1,5 +1,5 @@
 {
-  "title": "Pricing – Free Renders and Fast Paid Plans | Homedesignal Com",
+  "title": "Pricing – Free Renders and Fast Paid Plans | HomeDesignal",
   "description": "Free device renders with no sign-up. Paid plans from $15 a month add fast, high-resolution cloud renders of your room and exterior photos. Cancel anytime.",
   "h1": "Pricing",
   "heroText": "Every visitor gets free device renders on their own device, with no sign-up and no daily count. Paid plans exist for one thing: cloud renders on a stronger cloud model, which finish in about 20 seconds and come out high resolution.",
@@ -184,11 +184,11 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "Homedesignal Com cloud render plans",
+    "name": "HomeDesignal cloud render plans",
     "description": "Paid plans for fast, high-resolution cloud renders of interior and exterior design photos.",
     "brand": {
       "@type": "Brand",
-      "name": "Homedesignal Com"
+      "name": "HomeDesignal"
     },
     "offers": [
       {

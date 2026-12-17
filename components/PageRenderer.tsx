@@ -291,7 +291,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@id": `${homeUrl}#organization`,
     name: config.brandName,
     url: homeUrl,
-    ...(config.brandLogo ? { logo: absoluteSiteUrl(config.brandLogo) } : {}),
+    ...(config.brandLogo ? { logo: absoluteSiteUrl("/favicon-512.png") } : {}),
   } : null;
   const websiteSchema = isHome ? {
     "@context": "https://schema.org",
@@ -358,8 +358,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" href="/favicon.svg?v=studio1" type="image/svg+xml" />
+        <link rel="icon" href="/favicon-32.png?v=studio1" sizes="32x32" type="image/png" />
+        <link rel="icon" href="/favicon-16.png?v=studio1" sizes="16x16" type="image/png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=studio1" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
         {/* No external origins in the markup: the site's font is
