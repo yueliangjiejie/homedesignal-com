@@ -21,3 +21,13 @@ assert.equal(areaMask(100,100,[wall,{...wall,protect:true}]).some(Boolean),false
 assert.equal(areaHint([]),"");
 assert.match(areaHint([patch]),/upper left/);
 console.log("PASS perspective polygon, protected opening, union, empty selection, portrait and landscape");
+
+const { designPrompt } = await import("../backend/design.mjs");
+for (const scope of ["refresh", "restyle"]) {
+  const input = { scope, capability: "interior", style: "warm-minimal", focus: "middle left" };
+  const bedroom = designPrompt({ ...input, room: "bedroom", instructions: "Add linen" });
+  assert.match(bedroom, /bedroom/);
+  assert.doesNotMatch(bedroom, /sofa|living room/);
+  assert.match(designPrompt({ ...input, room: "living room", instructions: "Woven rug" }), /living room/);
+}
+console.log("PASS bedroom and living room local edit instructions");

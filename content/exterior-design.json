@@ -1,99 +1,42 @@
 {
   "title": "AI Exterior Design from a House Photo | HomeDesignal",
-  "description": "Preview exterior colors for free. Use AI credits to explore a new facade, wood siding or trim on your own house photo.",
-  "h1": "Try a new look for your house",
-  "heroText": "Start with a daylight photo of the front of your house. Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits.",
-  "ctas": [
-    {
-      "label": "Redesign my exterior",
-      "href": "/exterior-design/",
-      "primary": true
-    },
-    {
-      "label": "Browse exterior styles",
-      "href": "/styles/",
-      "primary": false
-    }
-  ],
+  "description": "Explore paint, wood siding and trim on a house photo. Select a facade area and protect doors, windows or roof edges before comparing AI concepts.",
+  "h1": "AI Exterior Design",
+  "heroText": "Keep the roofline in view. Explore fresh paint, wood siding and trim on your own house.",
   "sections": [
     {
-      "id": "what-stays",
-      "title": "What stays and what changes",
-      "body": "The free preview preserves the original geometry. AI designs aim to keep the structure, but can move or add features. Check the original before making decisions.",
-      "items": [
-        {
-          "title": "Check the roofline and openings",
-          "body": "Compare windows, doors and the garage with your original. Use the result as a conversation starter, not a building plan."
-        },
-        {
-          "title": "Paint or siding",
-          "body": "Refresh suggests paint for walls, trim and doors. Restyle explores wood siding. AI may change more of the image than requested."
-        },
-        {
-          "title": "Free and private",
-          "body": "The render runs on your device, the photo is never uploaded, and there is no sign-up or daily count."
-        }
-      ]
-    },
-    {
-      "id": "how-to-use",
-      "title": "How to redesign an exterior",
-      "body": "Stand far enough back that the whole facade or garden is in frame, and take the photo in daylight for the clearest result.",
+      "id": "how",
+      "title": "What would you change on an older house?",
+      "body": "For a precise color on a specific wall, open the free [exterior paint visualizer](/exterior-paint-visualizer/). To switch between the house and its rooms, use the [home design generator](/ai-home-design-generator/).",
       "steps": [
         {
-          "title": "Photograph the house or garden",
-          "body": "One property per photo, whole facade or the garden area you want restyled, in even daylight."
+          "title": "Keep the brick",
+          "body": "Take a straight-on daylight photo. In AI Refresh, outline the front door and ask for olive paint. Check that the original joints and glazing still line up."
         },
         {
-          "title": "Choose a finish",
-          "body": "Use the [style guide](/styles/) for inspiration. Region changes the local preview tone. AI designs use your chosen style and instructions."
+          "title": "Test new siding",
+          "body": "Choose AI Restyle for horizontal wood siding. Outline one wall at a time and protect windows and fixtures inside the wall."
         },
         {
-          "title": "Render and download",
-          "body": "The redesigned exterior appears beside your original and downloads as a clean image file with no watermark."
+          "title": "Compare the roof edge",
+          "body": "Drag the divider over eaves and openings. For a full facade result, restore the top band if the roof changes. Save each comparison before trying another finish."
         }
       ]
     },
     {
-      "id": "exterior-vs-interior",
-      "title": "Exteriors render differently from rooms",
-      "body": "Compare your facade with the [original](/before-after/), then try a [room redesign](/redesign-room/) for a coordinated interior."
+      "id": "closing",
+      "title": "See the difference on your own photo",
+      "body": "Switch between the original and the result. Download each version you want to keep before replacing your photo."
     }
   ],
   "faq": [
     {
-      "question": "Is AI exterior home design really free here?",
-      "answer": "Preview colors and lighting on your device for free, without an account or watermark. Generating new designs requires sign-in and AI credits."
+      "question": "Will my windows stay in place?",
+      "answer": "The AI can change details. Use Select an area, then Finish shape and Protect to preserve your original window pixels. Check the edges before downloading."
     },
     {
-      "question": "Will the render change my house's structure?",
-      "answer": "The free preview preserves the original geometry. AI designs aim to keep the structure, but can move or add features. Check the original before making decisions."
-    },
-    {
-      "question": "Can I redesign a garden photo?",
-      "answer": "Use a garden photo to preview colors locally. The AI exterior modes are designed for house facades, not landscape planning."
-    },
-    {
-      "question": "Is my house photo uploaded?",
-      "answer": "Free previews stay in your browser. Only when you approve an AI request do we send a resized photo and your instructions to the provider shown beside the button."
+      "question": "Which features are free?",
+      "answer": "Color and lighting previews and PNG downloads run on this device without an account. An AI redesign sends your photo after you confirm, requires sign-in and uses one [AI credit](/pricing/)."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "HomeDesignal exterior design",
-        "applicationCategory": "DesignApplication",
-        "operatingSystem": "Web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Preview exterior colors for free. Use AI credits to explore a new facade, wood siding or trim on your own house photo.",
-        "url": "https://homedesignal.com/exterior-design/"
-      }
-    ]
-  }
+  ]
 }

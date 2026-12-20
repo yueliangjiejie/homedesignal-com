@@ -1,0 +1,42 @@
+{
+  "title": "Free Exterior Paint Visualizer from a Photo | HomeDesignal",
+  "description": "Paint walls, trim and the front door separately on your house photo. Outline surfaces, try custom colors and download a comparison free without signing up.",
+  "h1": "Exterior Paint Visualizer",
+  "heroText": "Outline a surface and try colors in your own light.",
+  "sections": [
+    {
+      "id": "how",
+      "title": "Compare exterior paint colors before buying",
+      "body": "This tool changes paint colors locally. For a different cladding material, try [AI exterior design](/exterior-design/).",
+      "steps": [
+        {
+          "title": "Outline the wall",
+          "body": "Tap the corners of one wall and finish the shape. Add more wall sections or use Protect to exclude windows. Apply the selection."
+        },
+        {
+          "title": "Layer two accent colors",
+          "body": "Switch to Trim or Door and outline each surface separately. In overlapping areas the door covers trim, and trim covers walls. The plus button opens a custom color picker."
+        },
+        {
+          "title": "Check light and shade",
+          "body": "Drag the divider over a sunny section and a shaded one. Save a comparison for each palette you like."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Which color would you test on the wall?",
+      "body": "Save a comparison, then check a physical swatch outdoors before buying paint."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will this match a specific can of paint?",
+      "answer": "The preview keeps texture and shade from your photo. Camera exposure, screen settings and the actual finish can all affect color. Test a swatch on your house."
+    },
+    {
+      "question": "Do I need to upload my photo to a server?",
+      "answer": "No. Selection, color changes and PNG exports run in this browser. Reloading the page clears your work."
+    }
+  ]
+}

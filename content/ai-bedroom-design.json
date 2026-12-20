@@ -1,0 +1,42 @@
+{
+  "title": "AI Bedroom Design from a Photo | HomeDesignal",
+  "description": "Compare bedroom colors on your own photo for free. Use AI credits to try new bedding, a headboard or bedside tables and protect original details.",
+  "h1": "AI Bedroom Design",
+  "heroText": "Try different bedding on your own bed, then explore headboards and bedside furniture.",
+  "sections": [
+    {
+      "id": "how",
+      "title": "Build a bedroom palette around the bed",
+      "body": "For a coordinated palette in another room, visit [living room design](/ai-living-room-design/) or the [home design generator](/ai-home-design-generator/).",
+      "steps": [
+        {
+          "title": "Frame the bed",
+          "body": "Photograph the bed and both sides of the headboard in daylight. Include bedside tables and a window for scale."
+        },
+        {
+          "title": "Change the linen",
+          "body": "Choose AI Refresh and Linen. Outline the duvet and pillows. Leave the bed frame and headboard outside the selection."
+        },
+        {
+          "title": "Compare furniture",
+          "body": "Use AI Restyle to try compact bedside tables. Check outlets, the wardrobe swing and the space between the bed and wall."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "See the difference on your own photo",
+      "body": "Switch between the original and the result. Download each version you want to keep before replacing your photo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I change only the duvet?",
+      "answer": "Use Select an area to outline the duvet, then ask for the fabric and color you want. Refine the outline on the result to restore the original pixels around it."
+    },
+    {
+      "question": "Which features are free?",
+      "answer": "Color and lighting previews and PNG downloads run on this device without an account. An AI redesign sends your photo after you confirm, requires sign-in and uses one [AI credit](/pricing/)."
+    }
+  ]
+}

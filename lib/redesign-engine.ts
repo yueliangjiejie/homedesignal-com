@@ -5,6 +5,8 @@
 // comparison PNG — original left, redesign right — from that same photo.
 // No placeholder images, no cloud call, no model download.
 
+import { areaMask, type Area } from "./areas";
+
 export type StyleKind = "room" | "exterior";
 
 export type StyleDef = {
@@ -82,6 +84,7 @@ export async function renderRedesign(opts: {
   image: HTMLImageElement;
   style: StyleDef;
   strength?: number;
+  areas?: Area[];
   /** Region preset: grades the result toward that region's light and sky. */
   region: RegionDef;
 }): Promise<RedesignResult> {
@@ -114,10 +117,10 @@ export async function renderRedesign(opts: {
   src.height = ph;
   const sctx = src.getContext("2d", { willReadFrequently: true });
   if (!sctx) throw new Error("canvas-unavailable");
-  sctx.drawImage(image, 0, 0, pw, ph);
-
-  const data = sctx.getImageData(0, 0, pw, ph);
+  // Resize once so comparison panels use identical pixels outside the selection.
+  const data = octx0.getImageData(0, 0, pw, ph);
   const px = data.data;
+  const mask = opts.areas?.length ? areaMask(pw, ph, opts.areas) : null;
   const ramp = style.palette.map(hexToRgb);
   const isExterior = style.kind === "exterior";
   const skyR = sky[0];
@@ -125,6 +128,8 @@ export async function renderRedesign(opts: {
   const skyB = sky[2];
 
   for (let i = 0; i < px.length; i += 4) {
+    const mix = mask ? mask[i / 4] / 255 : 1;
+    if (!mix) continue;
     let r = px[i];
     let g = px[i + 1];
     let b = px[i + 2];
@@ -163,9 +168,9 @@ export async function renderRedesign(opts: {
       b += (skyB - b) * skyBlend;
     }
 
-    px[i] = r < 0 ? 0 : r > 255 ? 255 : r;
-    px[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
-    px[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+    px[i] += (r - px[i]) * mix;
+    px[i + 1] += (g - px[i + 1]) * mix;
+    px[i + 2] += (b - px[i + 2]) * mix;
   }
   sctx.putImageData(data, 0, 0);
 

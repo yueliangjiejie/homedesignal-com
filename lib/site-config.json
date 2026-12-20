@@ -47,13 +47,13 @@
     {
       "path": "/ai-home-design-generator/",
       "contentKey": "generator",
-      "title": "AI Home Design Generator – Free & No Sign-Up | HomeDesignal",
-      "description": "Preview room colors on your device or generate a new AI design with credits. Compare the original and download an image.",
+      "title": "AI Home Design Generator from Photo | Rooms & Exteriors",
+      "description": "Upload a photo of your living room, bedroom or house exterior. Preview colors for free or use AI credits for furniture, bedding and facade changes.",
       "index": true,
       "canonical": "/ai-home-design-generator/",
       "navLabel": "Generator",
       "role": "tool",
-      "routeArchetype": "article_guide",
+      "routeArchetype": "tool",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/ai-home-design-generator/",
@@ -61,16 +61,26 @@
       "representativeScreenId": null,
       "designIrHash": "ce45e4218e92bc4e5c79921b5b611710925e781470f96e5497a667a2be0ac05c",
       "requiredStates": [
-        "ready"
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
       ],
       "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
       ],
       "copyContractRef": "copy:c3040c16c2c32993691bd865afb559772fd5a243c9f29454feb396d5c689793b",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/redesign-room/",
@@ -104,12 +114,12 @@
       "path": "/exterior-design/",
       "contentKey": "exterior-design",
       "title": "AI Exterior Design from a House Photo | HomeDesignal",
-      "description": "Preview exterior colors for free. Use AI credits to explore a new facade, wood siding or trim on your own house photo.",
+      "description": "Explore paint, wood siding and trim on a house photo. Select a facade area and protect doors, windows or roof edges before comparing AI concepts.",
       "index": true,
       "canonical": "/exterior-design/",
       "navLabel": "Exterior Design",
       "role": "tool",
-      "routeArchetype": "article_guide",
+      "routeArchetype": "tool",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/exterior-design/",
@@ -117,16 +127,119 @@
       "representativeScreenId": null,
       "designIrHash": "93c92236d32cda577f9ecfe281be48b6db0e90707b9bb1fb28e58677d910b276",
       "requiredStates": [
-        "ready"
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
       ],
       "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
       ],
       "copyContractRef": "copy:4a9f3e664acace6c352a872a5670414523a274a755020c3f202de968b287f340",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/ai-living-room-design/",
+      "contentKey": "ai-living-room-design",
+      "index": true,
+      "canonical": "/ai-living-room-design/",
+      "navLabel": "Living Room Design",
+      "role": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "title": "AI Living Room Design from Your Photo | HomeDesignal",
+      "description": "Try living room color palettes for free. Use AI credits to change cushions and rugs or explore new seating while protecting the features you love.",
+      "lastModified": "2026-12-20",
+      "routeArchetype": "tool",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ]
+    },
+    {
+      "path": "/ai-bedroom-design/",
+      "contentKey": "ai-bedroom-design",
+      "index": true,
+      "canonical": "/ai-bedroom-design/",
+      "navLabel": "Bedroom Design",
+      "role": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "title": "AI Bedroom Design from a Photo | HomeDesignal",
+      "description": "Compare bedroom colors on your own photo for free. Use AI credits to try new bedding, a headboard or bedside tables and protect original details.",
+      "lastModified": "2026-12-20",
+      "routeArchetype": "tool",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ]
+    },
+    {
+      "path": "/exterior-paint-visualizer/",
+      "contentKey": "exterior-paint-visualizer",
+      "index": true,
+      "canonical": "/exterior-paint-visualizer/",
+      "navLabel": "Exterior Paint",
+      "role": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "title": "Free Exterior Paint Visualizer from a Photo | HomeDesignal",
+      "description": "Paint walls, trim and the front door separately on your house photo. Outline surfaces, try custom colors and download a comparison free without signing up.",
+      "lastModified": "2026-12-20",
+      "routeArchetype": "tool",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ]
     },
     {
       "path": "/before-after/",
@@ -2168,6 +2281,18 @@
         {
           "label": "Before & After",
           "href": "/before-after/"
+        },
+        {
+          "label": "Living Room Design",
+          "href": "/ai-living-room-design/"
+        },
+        {
+          "label": "Bedroom Design",
+          "href": "/ai-bedroom-design/"
+        },
+        {
+          "label": "Exterior Paint",
+          "href": "/exterior-paint-visualizer/"
         }
       ]
     },

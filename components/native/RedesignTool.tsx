@@ -16,23 +16,44 @@ export type RedesignToolProps = {
   offer?: null;
   toolAnchorId?: string;
   home?: boolean;
+  generator?: boolean;
+  fixedRoom?: "living room" | "bedroom";
+  heading?: string;
+  intro?: string;
 };
 
 const MAX_FILE_BYTES = 30 * 1024 * 1024;
 const TOOL_ID = { interior: "interior-room-redesign", exterior: "exterior-redesign" } as const;
+
+const ideasBySpace = {
+  facade: {
+    refresh: [["Olive door", "Paint only the front door olive green. Keep the brick unpainted."], ["Pale trim", "Use ivory on the trim and preserve the roof and glass."]],
+    restyle: [["Oak siding", "Use honey oak horizontal boards with charcoal trim."], ["Coastal", "Try whitewashed horizontal siding and muted blue trim."]],
+  },
+  bedroom: {
+    refresh: [["Linen", "Dress the bed in ivory linen with two olive pillow covers."], ["Cozy layers", "Use a quilted rust duvet with cream pillowcases."]],
+    restyle: [["Light oak", "Pair a low oak bed with matching slim bedside tables."], ["Upholstered", "Try a rounded upholstered headboard and compact bedside lights."]],
+  },
+  lounge: {
+    refresh: [["Woven rug", "Keep my sofa and add a woven rug with a subtle stripe."], ["Cushions", "Add a pair of small terracotta throw pillows."]],
+    restyle: [["Reading nook", "Add a compact reading chair and a small round table."], ["Open seating", "Use a low sofa and slim chairs. Leave a clear walkway."]],
+  },
+};
 
 function release(result: RedesignResult) {
   URL.revokeObjectURL(result.href);
   URL.revokeObjectURL(result.previewHref);
 }
 
-export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }: RedesignToolProps) {
+export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home, generator, fixedRoom, heading, intro }: RedesignToolProps) {
   const [scene, setScene] = useState(toolId);
   const exterior = scene === "exterior";
   const tool = TOOL_ID[scene];
   const styles = exterior ? exteriorStyles : interiorStyles;
-  const sample = exterior ? "/images/exterior-house.png" : "/brand/lounge.webp";
-  const [style, setStyle] = useState(styles[0]);
+  const [room, setRoom] = useState<string>(fixedRoom ?? "living room");
+  const bedroom = !exterior && room === "bedroom";
+  const sample = exterior ? "/images/exterior-house.png" : bedroom ? "/images/room-variant-bedroom.png" : "/brand/lounge.webp";
+  const [style, setStyle] = useState(styles[bedroom ? 3 : 0]);
   const [region, setRegion] = useState(regions[exterior ? 1 : 0]);
   const [strength, setStrength] = useState(55);
   const [photo, setPhoto] = useState<string | null>(null);
@@ -47,9 +68,8 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
   const editing = !!photo;
 
   const [showExample, setShowExample] = useState(true);
-  const aiExample = !editing && showExample;
+  const aiExample = !editing && showExample && !bedroom;
   const [cloud, setCloud] = useState(false);
-  const [room, setRoom] = useState("living room");
   const [scope, setScope] = useState<"refresh" | "restyle">("refresh");
   const [instructions, setInstructions] = useState("");
   const [consent, setConsent] = useState(false);
@@ -60,6 +80,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
   const [keepTop, setKeepTop] = useState({ refresh: 0, restyle: 0 });
   const [selections, setSelections] = useState<{ refresh: Area[]; restyle: Area[] }>({ refresh: [], restyle: [] });
   const areas = selections[scope];
+  const [freeAreas, setFreeAreas] = useState<Area[]>([]);
   const [adjusted, setAdjusted] = useState<{ design: Design; areas: Area[]; rows: number; image: RedesignResult }>();
   const design = cloud ? designs[scope] : undefined;
   const rows = design && exterior && !areas.length ? keepTop[scope] : 0;
@@ -91,6 +112,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
   const ownPhoto = !!photo?.startsWith("blob:");
 
   function clearDesigns() {
+    setFreeAreas([]);
     for (const d of Object.values(designs)) if (d) release(d);
     setDesigns({});
     setSelections({ refresh: [], restyle: [] });
@@ -101,17 +123,19 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
     setScope("refresh");
   }
 
-  function changeScene(next: typeof scene) {
-    if (scene === next || busy) return;
+  function changeScene(next: typeof scene, nextRoom = "living room") {
+    if ((scene === next && room === nextRoom) || busy) return;
     clearDesigns();
     setError("");
     setScene(next);
     setCheckScene(ownPhoto);
     setShowExample(true);
-    setStyle((next === "interior" ? interiorStyles : exteriorStyles)[0]);
+    setStyle(next === "interior" ? interiorStyles[nextRoom === "bedroom" ? 3 : 0] : exteriorStyles[0]);
     setRegion(regions[next === "interior" ? 0 : 1]);
-    setRoom("living room");
-    if (photo === sample) setPhoto(next === "interior" ? "/brand/lounge.webp" : "/images/exterior-house.png");
+    setRoom(nextRoom);
+    if (photo === sample) setPhoto(next === "exterior" ? "/images/exterior-house.png" :
+      nextRoom === "bedroom" ? "/images/room-variant-bedroom.png" : "/brand/lounge.webp");
+    if (cloud && next === scene) setCloud(true);
   }
 
   async function checkAccount() {
@@ -162,7 +186,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
         image.src = photo ?? sample;
         await image.decode();
         if (cancelled) return;
-        output = await renderRedesign({ image, style, region, strength });
+        output = await renderRedesign({ image, style, region, strength, areas: freeAreas });
         if (cancelled) return release(output);
         setResult(output);
         if (firstRender.current) track("task_complete", { tool, mode: "local", source: ownPhoto ? "upload" : "sample" });
@@ -179,7 +203,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
       clearTimeout(timer);
       if (output) release(output);
     };
-  }, [aiExample, photo, sample, style, region, strength, tool, t.errorDecode]);
+  }, [aiExample, photo, sample, style, region, strength, tool, t.errorDecode, freeAreas]);
 
   function begin(url: string) {
     clearDesigns();
@@ -203,8 +227,10 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
     clearDesigns();
     firstRender.current = false;
     setPhoto(null);
+    setCheckScene(false);
     setShowExample(true);
-    setStyle(styles[0]);
+    if (!generator && !fixedRoom) setRoom("living room");
+    setStyle(styles[bedroom && (generator || fixedRoom) ? 3 : 0]);
     setRegion(regions[exterior ? 1 : 0]);
     setStrength(55);
     setSeam(42);
@@ -214,6 +240,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
   function chooseStyle(next: typeof style) {
     if (busy) return;
     setShowExample(false);
+    setConsent(false);
     setStyle(next);
     if (window.innerWidth < 850) studio.current?.querySelector(".compare")?.scrollIntoView({ block: "center" });
   }
@@ -222,6 +249,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
     previewHref: exterior ? "/brand/house-ai.webp" : "/brand/lounge-ai.webp",
     styleLabel: exterior ? "AI facade example" : "AI room example",
   } : result;
+  const ideas = ideasBySpace[exterior ? "facade" : bedroom ? "bedroom" : "lounge"][scope];
   const state = error ? "error" : !editing ? "empty" : busy || (adjusting && !restored) ? "working" : result ? "success" : cloud ? "ready" : "working";
   return (
     <section ref={studio} id={toolAnchorId} className="studio" data-tool="" data-capability={tool}
@@ -235,7 +263,11 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
           <input hidden ref={input} id="redesign-photo" type="file" accept="image/jpeg,image/png,image/webp"
             aria-label="Choose a photo" data-tool-input="photo"
             onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
-          {!editing ? (
+          {heading ? <>
+            <p className="studio-kicker">{exterior ? "House exterior" : bedroom ? "Bedroom" : generator ? "Design from a photo" : "Living room"}</p>
+            <h1>{heading}</h1>
+            {!editing && <p className="studio-intro">{intro}</p>}
+          </> : !editing ? (
             <>
               <p className="studio-kicker">Home design from a photo</p>
               {home ? <h1>Your {exterior ? "home" : "room"}, <em>reimagined.</em></h1> :
@@ -253,22 +285,34 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
             <button type="button" disabled={busy} aria-pressed={!exterior} onClick={() => changeScene("interior")}>Interior</button>
             <button type="button" disabled={busy} aria-pressed={exterior} onClick={() => changeScene("exterior")}>Exterior</button>
           </div>}
+          {generator && <div className="studio-toggle" role="group" aria-label="Design space">
+            <button type="button" disabled={busy} aria-pressed={!exterior && !bedroom} onClick={() => changeScene("interior")}>Living room</button>
+            <button type="button" disabled={busy} aria-pressed={bedroom} onClick={() => changeScene("interior", "bedroom")}>Bedroom</button>
+            <button type="button" disabled={busy} aria-pressed={exterior} onClick={() => changeScene("exterior")}>Exterior</button>
+          </div>}
           {checkScene && ownPhoto && <p className="studio-note">We kept your photo. Check that it shows {exterior ? "the front of your house" : "a living room or bedroom"}.</p>}
           {editing && <div className="studio-toggle" role="group" aria-label="Design mode">
             <button type="button" disabled={busy} aria-pressed={!cloud} onClick={() => { setCloud(false); setError(""); setConsent(false); }}>Free preview</button>
-            <button type="button" disabled={busy} aria-pressed={cloud} onClick={() => { setCloud(true); setError(""); void checkAccount(); }}>AI redesign</button>
+            <button type="button" disabled={busy} aria-pressed={cloud} onClick={() => {
+              if (freeAreas.length && !selections[scope].length && !designs[scope]) {
+                setSelections({ ...selections, [scope]: freeAreas });
+              }
+              setCloud(true);
+              setError("");
+              void checkAccount();
+            }}>AI redesign</button>
           </div>}
-          {(home || editing) && (
+          {(home || heading || editing) && (
             <div className="studio-fields" onChange={() => { if (!editing) setShowExample(false); }}>
               <label>Style
                 <select disabled={busy} id="redesign-style" data-tool-input="style" value={style.id}
-                  onChange={(e) => setStyle(styles[e.target.selectedIndex])}>
+                  onChange={(e) => { setStyle(styles[e.target.selectedIndex]); setConsent(false); }}>
                   {styles.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
                 </select>
               </label>
               {cloud ? <>
-                {!exterior && <label>Room type
-                  <select disabled={busy} value={room} onChange={e => setRoom(e.target.value)}>
+                {!exterior && !fixedRoom && !generator && <label>Room type
+                  <select disabled={busy} value={room} onChange={e => changeScene("interior", e.target.value)}>
                     <option value="living room">Living room</option><option value="bedroom">Bedroom</option>
                   </select>
                 </label>}
@@ -276,15 +320,19 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
                   <div className="studio-toggle" role="group" aria-label="Design options">
                     {(["refresh", "restyle"] as const).map(key =>
                       <button type="button" key={key} disabled={busy} aria-pressed={scope === key}
-                        onClick={() => { setScope(key); setConsent(false); setError(""); }}>
+                        onClick={() => { if (key !== scope) setInstructions(""); setScope(key); setConsent(false); setError(""); }}>
                         {key === "refresh" ? "A · Refresh" : "B · Restyle"}{designs[key] ? " ✓" : ""}
                       </button>)}
                   </div>
                   <p>{exterior ? scope === "refresh" ? "Repaint walls, trim and doors. Keep the cladding." : "Try horizontal wood siding and new trim. Keep the roofline."
+                    : bedroom ? scope === "refresh" ? "Try different bedding. Keep the bed frame." : "Replace the bed and bedside furniture. Keep the floor plan."
                     : scope === "refresh" ? "Change soft furnishings. Keep the main furniture." : "Replace movable furniture. Keep the floor plan."}</p>
+                  {heading && <div className="design-ideas">{ideas.map(([name, tip]) =>
+                    <button type="button" key={name} disabled={busy} aria-pressed={instructions === tip}
+                      onClick={() => { setInstructions(tip); setConsent(false); }}>{name}</button>)}</div>}
                   <label>What should stay or change?
-                    <textarea disabled={busy} rows={2} maxLength={300} value={instructions} onChange={e => setInstructions(e.target.value)}
-                      placeholder={exterior ? "Keep the brick arch and paint the door green" : "Keep my sofa and add a woven rug"} />
+                    <textarea disabled={busy} rows={2} maxLength={300} value={instructions} onChange={e => { setInstructions(e.target.value); setConsent(false); }}
+                      placeholder={ideas[0][1]} />
                   </label>
                   {account === null ? <p role="status">Checking AI credits…</p> : account === "guest" ?
                     <p><a href="/api/auth/google/start?returnTo=/" target="_blank" rel="noopener">Sign in (new tab)</a> to use AI credits. <button type="button" onClick={checkAccount}>Check again</button></p>
@@ -341,6 +389,12 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
           </p>
         </div>
         <div className="studio-preview" data-tool-output={editing && result ? "" : undefined}>
+          {heading && photo && !cloud && <div className="area-summary">
+            <AreaEditor photo={photo} value={freeAreas} disabled={false}
+              onSave={next => { setFreeAreas(next); setError(""); }} />
+            <p>{freeAreas.length ? "Only your selection changes in this free preview." :
+              "Limit the color preview to part of the photo."}</p>
+          </div>}
           {cloud && photo && <div className="area-summary">
             <AreaEditor photo={photo} generated={design?.previewHref} value={areas} disabled={busy} onSave={next => {
               setSelections({ ...selections, [scope]: next });
@@ -373,7 +427,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
           </div>
           <div className="studio-caption">
             <span>{aiExample ? preview?.styleLabel : cloud ? result ? "AI design " + (scope === "refresh" ? "A" : "B") : "Original photo" : "Free preview"}{result && !aiExample && " · " + result.styleLabel}</span>
-            {!editing ? <button type="button" onClick={() => setShowExample(!showExample)}>
+            {!editing && !bedroom ? <button type="button" onClick={() => setShowExample(!showExample)}>
               {aiExample ? "Try free colors" : "See AI example"}</button> : result && <span>Drag to compare</span>}
           </div>
           {design && result && <div className="studio-review">

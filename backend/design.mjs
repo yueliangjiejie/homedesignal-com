@@ -24,18 +24,21 @@ export function designPrompt(body) {
   if (typeof focus !== "string" || (focus && !/^(upper|middle|lower) (left|centre|right)$/.test(focus))) return null;
   const target = focus ? `Focus on the ${focus} part of the photograph. Keep the existing outlines aligned. Never add or move windows, doors, walls or roof edges. ` : "";
   if (focus && inside && scope === "refresh" && instructions.trim()) {
-    return `Retouch this exact photograph by adding only the requested removable accessories. ${instructions.trim()} ` +
+    if (room === "bedroom") {
+      return target + `Edit only the requested bedding and textiles in this bedroom. ${instructions.trim()} Use a ${looks.interior[style]} palette. Keep the bed frame, headboard, furniture, light and viewpoint unchanged.`;
+    }
+    return `Retouch this exact living room photograph by adding only the requested removable accessories. ${instructions.trim()} ` +
       "Keep the existing sofa, its original fabric pattern, colour, seat and back cushions, and every piece of furniture unchanged. " +
       "Any new accent pillows must be small separate loose throw pillows. Preserve all lighting, viewpoint and shadows. " + target;
   }
   if (focus && inside && instructions.trim()) {
-    return target + `Edit only the requested movable furniture and textiles. ${instructions.trim()}. Match a ${looks.interior[style]} palette. ` +
+    return target + `Edit only the requested movable furniture and textiles in this ${room}. ${instructions.trim()}. Match a ${looks.interior[style]} palette. ` +
       "Preserve the original light, camera, walls, floor and surroundings exactly. Photorealistic interior photograph.";
   }
   if (inside && scope === "refresh") {
     return target + `Edit only soft accessories in this exact photograph of a ${room}. ` +
-      `Add decorative cushions and a patterned area rug in a ${looks.interior[style]} palette. ` +
-      (room === "bedroom" ? "Update just the duvet and pillow covers. " : "") +
+      (room === "bedroom" ? "Update just the duvet and pillow covers" : "Add decorative cushions and a patterned area rug") +
+      ` in a ${looks.interior[style]} palette. ` +
       `Preserve the exact furniture shapes, upholstery, silhouettes, walls, floors, lighting and all openings. ` +
       `No new windows, no curtains, no construction, no changes to the view or camera. ` +
       (instructions.trim() ? `Within these limits: ${instructions.trim()}.` : "");

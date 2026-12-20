@@ -50,6 +50,10 @@ export function SiteHeader({ config = defaultConfig, currentPath }: { config?: S
   currentPath = currentPath ?? (pathname ?? undefined);
   const strings = uiStringsFor(config.language);
   const extra = [
+    { label: "Home Design Generator", href: "/ai-home-design-generator/" },
+    { label: "Living Room", href: "/ai-living-room-design/" },
+    { label: "Bedroom", href: "/ai-bedroom-design/" },
+    { label: "Exterior Paint", href: "/exterior-paint-visualizer/" },
     { label: strings.navRoomRedesign, href: "/redesign-room/" },
     { label: strings.navExteriorDesign, href: "/exterior-design/" },
     { label: strings.navCompare, href: "/compare/home-design-ai/" },

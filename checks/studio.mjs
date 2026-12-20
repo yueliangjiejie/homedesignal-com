@@ -16,3 +16,21 @@ for (const path of ["brand/house-ai.webp", "brand/lounge-ai.webp", "brand/logo.s
   assert(asset.length && asset.equals(readFileSync("public/" + path)), `Bad studio asset: ${path}`);
 }
 console.log("Home studio controls and brand assets present");
+
+// A generated registry or an old page template must never silently replace the tools.
+const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+for (const [slug, marker] of Object.entries({
+  "ai-home-design-generator": 'aria-label="Design space"',
+  "exterior-design": 'data-capability="exterior-redesign"',
+  "ai-living-room-design": '/brand/lounge.webp',
+  "ai-bedroom-design": '/images/room-variant-bedroom.png',
+  "exterior-paint-visualizer": 'data-tool-input="color"',
+})) {
+  const path = "/" + slug + "/";
+  const page = readFileSync("dist" + path + "index.html", "utf8");
+  const tool = page.match(/<section\b[^>]*data-tool=""[\s\S]*?<\/section>/)?.[0];
+  assert(tool?.includes(marker) && tool.includes('data-tool-input="photo"'), "Missing tool on " + path);
+  assert(page.match(/<h1\b/g)?.length === 1 && page.includes('rel="canonical" href="https://homedesignal.com' + path + '"'), "Incorrect metadata on " + path);
+  assert(html.includes('href="' + path + '"') && sitemap.includes(path + "</loc>"), "Missing tool link " + path);
+}
+console.log("Five design tools, canonicals, links and sitemap present");

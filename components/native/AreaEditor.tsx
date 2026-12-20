@@ -7,7 +7,8 @@ function clamp(n: number) {
   return Math.max(0, Math.min(1, n));
 }
 
-export function AreaEditor({ photo, generated, value, onSave, disabled }: {
+export function AreaEditor({ photo, generated, value, onSave, disabled, surface }: {
+  surface?: string;
   photo: string; generated?: string; value: Area[]; onSave: (areas: Area[]) => void; disabled: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -41,13 +42,13 @@ export function AreaEditor({ photo, generated, value, onSave, disabled }: {
     <button type="button" className="area-open" disabled={disabled} onClick={() => {
       setCompare(false); setAreas(value); setPoints([]); setProtect(false); setError("");
       dialog.current?.showModal();
-    }}>{value.length ? "Adjust selection" : "Select an area"}</button>
+    }}>{value.length ? "Adjust selection" : surface ? "Select " + surface.toLowerCase() : "Select an area"}</button>
     <dialog ref={dialog} className="area-dialog" aria-label="Select areas to redesign">
       <div className="area-tools">
-        <strong>Where should the design change?</strong>
+        <strong>{surface ? "Paint " + surface.toLowerCase() : "Where should the design change?"}</strong>
         <button type="button" onClick={() => dialog.current?.close()}>Cancel</button>
       </div>
-      <p>Tap corners around the surface. Orange changes, blue stays original. Leave windows and doors out of the orange area.</p>
+      <p>Tap corners around the surface. Orange changes, blue stays original. Use Finish shape before protecting details.</p>
       <div className="area-tools">
         <button type="button" disabled={!!points.length} aria-pressed={!protect} onClick={() => setProtect(false)}>Redesign</button>
         <button type="button" disabled={!!points.length || !areas.length} aria-pressed={protect} onClick={() => setProtect(true)}>Protect</button>
@@ -91,11 +92,11 @@ export function AreaEditor({ photo, generated, value, onSave, disabled }: {
         </svg>
       </div>
       <p role="status">{error || (points.length ? points.length + " corners · " + (protect ? "Protect" : "Redesign") :
-        areas.length ? "Add another area or protect a detail inside your selection." : "No selection. The whole photo can change.")}</p>
+        areas.length ? "Add a shape or protect a detail." : surface ? "No paint on this surface." : "No selection. Edit the full photo.")}</p>
       <div className="area-tools">
         <button type="button" disabled={points.length < 3} onClick={() => finish(false)}>Finish shape</button>
         <button type="button" className="area-save" disabled={!!points.length && points.length < 3} onClick={() => finish(true)}>
-          {areas.length || points.length ? "Apply selection" : "Use whole photo"}</button>
+          {areas.length || points.length ? "Apply selection" : surface ? "Remove paint" : "Use whole photo"}</button>
       </div>
     </dialog>
   </>;

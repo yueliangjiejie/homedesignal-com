@@ -248,3 +248,37 @@
 .area-stage svg:not(:focus-visible) .area-pointer { display: none; }
 .area-reference { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .area-reference input { order: -1; width: 18px; height: 18px; accent-color: var(--accent); }
+
+.tool-page .studio h1:not(.studio-title) { font-size: clamp(40px, 4.8cqi, 64px); text-wrap: balance; line-height: 1.03; }
+.tool-page .studio-fields:has(.studio-ai) > label { grid-column: 1 / -1; }
+.tool-page .studio-intro { margin-bottom: 16px; }
+.tool-page .studio[data-editing=true] h1 { font-size: 32px; }
+.design-ideas, .paint-selection, .paint-code { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-block: 12px; color: var(--muted); font-size: 14px; }
+.design-ideas button { border-radius: 30px; border: 1px solid var(--edge); padding: 8px 15px; cursor: pointer; }
+.design-ideas button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent-hover); }
+.paint-colors { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; max-width: 396px; margin-block: 16px; }
+.paint-colors :is(button,label) { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #28201630; cursor: pointer; }
+.paint-colors label { display: grid; place-content: center; position: relative; font-size: 24px; }
+.paint-colors input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.paint-colors label:focus-within, .paint-colors [aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 3px; }
+.paint-code i { width: 1.2em; height: 1.2em; border-radius: 50%; border: 1px solid #0002; }
+.tool-page .paint .studio-copy { text-align: left; }
+.tool-page .paint .studio-actions { justify-content: flex-start; }
+.space-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 18px; margin-block: 40px; }
+.space-links a { display: flex; align-items: center; gap: 12px; padding: 12px; border-block: 1px solid var(--line); font-weight: 600; font-size: 16px; text-decoration: none; }
+.space-links a:hover { color: var(--accent); background: white; }
+.space-links img { width: 72px; height: 86px; object-fit: cover; border-radius: 9px; }
+.space-links small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.35; margin-top: 4px; }
+@container studio (width < 820px) {
+  .tool-page .studio h1:not(.studio-title) { font-size: clamp(26px, 8cqi, 42px); }
+  .tool-page .paint h1 { margin-bottom: 14px; text-align: left; }
+  .paint-colors { margin-block: 12px; }
+  .tool-page .studio-toggle button { font-size: 13px; }
+}
+.tool-page .studio .area-summary { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; margin-top: 0; }
+.tool-page .area-summary p { flex: 1 1 210px; margin: 0; color: var(--muted); }
+.tool-page .studio[data-editing=false][data-capability="exterior-redesign"] .compare-img { object-fit: cover; object-position: 50% 65%; }
+.tool-page .paint[data-editing=false] .compare-img { object-position: 50% 62%; }
+.tool-page .paint[data-editing=false] .studio-copy h1 { margin-bottom: 14px; }
+/* Keep the photo stationary when the corner count replaces the instructions. */
+.area-dialog p[role=status] { line-height: 1.4; min-height: 2.8em; }

@@ -11,7 +11,8 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-13 · 本站对标对象为 Home-Design.ai 与 roomgpt.io 两个竞品，后续增长与对比内容围绕这两家展开 — owner's words: "我们对标Home-Design.ai 和 roomgpt.io 这 2个项目" — why: Owner 明确竞品基准，未来对比页、增长关键词优先覆盖这两家 (from dijiang:turn_0f5373cf5c814c65b4bc)
 
 ## Never do
-_(none yet)_
+- 2026-12-20 · Never publish the stale ver_aeb0e03b-c42 snapshot. Keep production_changed_outside intact. Verify the live version, GitHub main and the complete reviewed codex/home-design-tools changes before integrating any platform update. Confirm the actual stored build source includes the five tools, original AI backend, brand assets and checks/studio.mjs. Run the checks on that source. — why: The linked repository alone does not update the managed snapshot. Owner requires source synchronization before publishing.
+- 2026-12-20 · Keep the upload, sample, comparison and local selection controls on the design tools. Preserve separate wall, trim and door layers, the AI credit confirmation and the local-only free preview. — why: Owner approved both tool phases with controls on the first screen.
 
 ## Product decisions
 - 2026-12-17 · The owner wants the tool on the first screen. Keep upload, sample, style, region, strength and a working comparison visible before interaction. Check the latest production commit against GitHub main, including checks/studio.mjs. If the saved source differs, reconcile it first. Do not publish an older snapshot over the live site.

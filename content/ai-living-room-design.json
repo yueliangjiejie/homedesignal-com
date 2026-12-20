@@ -1,0 +1,42 @@
+{
+  "title": "AI Living Room Design from Your Photo | HomeDesignal",
+  "description": "Try living room color palettes for free. Use AI credits to change cushions and rugs or explore new seating while protecting the features you love.",
+  "h1": "AI Living Room Design",
+  "heroText": "Keep your sofa and try a new rug, or see how different seating would fit the room.",
+  "sections": [
+    {
+      "id": "how",
+      "title": "Start with the piece you want to keep",
+      "body": "Designing another space? Switch to [bedroom design](/ai-bedroom-design/) or the [home design generator](/ai-home-design-generator/).",
+      "steps": [
+        {
+          "title": "Photograph the seating area",
+          "body": "Include the corners of the sofa, the floor in front of it and the route to the door. Avoid a wide-angle shot that stretches the room."
+        },
+        {
+          "title": "Keep the sofa",
+          "body": "Choose AI Refresh and the woven rug idea. Trace the visible floor, leaving the sofa legs outside the selection."
+        },
+        {
+          "title": "Try new seating",
+          "body": "Choose AI Restyle and Open seating. Compare the route to the door in both images and measure your floor before ordering furniture."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "See the difference on your own photo",
+      "body": "Switch between the original and the result. Download each version you want to keep before replacing your photo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep a fireplace or built-in bookcase?",
+      "answer": "Yes. Leave it outside the selected area or add a protected outline inside the selection. Check the edge with the comparison slider."
+    },
+    {
+      "question": "Which features are free?",
+      "answer": "Color and lighting previews and PNG downloads run on this device without an account. An AI redesign sends your photo after you confirm, requires sign-in and uses one [AI credit](/pricing/)."
+    }
+  ]
+}

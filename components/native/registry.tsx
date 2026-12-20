@@ -5,13 +5,12 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
-import { AiHomeDesignGeneratorPage } from "./AiHomeDesignGeneratorPage";
+import { DesignPage } from "./DesignPage";
 import { BeforeAfterPage } from "./BeforeAfterPage";
 import { CompareHomeDesignAiPage } from "./CompareHomeDesignAiPage";
 import { CompareRoomGptPage } from "./CompareRoomGptPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./LegalPage";
-import ExteriorDesignPage from "./ExteriorDesignPage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./LegalPage";
 import RedesignRoomPage from "./RedesignRoomPage";
@@ -31,13 +30,16 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/ai-home-design-generator/": AiHomeDesignGeneratorPage,
+  "/ai-home-design-generator/": DesignPage,
   "/before-after/": BeforeAfterPage,
   "/compare/home-design-ai/": CompareHomeDesignAiPage,
   "/compare/roomgpt/": CompareRoomGptPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
-  "/exterior-design/": ExteriorDesignPage,
+  "/exterior-design/": DesignPage,
+  "/exterior-paint-visualizer/": DesignPage,
+  "/ai-living-room-design/": DesignPage,
+  "/ai-bedroom-design/": DesignPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/redesign-room/": RedesignRoomPage,
