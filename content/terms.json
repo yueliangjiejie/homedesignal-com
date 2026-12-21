@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service | HomeDesignal",
-  "description": "The terms of using HomeDesignal: the free device tool, paid cloud-render plans, acceptable use, and cancellation.",
+  "description": "These terms cover photo uploads, AI models, content rules, paid plans and account closure. Updated December 22, 2026.",
   "h1": "Terms of service",
   "heroText": "The short terms for using this site's tools and buying its plans.",
   "ctas": [
@@ -18,8 +18,31 @@
     },
     {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Only upload photos you have the right to use. Do not use the service to produce material that infringes others' rights or breaks the law."
+      "title": "Acceptable use of AI image generation",
+      "body": "Use the tool for home design. Upload only photos you own or have permission to use. Obtain express permission from anyone identifiable in a photo before uploading it. The following rules apply to photos, written instructions, generated images and any results you share.",
+      "items": [
+        { "title": "Pornography and NSFW content", "body": "Do not upload or generate sexually explicit images, sexualized nudity or intimate imagery." },
+        { "title": "Violence and gore", "body": "Do not depict graphic injuries or cruelty, threaten violence, or promote terrorism or mass violence." },
+        { "title": "Hate speech", "body": "Do not create images or messages that dehumanize people or encourage discrimination or violence based on traits such as race, religion, disability, sex or sexual orientation." },
+        { "title": "Child safety", "body": "Child sexual abuse material (CSAM), sexualized depictions of minors and content that exploits or endangers children are prohibited, including synthetic images." },
+        { "title": "Deepfakes and impersonation", "body": "Do not swap faces, fabricate intimate images or portray a real person doing or saying something they did not do. This rule applies even with consent." },
+        { "title": "Copyright and trademark infringement", "body": "Do not use protected photographs, artwork, characters or marks in ways that violate the rights of their owners, or falsely imply a brand endorses your design." }
+      ]
+    },
+    {
+      "id": "ai-models",
+      "title": "Which AI models generate designs?",
+      "body": "Cloud generation uses Black Forest Labs models. When the tool shows Cloudflare Workers AI, it uses FLUX.2 [klein] 4B. When it shows Replicate, it uses FLUX.1 Kontext [pro]. The service selects the provider based on its configuration and shows it before you authorize a cloud render. Free color and lighting previews run on your device without either model."
+    },
+    {
+      "id": "moderation",
+      "title": "Content review, reports and appeals",
+      "body": "Anyone can [report a violation or appeal a decision](/contact/#contact) or email [hello@homedesignal.com](mailto:hello@homedesignal.com). Include the page, approximate time, a short description and any request or notice reference you have. For a rights complaint, identify the original work or mark and how you represent the rights holder. Do not attach or forward suspected child abuse material.\n\nThe site operator reviews reports against the rules above, prioritizes child safety and immediate threats, and checks the available request records and information supplied by the reporter. The operator may ask for clarification, restrict access during review, or remove material held by the service. Reporters and affected users can request a follow-up by email through the same form. For an appeal, explain which decision you dispute and why it should be reconsidered."
+    },
+    {
+      "id": "termination",
+      "title": "Breach, suspension and termination",
+      "body": "These terms apply while you use HomeDesignal. For a minor breach we may issue a warning and require you to correct or remove the content. For a serious or repeated breach we may remove violating content within our control, suspend cloud rendering or terminate your account. We may act immediately to protect a child, prevent harm or comply with a legal obligation. Where permitted, we will explain the action and how to appeal.\n\nIf we terminate your account for a material breach, account access ends, future subscription renewals stop and unused cloud credits may be forfeited to the extent permitted by law. If we end a paid service early for reasons unrelated to your breach, we will refund the unused portion of the prepaid term. You may [request account closure](/contact/#contact). Our [privacy policy](/privacy/) explains deletion requests. The [refund policy](/refund/) and any mandatory refund rights continue to apply."
     },
     {
       "id": "plans",

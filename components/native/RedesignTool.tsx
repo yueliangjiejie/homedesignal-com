@@ -286,6 +286,7 @@ export function RedesignTool({ toolId, strings: t, toolAnchorId = "tool", home }
                     <textarea disabled={busy} rows={2} maxLength={300} value={instructions} onChange={e => setInstructions(e.target.value)}
                       placeholder={exterior ? "Keep the brick arch and paint the door green" : "Keep my sofa and add a woven rug"} />
                   </label>
+                  <p><a href="/terms/#ai-models" target="_blank" rel="noopener">AI models</a> · <a href="/terms/#acceptable-use" target="_blank" rel="noopener">Content rules</a></p>
                   {account === null ? <p role="status">Checking AI credits…</p> : account === "guest" ?
                     <p><a href="/api/auth/google/start?returnTo=/" target="_blank" rel="noopener">Sign in (new tab)</a> to use AI credits. <button type="button" onClick={checkAccount}>Check again</button></p>
                     : account === "offline" || !account.aiProvider ? <p>AI is unavailable. Try the free preview or <button type="button" onClick={checkAccount}>check again</button>.</p>

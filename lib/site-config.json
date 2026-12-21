@@ -2200,6 +2200,10 @@
           "href": "/contact/"
         },
         {
+          "label": "hello@homedesignal.com",
+          "href": "mailto:hello@homedesignal.com"
+        },
+        {
           "label": "Privacy",
           "href": "/privacy/"
         },

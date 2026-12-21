@@ -1,6 +1,6 @@
 {
   "title": "Contact HomeDesignal",
-  "description": "Write to HomeDesignal through the message form: a result that looks wrong, a missing feature, a billing question, or a privacy request.",
+  "description": "Contact the site operator for design or billing support, report an AI content violation, or appeal an account decision. Enter an email address where we can reply.",
   "h1": "Contact HomeDesignal",
   "heroText": "This site is run by its owner, one person, and the message form below is the fastest way to reach them. Messages are answered in the order they arrive.",
   "ctas": [
@@ -16,6 +16,10 @@
       "title": "What to write about",
       "body": "Every message is read. Most fall into one of these groups.",
       "items": [
+        {
+          "title": "Report AI content or appeal a decision",
+          "body": "Include the page, approximate time, a brief description and any reference you have. For an appeal, identify the decision and explain what we should reconsider. Describe suspected child abuse material without sending a copy. See the [AI content rules](/terms/#acceptable-use)."
+        },
         {
           "title": "A result that looks wrong",
           "body": "Include the photo you used, the style you picked, and what you expected instead."
