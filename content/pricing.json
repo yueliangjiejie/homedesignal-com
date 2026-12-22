@@ -184,11 +184,11 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Service",
     "name": "HomeDesignal cloud render plans",
     "description": "Paid plans for fast, high-resolution cloud renders of interior and exterior design photos.",
-    "brand": {
-      "@type": "Brand",
+    "provider": {
+      "@type": "Organization",
       "name": "HomeDesignal"
     },
     "offers": [
