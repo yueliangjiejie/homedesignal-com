@@ -704,9 +704,6 @@ async function handleEvents(request, env) {
   // Rate-limit per visitor: QA's x-shipsite-qa-visit header names the visit on
   // a preview; a real visitor is one address.
   const visit = request.headers.get("x-shipsite-qa-visit") ?? (await hashIp(request));
-  // Telemetry is best-effort: it records the tool run, it is not part of it.
-  // A storage miss is warned and dropped, never a 5xx — a failed analytics
-  // insert must not make the page and the API disagree on the request.
   try {
     const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE (sid = ? OR sid = ?) AND occurred_at > ?")
       .bind(visit, sid, new Date(Date.now() - 3600000).toISOString())
@@ -718,14 +715,19 @@ async function handleEvents(request, env) {
     )
       .bind(`evt_${hex}`, name, path, JSON.stringify(props), new Date().toISOString(), sid)
       .run();
-    // Prune rows past their 90 days; cheap on the occurred_at index.
+  } catch (error) {
+    console.warn(`event-store-unavailable: ${error?.message ?? error}`);
+    return json({ ok: false, stored: false, error: "storage_unavailable" }, 503);
+  }
+  try {
+    // Retention runs after the insert and does not change its outcome.
     await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
       .bind(new Date(Date.now() - 90 * 86400000).toISOString())
       .run();
   } catch (error) {
-    console.warn(`event-store-unavailable: event ${String(name)} not recorded: ${error?.message ?? error}`);
+    console.warn(`event-retention-failed: ${error?.message ?? error}`);
   }
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  return json({ ok: true, stored: true });
 }
 
 // ---- dispatch -------------------------------------------------------------
@@ -751,7 +753,7 @@ export async function handleApi(request, env) {
       if (method !== "GET") return json({ error: "method_not_allowed" }, 405);
       if (!env.DB) return json({ error: "storage_unavailable" }, 503);
       const row = await env.DB
-        .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ?")
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ? AND CASE WHEN json_valid(props) THEN lower(COALESCE(json_extract(props, '$.probe'), '')) NOT IN ('1', 'true') ELSE 1 END")
         .bind(new Date(Date.now() - 7 * 86400000).toISOString())
         .first();
       const response = json({ count: row?.n ?? 0 });
